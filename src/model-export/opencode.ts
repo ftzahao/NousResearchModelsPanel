@@ -1,13 +1,4 @@
-import {
-  GCMP_BASE_URL,
-  getContextWindow,
-  deriveContextTokens,
-  hasImageInput,
-  supportsToolCalling,
-  NOUS_API_KEY_ENV,
-  NOUS_PROVIDER_ID,
-  type ExportableModel
-} from "./shared"
+import { GCMP_BASE_URL, getContextWindow, deriveContextTokens, hasImageInput, supportsToolCalling, NOUS_API_KEY_ENV, NOUS_PROVIDER_ID, type ExportableModel } from "./shared"
 
 // ---- OpenCode (opencode.json, native v2 shape) ----
 // Field names per https://opencode.ai/v2/docs/providers/ and the V1→V2
@@ -46,8 +37,7 @@ export interface OpencodeConfig {
 const buildCapabilities = (model: ExportableModel): OpencodeModelCapabilities => {
   const inputDeclared = model.architecture?.input_modalities ?? []
   const outputDeclared = model.architecture?.output_modalities ?? []
-  const pick = (declared: string[]) =>
-    (["text", "image"] as const).filter((modality) => declared.includes(modality))
+  const pick = (declared: string[]) => (["text", "image"] as const).filter((modality) => declared.includes(modality))
   const input = pick(inputDeclared)
   const output = pick(outputDeclared)
   return {
@@ -64,7 +54,11 @@ export function buildOpencodeConfig(models: ExportableModel[]): OpencodeConfig {
       const { maxInputTokens, maxOutputTokens } = deriveContextTokens(model)
       const entry: OpencodeModelEntry = {
         name: model.name,
-        limit: { context: contextWindow, input: maxInputTokens, output: maxOutputTokens },
+        limit: {
+          context: contextWindow,
+          input: maxInputTokens,
+          output: maxOutputTokens
+        },
         capabilities: buildCapabilities(model)
       }
       return [model.id, entry]

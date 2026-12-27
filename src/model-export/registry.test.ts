@@ -61,11 +61,7 @@ test("DeepSeek Harness desktop ships a YAML cordis patch next to the settings.ya
 test("serializeExport preserves JSON, YAML, and TOML output behavior", () => {
   const payload = { name: "Nous", enabled: true, models: ["a", "b"] }
 
-  expect(serializeExport(payload)).toBe(
-    '{\n  "name": "Nous",\n  "enabled": true,\n  "models": [\n    "a",\n    "b"\n  ]\n}'
-  )
-  expect(serializeExport(payload, "yaml")).toBe(
-    "name: Nous\nenabled: true\nmodels:\n  - a\n  - b\n"
-  )
+  expect(serializeExport(payload)).toBe('{\n  "name": "Nous",\n  "enabled": true,\n  "models": [\n    "a",\n    "b"\n  ]\n}')
+  expect(serializeExport(payload, "yaml")).toBe("name: Nous\nenabled: true\nmodels:\n  - a\n  - b\n")
   expect(serializeExport(payload, "toml")).toBe("[object Object]")
 })

@@ -1,14 +1,4 @@
-import {
-  Grid3X3,
-  BarChart3,
-  ExternalLink,
-  Sun,
-  Moon,
-  Globe,
-  DollarSign,
-  ChevronDown,
-  GitBranch
-} from "lucide-react"
+import { Grid3X3, BarChart3, ExternalLink, Sun, Moon, Globe, DollarSign, ChevronDown, GitBranch } from "lucide-react"
 import { useTheme, useCurrency } from "../contexts"
 import { useLang } from "../i18n"
 import { textFaint, textMuted } from "../utils"
@@ -19,18 +9,7 @@ export function Header({ tab, onTabChange }: { tab: Tab; onTabChange: (tab: Tab)
   const { theme, toggleTheme } = useTheme()
   const isDark = theme === "dark"
   const { lang, t, setLang } = useLang()
-  const {
-    currency,
-    setCurrency,
-    exchangeRate,
-    customRate,
-    setCustomRate,
-    setExchangeRate,
-    showCustomInput,
-    setShowCustomInput,
-    rateStatus,
-    fetchExchangeRate
-  } = useCurrency()
+  const { currency, setCurrency, exchangeRate, customRate, setCustomRate, setExchangeRate, showCustomInput, setShowCustomInput, rateStatus, fetchExchangeRate } = useCurrency()
 
   const handleApplyCustomRate = () => {
     const rate = parseFloat(customRate)
@@ -41,21 +20,15 @@ export function Header({ tab, onTabChange }: { tab: Tab; onTabChange: (tab: Tab)
   }
 
   return (
-    <header
-      className={`sticky top-0 z-50 backdrop-blur-xl border-b ${theme === "dark" ? "bg-gray-950/80 border-white/5" : "bg-white/80 border-gray-200"}`}
-    >
+    <header className={`sticky top-0 z-50 backdrop-blur-xl border-b ${theme === "dark" ? "bg-gray-950/80 border-white/5" : "bg-white/80 border-gray-200"}`}>
       <div className="max-w-[1600px] mx-auto px-3 sm:px-4 py-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <div className="w-8 h-8 bg-brand-500 flex items-center justify-center flex-shrink-0">
-              <span className="font-mono font-semibold text-white text-sm leading-none select-none">
-                //
-              </span>
+              <span className="font-mono font-semibold text-white text-sm leading-none select-none">//</span>
             </div>
             <div className="min-w-0">
-              <h1
-                className={`text-sm sm:text-base font-bold uppercase tracking-wide truncate ${theme === "dark" ? "text-white" : "text-brand-700"}`}
-              >
+              <h1 className={`text-sm sm:text-base font-bold uppercase tracking-wide truncate ${theme === "dark" ? "text-white" : "text-brand-700"}`}>
                 <span className="text-brand-500 dark:text-brand-400">//</span> {t.title}
               </h1>
               <p className={`text-[10px] truncate font-mono ${textFaint(isDark)}`}>{t.subtitle}</p>
@@ -72,8 +45,7 @@ export function Header({ tab, onTabChange }: { tab: Tab; onTabChange: (tab: Tab)
                     : "text-gray-500 border-gray-400/50 hover:text-brand-600 hover:border-brand-500"
               }`}
             >
-              <Grid3X3 size={12} className="inline sm:mr-1" />{" "}
-              <span className="hidden sm:inline">{t.models}</span>
+              <Grid3X3 size={12} className="inline sm:mr-1" /> <span className="hidden sm:inline">{t.models}</span>
             </button>
             <button
               onClick={() => onTabChange("charts")}
@@ -85,8 +57,7 @@ export function Header({ tab, onTabChange }: { tab: Tab; onTabChange: (tab: Tab)
                     : "text-gray-500 border-gray-400/50 hover:text-brand-600 hover:border-brand-500"
               }`}
             >
-              <BarChart3 size={12} className="inline sm:mr-1" />{" "}
-              <span className="hidden sm:inline">{t.analytics}</span>
+              <BarChart3 size={12} className="inline sm:mr-1" /> <span className="hidden sm:inline">{t.analytics}</span>
             </button>
             <a
               href="https://inference-api.nousresearch.com/v1/models"
@@ -134,16 +105,12 @@ export function Header({ tab, onTabChange }: { tab: Tab; onTabChange: (tab: Tab)
                 className={`px-2 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${theme === "dark" ? "bg-gray-800/50 text-gray-300 hover:text-white hover:bg-gray-700/50" : "bg-gray-100 text-gray-600 hover:text-gray-900 hover:bg-gray-200"}`}
               >
                 <DollarSign size={12} />
-                <span className="hidden sm:inline">
-                  {currency === "USD" ? "USD" : `CNY ¥${exchangeRate.toFixed(2)}`}
-                </span>
+                <span className="hidden sm:inline">{currency === "USD" ? "USD" : `CNY ¥${exchangeRate.toFixed(2)}`}</span>
                 <span className="sm:hidden">{currency === "USD" ? "$" : "¥"}</span>
                 <ChevronDown size={10} />
               </button>
               {showCustomInput && (
-                <div
-                  className={`absolute right-0 top-full mt-1 rounded-xl shadow-xl border z-50 ${theme === "dark" ? "bg-gray-900 border-white/10" : "bg-white border-gray-200"}`}
-                >
+                <div className={`absolute right-0 top-full mt-1 rounded-xl shadow-xl border z-50 ${theme === "dark" ? "bg-gray-900 border-white/10" : "bg-white border-gray-200"}`}>
                   <div className="p-3 space-y-3">
                     <div>
                       <div className={`text-[10px] mb-2 ${textMuted(isDark)}`}>{t.currency}</div>
@@ -198,18 +165,12 @@ export function Header({ tab, onTabChange }: { tab: Tab; onTabChange: (tab: Tab)
                                       : "bg-gray-100 text-gray-600 hover:text-gray-800"
                               }`}
                             >
-                              {rateStatus === "fetching"
-                                ? "..."
-                                : rateStatus === "success"
-                                  ? t.rateFetched
-                                  : t.fetchRate}
+                              {rateStatus === "fetching" ? "..." : rateStatus === "success" ? t.rateFetched : t.fetchRate}
                             </button>
                           </div>
                         </div>
                         <div>
-                          <div className={`text-[10px] mb-1.5 ${textMuted(isDark)}`}>
-                            {t.customRate}
-                          </div>
+                          <div className={`text-[10px] mb-1.5 ${textMuted(isDark)}`}>{t.customRate}</div>
                           <div className="flex gap-2">
                             <input
                               type="number"
@@ -218,15 +179,10 @@ export function Header({ tab, onTabChange }: { tab: Tab; onTabChange: (tab: Tab)
                               placeholder={t.enterRate}
                               step="0.01"
                               className={`flex-1 px-2 py-1.5 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-brand-500/50 border ${
-                                theme === "dark"
-                                  ? "bg-gray-800 text-gray-300 placeholder-gray-600 border-white/10"
-                                  : "bg-gray-50 text-gray-700 placeholder-gray-400 border-gray-200"
+                                theme === "dark" ? "bg-gray-800 text-gray-300 placeholder-gray-600 border-white/10" : "bg-gray-50 text-gray-700 placeholder-gray-400 border-gray-200"
                               }`}
                             />
-                            <button
-                              onClick={handleApplyCustomRate}
-                              className="px-3 py-1.5 rounded-lg text-[10px] font-medium bg-brand-500/20 text-brand-400 hover:bg-brand-500/30 transition-colors"
-                            >
+                            <button onClick={handleApplyCustomRate} className="px-3 py-1.5 rounded-lg text-[10px] font-medium bg-brand-500/20 text-brand-400 hover:bg-brand-500/30 transition-colors">
                               {t.apply}
                             </button>
                           </div>

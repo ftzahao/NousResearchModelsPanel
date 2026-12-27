@@ -20,10 +20,8 @@ function OverridePrices({ override }: { override: PricingOverride }) {
   return (
     <div className="flex flex-wrap gap-x-3 gap-y-0.5">
       {override.prompt && price(t.prompt, override.prompt, "text-emerald-400", "text-emerald-600")}
-      {override.completion &&
-        price(t.completion, override.completion, "text-sky-400", "text-sky-600")}
-      {override.input_cache_read &&
-        price(t.cacheRead, override.input_cache_read, "text-violet-400", "text-violet-600")}
+      {override.completion && price(t.completion, override.completion, "text-sky-400", "text-sky-600")}
+      {override.input_cache_read && price(t.cacheRead, override.input_cache_read, "text-violet-400", "text-violet-600")}
     </div>
   )
 }
@@ -100,25 +98,17 @@ export function ModelPricingDetails({ model }: { model: Model }) {
   const orig: Partial<Record<PriceField, string>> | undefined = model.pricing.original
   const active = pricingItems.filter((item) => model.pricing[item.key])
 
-  const formatPer1k = (val: string) =>
-    currency === "CNY"
-      ? `¥${stripZeros(bn(val).times(1000).times(exchangeRate).toFixed(4))}/1K`
-      : `$${stripZeros(bn(val).times(1000).toFixed(4))}/1K`
-  const priceFor = (val: string | undefined, per1k?: boolean) =>
-    val == null ? null : per1k ? formatPer1k(val) : formatPrice(val, lang, currency, exchangeRate)
+  const formatPer1k = (val: string) => (currency === "CNY" ? `¥${stripZeros(bn(val).times(1000).times(exchangeRate).toFixed(4))}/1K` : `$${stripZeros(bn(val).times(1000).toFixed(4))}/1K`)
+  const priceFor = (val: string | undefined, per1k?: boolean) => (val == null ? null : per1k ? formatPer1k(val) : formatPrice(val, lang, currency, exchangeRate))
 
   const timeOverrides = (model.pricing.overrides ?? []).filter((o) => o.utc_days)
   const tokenOverrides = (model.pricing.overrides ?? []).filter((o) => o.min_prompt_tokens != null)
 
   return (
     <div>
-      <h4
-        className={`text-xs font-semibold mb-2 flex items-center gap-1.5 ${isDark ? "text-gray-300" : "text-gray-600"}`}
-      >
+      <h4 className={`text-xs font-semibold mb-2 flex items-center gap-1.5 ${isDark ? "text-gray-300" : "text-gray-600"}`}>
         <DollarSign size={12} /> {t.pricingDetails}
-        <span className={`text-[10px] font-normal ${textMuted(isDark)}`}>
-          ({currencyUnit(lang, currency)})
-        </span>
+        <span className={`text-[10px] font-normal ${textMuted(isDark)}`}>({currencyUnit(lang, currency)})</span>
       </h4>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {active.map((item) => {
@@ -126,19 +116,9 @@ export function ModelPricingDetails({ model }: { model: Model }) {
           const original = orig?.[item.key] ? priceFor(orig[item.key], item.per1k) : null
           return (
             <DetailBox key={item.key}>
-              <div className={`text-[10px] ${textMuted(isDark)}`}>
-                {item.label}
-              </div>
-              <div className={`text-xs font-medium ${isDark ? item.colorDark : item.colorLight}`}>
-                {current}
-              </div>
-              {original && (
-                <div
-                  className={`text-[10px] line-through ${textMuted(isDark)}`}
-                >
-                  {original}
-                </div>
-              )}
+              <div className={`text-[10px] ${textMuted(isDark)}`}>{item.label}</div>
+              <div className={`text-xs font-medium ${isDark ? item.colorDark : item.colorLight}`}>{current}</div>
+              {original && <div className={`text-[10px] line-through ${textMuted(isDark)}`}>{original}</div>}
             </DetailBox>
           )
         })}
@@ -148,9 +128,7 @@ export function ModelPricingDetails({ model }: { model: Model }) {
         <div className="mt-2 space-y-2">
           {timeOverrides.length > 0 && (
             <div>
-              <div
-                className={`text-[10px] mb-1.5 flex items-center gap-1 ${textMuted(isDark)}`}
-              >
+              <div className={`text-[10px] mb-1.5 flex items-center gap-1 ${textMuted(isDark)}`}>
                 <Clock size={10} /> {t.peakPricing}
               </div>
               <div className="space-y-1.5">
@@ -171,10 +149,7 @@ export function ModelPricingDetails({ model }: { model: Model }) {
                           : d.slice(0, 3)
                       )
                       .join(", ") ?? ""
-                  const timeRange =
-                    o.utc_start != null && o.utc_end != null
-                      ? `${String(o.utc_start).padStart(2, "0")}:00–${String(o.utc_end).padStart(2, "0")}:00 UTC`
-                      : ""
+                  const timeRange = o.utc_start != null && o.utc_end != null ? `${String(o.utc_start).padStart(2, "0")}:00–${String(o.utc_end).padStart(2, "0")}:00 UTC` : ""
                   const isWeekend = o.utc_days?.every((d) => d === "saturday" || d === "sunday")
                   return (
                     <DetailBox key={i} className="text-[11px]">
@@ -185,11 +160,7 @@ export function ModelPricingDetails({ model }: { model: Model }) {
                           {isWeekend ? t.weekend : t.weekday}
                         </span>
                         <span className={textFaint(isDark)}>{days}</span>
-                        {timeRange && (
-                          <span className={textMuted(isDark)}>
-                            {timeRange}
-                          </span>
-                        )}
+                        {timeRange && <span className={textMuted(isDark)}>{timeRange}</span>}
                       </div>
                       <OverridePrices override={o} />
                     </DetailBox>
@@ -200,18 +171,14 @@ export function ModelPricingDetails({ model }: { model: Model }) {
           )}
           {tokenOverrides.length > 0 && (
             <div>
-              <div
-                className={`text-[10px] mb-1.5 flex items-center gap-1 ${textMuted(isDark)}`}
-              >
+              <div className={`text-[10px] mb-1.5 flex items-center gap-1 ${textMuted(isDark)}`}>
                 <Layers size={10} /> {t.tieredPricing}
               </div>
               <div className="space-y-1.5">
                 {tokenOverrides.map((o, i) => (
                   <DetailBox key={i} className="text-[11px]">
                     <div className="mb-1">
-                      <span
-                        className={`px-1.5 py-0.5 rounded text-[9px] ${isDark ? "bg-teal-500/20 text-teal-300" : "bg-teal-100 text-teal-700"}`}
-                      >
+                      <span className={`px-1.5 py-0.5 rounded text-[9px] ${isDark ? "bg-teal-500/20 text-teal-300" : "bg-teal-100 text-teal-700"}`}>
                         ≥{formatCtx(o.min_prompt_tokens!)} {t.aboveTokens}
                       </span>
                     </div>

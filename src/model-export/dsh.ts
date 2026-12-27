@@ -1,11 +1,4 @@
-import {
-  GCMP_BASE_URL,
-  getContextWindow,
-  deriveContextTokens,
-  NOUS_API_KEY_ENV,
-  NOUS_PROVIDER_ID,
-  type ExportableModel
-} from "./shared"
+import { GCMP_BASE_URL, getContextWindow, deriveContextTokens, NOUS_API_KEY_ENV, NOUS_PROVIDER_ID, type ExportableModel } from "./shared"
 
 export type DshModality = "text" | "image"
 
@@ -67,9 +60,7 @@ export function buildDshProviderProfile(models: ExportableModel[]): DshProviderP
     models: models.map((model) => {
       const contextWindow = getContextWindow(model)
       const { maxOutputTokens } = deriveContextTokens(model)
-      const input = (model.architecture?.input_modalities ?? []).filter(
-        (modality): modality is DshModality => modality === "text" || modality === "image"
-      )
+      const input = (model.architecture?.input_modalities ?? []).filter((modality): modality is DshModality => modality === "text" || modality === "image")
       const reasoningEfforts = buildDshReasoningEfforts(model.reasoning?.supported_efforts)
       const entry: DshModelProfile = {
         id: model.id,

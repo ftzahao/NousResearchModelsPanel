@@ -35,8 +35,7 @@ export function ExportToolbar({
   useEffect(() => {
     if (!showExportMenu) return
     const onMouseDown = (event: MouseEvent) => {
-      if (exportMenuRef.current && !exportMenuRef.current.contains(event.target as Node))
-        setShowExportMenu(false)
+      if (exportMenuRef.current && !exportMenuRef.current.contains(event.target as Node)) setShowExportMenu(false)
     }
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setShowExportMenu(false)
@@ -50,9 +49,7 @@ export function ExportToolbar({
   }, [showExportMenu])
 
   return (
-    <div
-      className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border p-2 ${theme === "dark" ? "border-white/10 bg-gray-900/40" : "border-gray-200 bg-white"}`}
-    >
+    <div className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border p-2 ${theme === "dark" ? "border-white/10 bg-gray-900/40" : "border-gray-200 bg-white"}`}>
       <button
         type="button"
         disabled={!selectedCount}
@@ -77,11 +74,7 @@ export function ExportToolbar({
         >
           {t.appendVisible}
         </button>
-        <button
-          type="button"
-          onClick={onClearSelection}
-          className={`px-2 py-1.5 rounded-lg text-[10px] ${theme === "dark" ? "text-gray-400 hover:bg-white/10" : "text-gray-500 hover:bg-gray-100"}`}
-        >
+        <button type="button" onClick={onClearSelection} className={`px-2 py-1.5 rounded-lg text-[10px] ${theme === "dark" ? "text-gray-400 hover:bg-white/10" : "text-gray-500 hover:bg-gray-100"}`}>
           {t.clearSelection}
         </button>
         <div className="relative" ref={exportMenuRef}>
@@ -95,14 +88,8 @@ export function ExportToolbar({
             <Download size={12} /> {t.export}
           </button>
           {showExportMenu && (
-            <div
-              className={`absolute right-0 top-full mt-1 z-20 w-64 rounded-xl border p-2 shadow-xl ${theme === "dark" ? "bg-gray-900 border-white/10" : "bg-white border-gray-200"}`}
-            >
-              <div
-                className={`text-[10px] mb-2 ${textMuted(isDark)}`}
-              >
-                {t.configurationFormat}
-              </div>
+            <div className={`absolute right-0 top-full mt-1 z-20 w-64 rounded-xl border p-2 shadow-xl ${theme === "dark" ? "bg-gray-900 border-white/10" : "bg-white border-gray-200"}`}>
+              <div className={`text-[10px] mb-2 ${textMuted(isDark)}`}>{t.configurationFormat}</div>
               <select
                 value={exporterId}
                 onChange={(event) => setExporterId(event.target.value)}

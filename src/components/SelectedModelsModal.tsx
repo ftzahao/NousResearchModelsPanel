@@ -30,9 +30,7 @@ export function SelectedModelsModal({
       maxWidth="max-w-2xl"
       onClose={onClose}
       footer={
-        <div
-          className={`flex items-center justify-between gap-2 px-4 py-3 border-t ${isDark ? "border-white/10" : "border-gray-200"}`}
-        >
+        <div className={`flex items-center justify-between gap-2 px-4 py-3 border-t ${isDark ? "border-white/10" : "border-gray-200"}`}>
           <button
             type="button"
             disabled={models.length === 0}
@@ -41,45 +39,25 @@ export function SelectedModelsModal({
           >
             <Trash2 size={12} /> {t.clearSelection}
           </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-500/20 text-brand-300 hover:bg-brand-500/30 transition-colors"
-          >
+          <button type="button" onClick={onClose} className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-500/20 text-brand-300 hover:bg-brand-500/30 transition-colors">
             {t.close}
           </button>
         </div>
       }
     >
       {models.length === 0 ? (
-        <div
-          className={`flex-1 flex flex-col items-center justify-center gap-2 py-16 ${textMuted(isDark)}`}
-        >
+        <div className={`flex-1 flex flex-col items-center justify-center gap-2 py-16 ${textMuted(isDark)}`}>
           <ListChecks size={28} className="opacity-30" />
           <p className="text-xs">{t.noSelection}</p>
         </div>
       ) : (
-        <ul
-          className={`flex-1 overflow-auto min-h-0 divide-y ${isDark ? "divide-white/5" : "divide-gray-100"}`}
-        >
+        <ul className={`flex-1 overflow-auto min-h-0 divide-y ${isDark ? "divide-white/5" : "divide-gray-100"}`}>
           {models.map((model) => (
-            <li
-              key={model.id}
-              className={`flex items-center gap-3 px-4 py-2.5 ${isDark ? "hover:bg-white/[0.03]" : "hover:bg-gray-50"}`}
-            >
-              <span
-                className="inline-block w-2 h-2 rounded-full flex-shrink-0"
-                style={{ background: getProviderColor(model.id) }}
-              />
+            <li key={model.id} className={`flex items-center gap-3 px-4 py-2.5 ${isDark ? "hover:bg-white/[0.03]" : "hover:bg-gray-50"}`}>
+              <span className="inline-block w-2 h-2 rounded-full flex-shrink-0" style={{ background: getProviderColor(model.id) }} />
               <div className="flex-1 min-w-0">
-                <div
-                  className={`text-xs font-semibold truncate ${isDark ? "text-white" : "text-gray-900"}`}
-                >
-                  {model.name}
-                </div>
-                <div
-                  className={`text-[10px] font-mono truncate ${textMuted(isDark)}`}
-                >
+                <div className={`text-xs font-semibold truncate ${isDark ? "text-white" : "text-gray-900"}`}>{model.name}</div>
+                <div className={`text-[10px] font-mono truncate ${textMuted(isDark)}`}>
                   {getProvider(model.id)} · {model.id}
                 </div>
               </div>
@@ -87,15 +65,9 @@ export function SelectedModelsModal({
                 <span className={textMuted(isDark)}>
                   {t.context} {model.context_length.toLocaleString()}
                 </span>
-                <span className={`font-mono ${isDark ? "text-brand-300" : "text-brand-700"}`}>
-                  {formatPrice(model.pricing?.prompt, lang, currency, exchangeRate)}
-                </span>
-                <span className={`font-mono ${isDark ? "text-brand-400" : "text-brand-600"}`}>
-                  {formatPrice(model.pricing?.completion, lang, currency, exchangeRate)}
-                </span>
-                <span className={isDark ? "text-gray-600" : "text-gray-400"}>
-                  {currencyUnit(lang, currency)}
-                </span>
+                <span className={`font-mono ${isDark ? "text-brand-300" : "text-brand-700"}`}>{formatPrice(model.pricing?.prompt, lang, currency, exchangeRate)}</span>
+                <span className={`font-mono ${isDark ? "text-brand-400" : "text-brand-600"}`}>{formatPrice(model.pricing?.completion, lang, currency, exchangeRate)}</span>
+                <span className={isDark ? "text-gray-600" : "text-gray-400"}>{currencyUnit(lang, currency)}</span>
               </div>
               <button
                 type="button"

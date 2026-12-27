@@ -13,7 +13,10 @@ test("builds a DeepSeek Harness llm-pi-ai provider config", () => {
           apiKeyEnv: "NOUS_API_KEY",
           api: "openai-completions",
           baseURL: "https://inference-api.nousresearch.com/v1",
-          compat: { supportsDeveloperRole: false, maxTokensField: "max_tokens" },
+          compat: {
+            supportsDeveloperRole: false,
+            maxTokensField: "max_tokens"
+          },
           models: [
             {
               id: "qwen/qwen3-coder",
@@ -63,17 +66,27 @@ test("renames the API's none effort to the off thinking level in the DeepSeek Ha
   const entry = buildDshProviderConfig([
     {
       ...model,
-      reasoning: { mandatory: false, supported_efforts: ["none", "low", "high"] }
+      reasoning: {
+        mandatory: false,
+        supported_efforts: ["none", "low", "high"]
+      }
     } as unknown as ExportableModel
   ])["llm-pi-ai"].providers.nous!.models[0]!
-  expect(entry.reasoningEfforts).toEqual({ off: "none", low: "low", high: "high" })
+  expect(entry.reasoningEfforts).toEqual({
+    off: "none",
+    low: "low",
+    high: "high"
+  })
 })
 
 test("drops effort names pi-ai has no thinking level for in the DeepSeek Harness export", () => {
   const entry = buildDshProviderConfig([
     {
       ...model,
-      reasoning: { mandatory: false, supported_efforts: ["none", "medium", "turbo"] }
+      reasoning: {
+        mandatory: false,
+        supported_efforts: ["none", "medium", "turbo"]
+      }
     } as unknown as ExportableModel
   ])["llm-pi-ai"].providers.nous!.models[0]!
   expect(entry.reasoningEfforts).toEqual({ off: "none", medium: "medium" })

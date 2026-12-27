@@ -12,10 +12,7 @@ export interface DropHint {
  * while the favorites filter is in manual "custom" order) decides whether the
  * view wires the handlers at all.
  */
-export function useFavoritesDrag(
-  setFavorites: Dispatch<SetStateAction<Set<string>>>,
-  enabled: boolean
-) {
+export function useFavoritesDrag(setFavorites: Dispatch<SetStateAction<Set<string>>>, enabled: boolean) {
   const [dragId, setDragId] = useState<string | null>(null)
   const [dropHint, setDropHint] = useState<DropHint | null>(null)
 
@@ -34,9 +31,7 @@ export function useFavoritesDrag(
       e.dataTransfer.dropEffect = "move"
       const rect = e.currentTarget.getBoundingClientRect()
       const position = e.clientY < rect.top + rect.height / 2 ? "before" : "after"
-      setDropHint((prev) =>
-        prev && prev.id === id && prev.position === position ? prev : { id, position }
-      )
+      setDropHint((prev) => (prev && prev.id === id && prev.position === position ? prev : { id, position }))
     },
     [dragId]
   )
@@ -55,5 +50,13 @@ export function useFavoritesDrag(
     setDropHint(null)
   }, [])
 
-  return { enabled, dragId, dropHint, handleDragStart, handleDragOver, handleDrop, handleDragEnd }
+  return {
+    enabled,
+    dragId,
+    dropHint,
+    handleDragStart,
+    handleDragOver,
+    handleDrop,
+    handleDragEnd
+  }
 }

@@ -34,18 +34,13 @@ export const NOUS_API_KEY_ENV = "NOUS_API_KEY"
 // The provider id every generated tool config uses for the Nous Research upstream.
 export const NOUS_PROVIDER_ID = "nous"
 
-export const getContextWindow = (model: ExportableModel): number =>
-  model.top_provider?.context_length ?? model.context_length ?? 0
+export const getContextWindow = (model: ExportableModel): number => model.top_provider?.context_length ?? model.context_length ?? 0
 
 // API prices are per-token; the tool configs below expect USD per 1M tokens
-export const toPerMillion = (perToken: string) =>
-  new BigNumber(perToken).times(1e6).decimalPlaces(6).toNumber()
+export const toPerMillion = (perToken: string) => new BigNumber(perToken).times(1e6).decimalPlaces(6).toNumber()
 
 // One schema-required cost field: per-million number, absent price reads as 0.
-export function perMillionPrice(
-  pricing: Partial<Record<PriceField, string>>,
-  field: PriceField
-): number {
+export function perMillionPrice(pricing: Partial<Record<PriceField, string>>, field: PriceField): number {
   const val = pricing[field]
   return val != null ? toPerMillion(val) : 0
 }
@@ -58,20 +53,13 @@ export function deriveContextTokens(model: ExportableModel): {
   // reserve 1/8 of the context window for output, capped at the provider's max output
   const context = new BigNumber(contextWindow)
   const declaredMaxOutput = model.top_provider?.max_completion_tokens ?? 0
-  const maxOutputTokens =
-    contextWindow > 0
-      ? BigNumber.min(context.dividedToIntegerBy(8), declaredMaxOutput || Infinity).toNumber()
-      : 0
+  const maxOutputTokens = contextWindow > 0 ? BigNumber.min(context.dividedToIntegerBy(8), declaredMaxOutput || Infinity).toNumber() : 0
   const maxInputTokens = BigNumber.max(context.minus(maxOutputTokens), 0).toNumber()
   return { maxInputTokens, maxOutputTokens }
 }
 
-export const hasImageInput = (model: ExportableModel) =>
-  model.architecture?.input_modalities?.includes("image") ?? false
-export const isReasoningModel = (model: ExportableModel) =>
-  (model.reasoning?.supported_efforts?.length ?? 0) > 0
-export const supportsToolCalling = (model: ExportableModel) =>
-  model.supported_parameters?.includes("tools") ?? false
+export const hasImageInput = (model: ExportableModel) => model.architecture?.input_modalities?.includes("image") ?? false
+export const isReasoningModel = (model: ExportableModel) => (model.reasoning?.supported_efforts?.length ?? 0) > 0
+export const supportsToolCalling = (model: ExportableModel) => model.supported_parameters?.includes("tools") ?? false
 
-export const pricingOf = (model: ExportableModel): Partial<Record<PriceField, string>> =>
-  model.pricing ?? {}
+export const pricingOf = (model: ExportableModel): Partial<Record<PriceField, string>> => model.pricing ?? {}

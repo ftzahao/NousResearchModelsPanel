@@ -25,11 +25,7 @@ export function ModelDetailModal({
   const { t } = useLang()
 
   return (
-    <ModalShell
-      title={t.modelDetails}
-      onClose={onClose}
-      bodyClassName="flex-1 overflow-auto min-h-0 p-3 sm:p-4"
-    >
+    <ModalShell title={t.modelDetails} onClose={onClose} bodyClassName="flex-1 overflow-auto min-h-0 p-3 sm:p-4">
       <ModelCard
         model={model}
         expanded

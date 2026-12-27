@@ -1,11 +1,4 @@
-import {
-  GCMP_BASE_URL,
-  deriveContextTokens,
-  hasImageInput,
-  supportsToolCalling,
-  NOUS_PROVIDER_ID,
-  type ExportableModel
-} from "./shared"
+import { GCMP_BASE_URL, deriveContextTokens, hasImageInput, supportsToolCalling, NOUS_PROVIDER_ID, type ExportableModel } from "./shared"
 
 export interface GithubCopilotLanguageModelEntry {
   id: string
@@ -27,9 +20,7 @@ export interface GithubCopilotLanguageModelsProvider {
   models: GithubCopilotLanguageModelEntry[]
 }
 
-export function buildGithubCopilotLanguageModels(
-  models: ExportableModel[]
-): GithubCopilotLanguageModelsProvider[] {
+export function buildGithubCopilotLanguageModels(models: ExportableModel[]): GithubCopilotLanguageModelsProvider[] {
   return [
     {
       name: NOUS_PROVIDER_ID,

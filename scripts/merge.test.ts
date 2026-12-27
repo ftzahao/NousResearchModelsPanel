@@ -28,7 +28,7 @@ import {
   spliceJsonPath,
   spliceToml,
   spliceYamlKey,
-  spliceYamlRootArray,
+  spliceYamlRootArray
 } from "./merge"
 
 // keep default-target resolution deterministic regardless of the host env
@@ -63,9 +63,7 @@ describe("portable entrypoint", () => {
 
   test("does not depend on Bun runtime APIs", async () => {
     const source = await Bun.file(new URL("./merge.ts", import.meta.url)).text()
-    expect(source).not.toMatch(
-      /\bBun\.(?:deepEquals|file|write|Glob|JSONC|YAML|TOML)\b/,
-    )
+    expect(source).not.toMatch(/\bBun\.(?:deepEquals|file|write|Glob|JSONC|YAML|TOML)\b/)
   })
 })
 
@@ -82,7 +80,9 @@ describe("spliceJsonPath", () => {
     expect(out.text).toContain("// header comment")
     expect(out.text).toContain('"other": 1')
     const parsed = Bun.JSONC.parse(out.text) as Record<string, unknown>
-    expect((parsed.provider as Record<string, unknown>).nous).toEqual({ name: "new" })
+    expect((parsed.provider as Record<string, unknown>).nous).toEqual({
+      name: "new"
+    })
   })
 
   test("inserts a missing nested key with correct commas", async () => {
@@ -154,14 +154,8 @@ describe("spliceYamlKey", () => {
 describe("spliceYamlRootArray", () => {
   test("keeps header comments above the sequence", () => {
     const text = "# header one\n# header two\n- id: a\n  v: 1\n- id: b\n"
-    const target = [
-      { id: "a", v: 1 },
-      { id: "b" },
-    ]
-    const merged = [
-      { id: "a", v: 9 },
-      { id: "c" },
-    ]
+    const target = [{ id: "a", v: 1 }, { id: "b" }]
+    const merged = [{ id: "a", v: 9 }, { id: "c" }]
     const out = spliceYamlRootArray(text, target, merged)
     expect(out.action).toBe("replace")
     expect(out.text.startsWith("# header one\n# header two\n- id: a")).toBe(true)
@@ -189,13 +183,13 @@ describe("spliceToml", () => {
     const ops = [
       { kind: "scalar", key: "model", value: "new" },
       { kind: "scalar", key: "added", value: "z" },
-      { kind: "table", key: "features", value: { x: true, y: true } },
+      { kind: "table", key: "features", value: { x: true, y: true } }
     ] as const
     const merged = {
       ...targetParsed,
       model: "new",
       added: "z",
-      features: { x: true, y: true },
+      features: { x: true, y: true }
     }
     const out = spliceToml(text, targetParsed, ops, merged)
     expect(out.action).toBe("replace")
@@ -227,11 +221,15 @@ describe("spliceToml", () => {
 
   test("appends a missing table at the end of the file", () => {
     const ops = [
-      { kind: "table", key: "model_providers.nous", value: { name: "Nous", wire_api: "responses" } },
+      {
+        kind: "table",
+        key: "model_providers.nous",
+        value: { name: "Nous", wire_api: "responses" }
+      }
     ] as const
     const merged = {
       ...targetParsed,
-      model_providers: { nous: { name: "Nous", wire_api: "responses" } },
+      model_providers: { nous: { name: "Nous", wire_api: "responses" } }
     }
     const out = spliceToml(text, targetParsed, ops, merged)
     const parsed = Bun.TOML.parse(out.text) as Record<string, unknown>
@@ -246,49 +244,21 @@ describe("spliceToml", () => {
 
 describe("detectExport", () => {
   const cases: Array<[string, string, string]> = [
-    [
-      "config.toml",
-      'model_provider = "nous"\nmodel_catalog_json = "/tmp/nous-models.json"\n',
-      "codex",
-    ],
+    ["config.toml", 'model_provider = "nous"\nmodel_catalog_json = "/tmp/nous-models.json"\n', "codex"],
     ["models.json", '{"models":[{"slug":"m","truncation_policy":{"mode":"tokens"}}]}', "codex-models"],
-    [
-      "zcode-provider-config.json",
-      '{"schemaVersion":1,"config":{"providerConfigRules":{}}}',
-      "zcode",
-    ],
-    ["dsh-llm-pi-ai.yaml", 'llm-pi-ai:\n  providers:\n    nous: {}\n', "dsh-settings"],
-    [
-      "dsh-desktop-cordis-patch.yml",
-      '- id: llm-pi-ai\n  name: "@deepseek-ai/dsh-llm-pi-ai"\n  config: {}\n',
-      "dsh-patch",
-    ],
-    [
-      "litellm-config.yaml",
-      "- model_name: nous/a\n  litellm_params:\n    model: openai/a\n",
-      "litellm",
-    ],
+    ["zcode-provider-config.json", '{"schemaVersion":1,"config":{"providerConfigRules":{}}}', "zcode"],
+    ["dsh-llm-pi-ai.yaml", "llm-pi-ai:\n  providers:\n    nous: {}\n", "dsh-settings"],
+    ["dsh-desktop-cordis-patch.yml", '- id: llm-pi-ai\n  name: "@deepseek-ai/dsh-llm-pi-ai"\n  config: {}\n', "dsh-patch"],
+    ["litellm-config.yaml", "- model_name: nous/a\n  litellm_params:\n    model: openai/a\n", "litellm"],
     ["cliproxyapi-config.yaml", "openai-compatibility:\n  - name: nous\n", "cliproxyapi"],
-    [
-      "opencode.json",
-      '{"$schema":"https://opencode.ai/config.json","providers":{"nous":{"package":"aisdk:@ai-sdk/openai-compatible"}}}',
-      "opencode",
-    ],
+    ["opencode.json", '{"$schema":"https://opencode.ai/config.json","providers":{"nous":{"package":"aisdk:@ai-sdk/openai-compatible"}}}', "opencode"],
     ["crush.json", '{"$schema":"https://charm.land/crush.json","providers":{"nous":{"type":"openai"}}}', "crush"],
-    [
-      "mimocode.jsonc",
-      '{"$schema":"https://mimo.xiaomi.com/mimocode/config.json","provider":{"nous":{}}}',
-      "mimocode",
-    ],
+    ["mimocode.jsonc", '{"$schema":"https://mimo.xiaomi.com/mimocode/config.json","provider":{"nous":{}}}', "mimocode"],
     ["zed-language-models.json", '{"language_models":{"openai_compatible":{"nous":{}}}}', "zed"],
     ["cherry-studio-nous.json", '{"type":"openai","apiHost":"https://h","models":[],"isSystem":false}', "cherry-studio"],
-    [
-      "chatbox-nous-provider.json",
-      '{"type":"openai","iconUrl":"x","settings":{"apiHost":"https://h"}}',
-      "chatbox",
-    ],
+    ["chatbox-nous-provider.json", '{"type":"openai","iconUrl":"x","settings":{"apiHost":"https://h"}}', "chatbox"],
     ["gcmp-compatible-models.json", '[{"id":"m","provider":"nous","baseUrl":"https://x","sdkMode":"openai","limit":{"rpm":1}}]', "gcmp"],
-    ["chatLanguageModels.json", '[{"name":"nous","vendor":"customendpoint","models":[]}]', "copilot-lm"],
+    ["chatLanguageModels.json", '[{"name":"nous","vendor":"customendpoint","models":[]}]', "copilot-lm"]
   ]
 
   for (const [fileName, text, ruleId] of cases) {
@@ -334,9 +304,13 @@ test("preserveSecrets keeps literal keys from the target", () => {
   const exported = {
     apiKey: "${input:nousApiKey}",
     headers: { Authorization: "Bearer YOUR_NOUS_API_KEY" },
-    baseURL: "https://new.example",
+    baseURL: "https://new.example"
   }
-  const target = { apiKey: "sk-real", headers: { Authorization: "Bearer sk-real-2" }, baseURL: "https://old.example" }
+  const target = {
+    apiKey: "sk-real",
+    headers: { Authorization: "Bearer sk-real-2" },
+    baseURL: "https://old.example"
+  }
   preserveSecrets(exported, target)
   expect(exported.apiKey).toBe("sk-real")
   expect(exported.headers.Authorization).toBe("Bearer sk-real-2")
@@ -348,7 +322,7 @@ test("fillApiKey replaces placeholders but leaves env references alone", () => {
     "api-key": "YOUR_NOUS_API_KEY",
     access: { apiKey: "${input:nousApiKey}" },
     options: { apiKey: "" },
-    env: { apiKey: "{env:NOUS_API_KEY}" },
+    env: { apiKey: "{env:NOUS_API_KEY}" }
   }
   fillApiKey(value, "sk-cli-1")
   expect(value["api-key"]).toBe("sk-cli-1")
@@ -363,10 +337,7 @@ test("fmt substitutes %s placeholders", () => {
 })
 
 test("every dashboard export file name is handled by a merge rule", () => {
-  const registryNames = exporterRegistry.flatMap((e) => [
-    e.fileName,
-    ...(e.extraFiles ?? []).map((x) => x.fileName),
-  ])
+  const registryNames = exporterRegistry.flatMap((e) => [e.fileName, ...(e.extraFiles ?? []).map((x) => x.fileName)])
   for (const name of registryNames) expect(KNOWN_NAMES).toContain(name)
 })
 
@@ -380,16 +351,19 @@ const OPENCODE_EXPORT = {
     nous: {
       package: "aisdk:@ai-sdk/openai-compatible",
       name: "nous",
-      settings: { baseURL: "https://inference-api.nousresearch.com/v1", apiKey: "{env:NOUS_API_KEY}" },
+      settings: {
+        baseURL: "https://inference-api.nousresearch.com/v1",
+        apiKey: "{env:NOUS_API_KEY}"
+      },
       models: {
         "xiaomi/mimo-v2.6-flash": {
           name: "MiMo",
           limit: { context: 1024, input: 896, output: 128 },
-          capabilities: { tools: true, input: ["text"], output: ["text"] },
-        },
-      },
-    },
-  },
+          capabilities: { tools: true, input: ["text"], output: ["text"] }
+        }
+      }
+    }
+  }
 }
 
 describe("runMerge end to end", () => {
@@ -407,7 +381,7 @@ describe("runMerge end to end", () => {
     "anthropic": { "name": "anthropic" },
     "nous": { "name": "stale-entry" }
   }
-}`,
+}`
     )
 
     const first = await merge1(exportFile, { home, cwd })
@@ -440,7 +414,7 @@ describe("runMerge end to end", () => {
   "provider": {
     "anthropic": { "npm": "@ai-sdk/anthropic", "name": "anthropic" }
   }
-}`,
+}`
     )
 
     const outcome = await merge1(exportFile, { home, cwd: home })
@@ -470,25 +444,23 @@ describe("runMerge end to end", () => {
       JSON.stringify({
         language_models: {
           openai_compatible: {
-            nous: { api_url: "https://inference-api.nousresearch.com/v1", available_models: [] },
-          },
-        },
-      }),
+            nous: {
+              api_url: "https://inference-api.nousresearch.com/v1",
+              available_models: []
+            }
+          }
+        }
+      })
     )
     const target = join(home, ".config", "zed", "settings.json")
-    await put(
-      target,
-      `// Zed settings header\n{\n  "language_models": {\n    "openai_compatible": {\n      "nous": { "api_url": "https://old.example" }\n    }\n  },\n  "ui_font_size": 16\n}`,
-    )
+    await put(target, `// Zed settings header\n{\n  "language_models": {\n    "openai_compatible": {\n      "nous": { "api_url": "https://old.example" }\n    }\n  },\n  "ui_font_size": 16\n}`)
     const outcome = await merge1(exportFile, { home, cwd: home })
     expect(outcome.status).toBe("merged")
     const text = await read(target)
     expect(text).toContain("// Zed settings header")
     expect(text).toContain('"ui_font_size": 16')
     const parsed = Bun.JSONC.parse(text) as Record<string, any>
-    expect(parsed.language_models.openai_compatible.nous.api_url).toBe(
-      "https://inference-api.nousresearch.com/v1",
-    )
+    expect(parsed.language_models.openai_compatible.nous.api_url).toBe("https://inference-api.nousresearch.com/v1")
   })
 
   test("cliproxyapi: splices one YAML block, keeps comments and the real API key", async () => {
@@ -505,7 +477,7 @@ describe("runMerge end to end", () => {
     models:
       - name: xiaomi/mimo-v2.6-flash
         alias: ""
-`,
+`
     )
     const target = join(home, ".config", "cli-proxy-api", "config.yaml")
     await put(
@@ -521,7 +493,7 @@ openai-compatibility:
     api-key-entries:
       - api-key: sk-real-123
 vertex-api-key: []
-`,
+`
     )
     const outcome = await merge1(exportFile, { home, cwd: home })
     expect(outcome.status).toBe("merged")
@@ -542,10 +514,7 @@ vertex-api-key: []
 
   test("cliproxyapi: requires --target when no candidate config exists", async () => {
     const home = tmp()
-    const exportFile = await put(
-      join(home, "cliproxyapi-config.yaml"),
-      "openai-compatibility:\n  - name: nous\n",
-    )
+    const exportFile = await put(join(home, "cliproxyapi-config.yaml"), "openai-compatibility:\n  - name: nous\n")
     const outcome = await merge1(exportFile, { home, cwd: home })
     expect(outcome.status).toBe("failed")
     expect(outcome.message?.key).toBe("needTarget")
@@ -569,7 +538,7 @@ vertex-api-key: []
             name: MiMo
             contextWindow: 1048576
             maxTokens: 131072
-`,
+`
     )
     const target = join(home, ".dsh", "profiles", "desktop", "cordis.patch.yml")
     await put(
@@ -586,7 +555,7 @@ vertex-api-key: []
     providers:
       oldprovider:
         displayName: keepme
-`,
+`
     )
     const outcome = await merge1(exportFile, { home, cwd: home })
     expect(outcome.status).toBe("merged")
@@ -619,11 +588,19 @@ name = "Nous Research"
 base_url = "https://inference-api.nousresearch.com/v1"
 env_key = "NOUS_API_KEY"
 wire_api = "responses"
-`,
+`
     )
     await put(
       join(exports, "models.json"),
-      JSON.stringify({ models: [{ slug: "xiaomi/mimo-v2.6-flash", truncation_policy: { mode: "tokens" }, shell_type: "unified_exec" }] }),
+      JSON.stringify({
+        models: [
+          {
+            slug: "xiaomi/mimo-v2.6-flash",
+            truncation_policy: { mode: "tokens" },
+            shell_type: "unified_exec"
+          }
+        ]
+      })
     )
     const target = join(home, ".codex", "config.toml")
     await put(
@@ -639,7 +616,7 @@ experimental = true
 [model_providers.openai]
 name = "OpenAI"
 base_url = "https://api.openai.com/v1"
-`,
+`
     )
 
     const outcomes = await runMerge([exportFile], { home, cwd: home })
@@ -659,7 +636,10 @@ base_url = "https://api.openai.com/v1"
     expect(parsed.model).toBe("xiaomi/mimo-v2.6-flash")
     expect(parsed.model_reasoning_effort).toBe("medium")
     expect(parsed.model_catalog_json).toBe(join(home, ".codex", "nous-models.json"))
-    expect(parsed.features).toEqual({ experimental: true, respect_system_proxy: true })
+    expect(parsed.features).toEqual({
+      experimental: true,
+      respect_system_proxy: true
+    })
     expect(parsed.model_providers.openai.name).toBe("OpenAI")
     expect(parsed.model_providers.nous.wire_api).toBe("responses")
 
@@ -675,10 +655,7 @@ base_url = "https://api.openai.com/v1"
 
   test("codex: keeps an existing catalog path when models.json is absent", async () => {
     const home = tmp()
-    const exportFile = await put(
-      join(home, "config.toml"),
-      'model_provider = "nous"\nmodel_catalog_json = "<PATH_TO_MODELS_JSON>"\n',
-    )
+    const exportFile = await put(join(home, "config.toml"), 'model_provider = "nous"\nmodel_catalog_json = "<PATH_TO_MODELS_JSON>"\n')
     const target = join(home, ".codex", "config.toml")
     const existing = 'model_catalog_json = "/custom/catalog.json"\nmodel = "x"\n'
     await put(target, existing)
@@ -702,7 +679,7 @@ base_url = "https://api.openai.com/v1"
   litellm_params:
     model: openai/new
     api_key: os.environ/NOUS_API_KEY
-`,
+`
     )
     const target = join(home, ".litellm", "config.yaml")
     await put(
@@ -720,7 +697,7 @@ model_list:
   - model_name: other/model
     litellm_params:
       model: openai/other
-`,
+`
     )
     const outcome = await merge1(exportFile, { home, cwd: home })
     expect(outcome.status).toBe("merged")
@@ -750,21 +727,28 @@ model_list:
                 config: {
                   group: "standard-personal",
                   access: { type: "api-key", apiKey: "${input:nousApiKey}" },
-                  api: { type: "openai-chat-completions", baseUrl: "https://inference-api.nousresearch.com/v1" },
+                  api: {
+                    type: "openai-chat-completions",
+                    baseUrl: "https://inference-api.nousresearch.com/v1"
+                  },
                   personalModelIds: ["xiaomi/mimo-v2.6-flash"],
-                  modelOrder: ["xiaomi/mimo-v2.6-flash"],
-                },
-              },
-            ],
+                  modelOrder: ["xiaomi/mimo-v2.6-flash"]
+                }
+              }
+            ]
           },
           modelConfigRules: {
             providerModelRules: [
-              { modelId: "xiaomi/mimo-v2.6-flash", providerId: "nous", config: { enabled: true } },
+              {
+                modelId: "xiaomi/mimo-v2.6-flash",
+                providerId: "nous",
+                config: { enabled: true }
+              }
             ],
-            manualProviderModelRules: [],
-          },
-        },
-      }),
+            manualProviderModelRules: []
+          }
+        }
+      })
     )
     const target = join(home, ".zcode", "v2", "provider_config.json")
     await put(
@@ -780,22 +764,28 @@ model_list:
                 {
                   providerId: "nous",
                   providerName: "nous",
-                  config: { access: { type: "api-key", apiKey: "sk-real-zcode" } },
-                },
-              ],
+                  config: {
+                    access: { type: "api-key", apiKey: "sk-real-zcode" }
+                  }
+                }
+              ]
             },
             modelConfigRules: {
               providerModelRules: [
                 { modelId: "stale/model", providerId: "nous", config: {} },
-                { modelId: "kept/model", providerId: "builtin:github", config: {} },
+                {
+                  modelId: "kept/model",
+                  providerId: "builtin:github",
+                  config: {}
+                }
               ],
-              manualProviderModelRules: [{ modelId: "custom", providerId: "mine", config: {} }],
-            },
-          },
+              manualProviderModelRules: [{ modelId: "custom", providerId: "mine", config: {} }]
+            }
+          }
         },
         null,
-        2,
-      ),
+        2
+      )
     )
 
     const outcome = await merge1(exportFile, { home, cwd: home })
@@ -823,8 +813,11 @@ model_list:
         type: "openai",
         iconUrl: "https://nousresearch.com/favicon.ico",
         urls: { website: "https://nousresearch.com" },
-        settings: { apiHost: "https://inference-api.nousresearch.com", models: [] },
-      }),
+        settings: {
+          apiHost: "https://inference-api.nousresearch.com",
+          models: []
+        }
+      })
     )
     const outcome = await merge1(exportFile, { home, cwd: home })
     expect(outcome.status).toBe("skipped")
@@ -836,8 +829,15 @@ model_list:
     const exportFile = await put(
       join(home, "gcmp-compatible-models.json"),
       JSON.stringify([
-        { id: "m1", provider: "nous", name: "Fresh", baseUrl: "https://x", sdkMode: "openai", limit: { rpm: 1 } },
-      ]),
+        {
+          id: "m1",
+          provider: "nous",
+          name: "Fresh",
+          baseUrl: "https://x",
+          sdkMode: "openai",
+          limit: { rpm: 1 }
+        }
+      ])
     )
     const withoutTarget = await merge1(exportFile, { home, cwd: home })
     expect(withoutTarget.status).toBe("failed")
@@ -847,8 +847,8 @@ model_list:
       join(home, "list.json"),
       JSON.stringify([
         { id: "m0", provider: "other", name: "Keep" },
-        { id: "m1", provider: "nous", name: "Stale" },
-      ]),
+        { id: "m1", provider: "nous", name: "Stale" }
+      ])
     )
     const withTarget = await merge1(exportFile, { home, cwd: home, target })
     expect(withTarget.status).toBe("merged")
@@ -884,18 +884,28 @@ model_list:
                 config: {
                   group: "standard-personal",
                   access: { type: "api-key", apiKey: "${input:nousApiKey}" },
-                  api: { type: "openai-chat-completions", baseUrl: "https://x" },
+                  api: {
+                    type: "openai-chat-completions",
+                    baseUrl: "https://x"
+                  },
                   personalModelIds: [],
-                  modelOrder: [],
-                },
-              },
-            ],
+                  modelOrder: []
+                }
+              }
+            ]
           },
-          modelConfigRules: { providerModelRules: [], manualProviderModelRules: [] },
-        },
-      }),
+          modelConfigRules: {
+            providerModelRules: [],
+            manualProviderModelRules: []
+          }
+        }
+      })
     )
-    const outcome = await merge1(exportFile, { home, cwd: home, apiKey: "sk-cli-123" })
+    const outcome = await merge1(exportFile, {
+      home,
+      cwd: home,
+      apiKey: "sk-cli-123"
+    })
     expect(outcome.status).toBe("created")
     expect(await read(outcome.target!)).toContain("sk-cli-123")
   })
@@ -914,10 +924,7 @@ model_list:
 
   test("passing the target itself as input is skipped", async () => {
     const home = tmp()
-    const target = await put(
-      join(home, ".config", "opencode", "opencode.json"),
-      JSON.stringify(OPENCODE_EXPORT),
-    )
+    const target = await put(join(home, ".config", "opencode", "opencode.json"), JSON.stringify(OPENCODE_EXPORT))
     const outcome = await merge1(target, { home, cwd: home })
     expect(outcome.status).toBe("skipped")
     expect(outcome.message?.key).toBe("sameFile")
@@ -925,30 +932,16 @@ model_list:
 })
 
 describe("generated exports from model IDs", () => {
-  const sample = [model, imageModel, pricedModel] as unknown as Parameters<
-    (typeof exporterRegistry)[number]["build"]
-  >[0]
+  const sample = [model, imageModel, pricedModel] as unknown as Parameters<(typeof exporterRegistry)[number]["build"]>[0]
   const serializeFor = (file: { format: Format; build: (m: any) => unknown }, models: unknown) =>
-    file.format === "yaml"
-      ? yamlStringify(file.build(models))
-      : file.format === "toml"
-        ? String(file.build(models))
-        : JSON.stringify(file.build(models), null, 2)
+    file.format === "yaml" ? yamlStringify(file.build(models)) : file.format === "toml" ? String(file.build(models)) : JSON.stringify(file.build(models), null, 2)
 
   test("copied builders match the app's registry output byte-for-byte", () => {
-    const serialize = (value: unknown, format?: string) =>
-      format === "yaml"
-        ? yamlStringify(value)
-        : format === "toml"
-          ? String(value)
-          : JSON.stringify(value, null, 2)
+    const serialize = (value: unknown, format?: string) => (format === "yaml" ? yamlStringify(value) : format === "toml" ? String(value) : JSON.stringify(value, null, 2))
     for (const program of EXPORT_PROGRAMS) {
       const app = exporterRegistry.find((e) => e.id === program.id)!
       expect(app).toBeDefined()
-      const appFiles = [
-        { fileName: app.fileName, format: app.format, build: app.build },
-        ...(app.extraFiles ?? [])
-      ]
+      const appFiles = [{ fileName: app.fileName, format: app.format, build: app.build }, ...(app.extraFiles ?? [])]
       expect(program.files.map((f) => f.fileName)).toEqual(appFiles.map((f) => f.fileName))
       program.files.forEach((file, i) => {
         const expected = serialize(appFiles[i]!.build(sample), appFiles[i]!.format)
@@ -959,14 +952,11 @@ describe("generated exports from model IDs", () => {
 
   test("a -p export is merged into the target like a file input", async () => {
     const home = tmp()
-    const text = serializeFor(
-      EXPORT_PROGRAMS.find((p) => p.id === "crush")!.files[0]!,
-      sample,
-    )
+    const text = serializeFor(EXPORT_PROGRAMS.find((p) => p.id === "crush")!.files[0]!, sample)
     const outcomes = await runMerge([], {
       home,
       cwd: home,
-      generated: [{ file: join(home, "virtual", "crush.json"), text }],
+      generated: [{ file: join(home, "virtual", "crush.json"), text }]
     })
     expect(outcomes).toHaveLength(1)
     expect(outcomes[0]!.status).toBe("created")
@@ -981,7 +971,7 @@ describe("generated exports from model IDs", () => {
     const outcomes = await runMerge([], {
       home,
       cwd: home,
-      generated: [{ file: join(home, "virtual", "config.toml"), text }],
+      generated: [{ file: join(home, "virtual", "config.toml"), text }]
     })
     expect(outcomes.some((o) => o.ruleId === "codex-models")).toBe(false)
   })
@@ -1047,17 +1037,16 @@ describe("generated exports from model IDs", () => {
 
   test("--one accepts raw model ids (slash must not be percent-encoded)", () => {
     expect(parseProgramSpecs(["zed=xiaomi/mimo-v2.6-flash,deepseek/deepseek-v4-flash"])).toEqual([
-      { program: "zed", ids: ["xiaomi/mimo-v2.6-flash", "deepseek/deepseek-v4-flash"] }
+      {
+        program: "zed",
+        ids: ["xiaomi/mimo-v2.6-flash", "deepseek/deepseek-v4-flash"]
+      }
     ])
   })
 
   test("--one still decodes percent-encoded ids from older generated commands", () => {
-    expect(parseProgramSpecs(["zed=xiaomi%2Fmimo-v2.6-flash,openai%2Fgpt-6-luna"])).toEqual([
-      { program: "zed", ids: ["xiaomi/mimo-v2.6-flash", "openai/gpt-6-luna"] }
-    ])
+    expect(parseProgramSpecs(["zed=xiaomi%2Fmimo-v2.6-flash,openai%2Fgpt-6-luna"])).toEqual([{ program: "zed", ids: ["xiaomi/mimo-v2.6-flash", "openai/gpt-6-luna"] }])
     // not valid percent-encoding: keep the raw id instead of throwing
-    expect(parseProgramSpecs(["crush=acme/100%"])).toEqual([
-      { program: "crush", ids: ["acme/100%"] }
-    ])
+    expect(parseProgramSpecs(["crush=acme/100%"])).toEqual([{ program: "crush", ids: ["acme/100%"] }])
   })
 })

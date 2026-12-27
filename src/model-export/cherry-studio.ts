@@ -1,11 +1,4 @@
-import {
-  NOUS_API_HOST,
-  NOUS_PROVIDER_ID,
-  hasImageInput,
-  isReasoningModel,
-  supportsToolCalling,
-  type ExportableModel
-} from "./shared"
+import { NOUS_API_HOST, NOUS_PROVIDER_ID, hasImageInput, isReasoningModel, supportsToolCalling, type ExportableModel } from "./shared"
 
 // ---- Cherry Studio (provider entry for settings.json data.providers) ----
 

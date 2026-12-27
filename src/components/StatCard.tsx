@@ -2,17 +2,7 @@ import React from "react"
 import { useTheme } from "../contexts"
 import { textFaint, textMuted } from "../utils"
 
-export function StatCard({
-  icon,
-  label,
-  value,
-  sub
-}: {
-  icon: React.ReactNode
-  label: string
-  value: string | number
-  sub?: string
-}) {
+export function StatCard({ icon, label, value, sub }: { icon: React.ReactNode; label: string; value: string | number; sub?: string }) {
   const { theme } = useTheme()
   const isDark = theme === "dark"
   return (
@@ -23,23 +13,9 @@ export function StatCard({
         {icon}
       </div>
       <div className="min-w-0">
-        <div
-          className={`text-2xl font-display font-semibold leading-none ${theme === "dark" ? "text-white" : "text-gray-900"}`}
-        >
-          {value}
-        </div>
-        <div
-          className={`text-[10px] font-mono uppercase tracking-wider mt-1.5 ${textFaint(isDark)}`}
-        >
-          {label}
-        </div>
-        {sub && (
-          <div
-            className={`text-[10px] font-mono ${textMuted(isDark)}`}
-          >
-            {sub}
-          </div>
-        )}
+        <div className={`text-2xl font-display font-semibold leading-none ${theme === "dark" ? "text-white" : "text-gray-900"}`}>{value}</div>
+        <div className={`text-[10px] font-mono uppercase tracking-wider mt-1.5 ${textFaint(isDark)}`}>{label}</div>
+        {sub && <div className={`text-[10px] font-mono ${textMuted(isDark)}`}>{sub}</div>}
       </div>
     </div>
   )

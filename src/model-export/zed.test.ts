@@ -51,7 +51,10 @@ test("declares image support through capabilities for Zed vision models", () => 
 })
 
 test("disables Zed tools for models without tool support", () => {
-  const noTools = { ...model, supported_parameters: ["temperature"] } as unknown as ExportableModel
+  const noTools = {
+    ...model,
+    supported_parameters: ["temperature"]
+  } as unknown as ExportableModel
   expect(buildZedSettings([noTools]).language_models.openai_compatible.nous).toEqual({
     api_url: "https://inference-api.nousresearch.com/v1",
     available_models: [

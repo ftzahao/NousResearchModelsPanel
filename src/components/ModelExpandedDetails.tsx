@@ -11,15 +11,7 @@ import { formatDate, daysSince, textFaint, textMuted } from "../utils"
 
 hljs.registerLanguage("json", jsonLang)
 
-export function ModelExpandedDetails({
-  model,
-  rawDetails,
-  onToggleRawDetails
-}: {
-  model: Model
-  rawDetails: boolean
-  onToggleRawDetails: () => void
-}) {
+export function ModelExpandedDetails({ model, rawDetails, onToggleRawDetails }: { model: Model; rawDetails: boolean; onToggleRawDetails: () => void }) {
   const { lang, t } = useLang()
   const { theme } = useTheme()
   const isDark = theme === "dark"
@@ -29,13 +21,9 @@ export function ModelExpandedDetails({
   const highlightedJson = useMemo(() => hljs.highlight(json, { language: "json" }).value, [json])
 
   return (
-    <div
-      className={`border-t p-4 space-y-4 animate-slide-down ${isDark ? "border-white/5" : "border-gray-200"}`}
-    >
+    <div className={`border-t p-4 space-y-4 animate-slide-down ${isDark ? "border-white/5" : "border-gray-200"}`}>
       <div className="flex items-center justify-between gap-2">
-        <div
-          className={`flex rounded-lg border overflow-hidden ${isDark ? "border-white/10" : "border-gray-200"}`}
-        >
+        <div className={`flex rounded-lg border overflow-hidden ${isDark ? "border-white/10" : "border-gray-200"}`}>
           <button
             type="button"
             onClick={() => onToggleRawDetails()}
@@ -70,61 +58,42 @@ export function ModelExpandedDetails({
       ) : (
         <>
           {/* Description */}
-          {model.description && (
-            <p className={`text-xs leading-relaxed ${textFaint(isDark)}`}>
-              {model.description}
-            </p>
-          )}
+          {model.description && <p className={`text-xs leading-relaxed ${textFaint(isDark)}`}>{model.description}</p>}
 
           {/* Pricing */}
           <ModelPricingDetails model={model} />
 
           {/* Capabilities */}
           <div>
-            <h4
-              className={`text-xs font-semibold mb-2 flex items-center gap-1.5 ${isDark ? "text-gray-300" : "text-gray-600"}`}
-            >
+            <h4 className={`text-xs font-semibold mb-2 flex items-center gap-1.5 ${isDark ? "text-gray-300" : "text-gray-600"}`}>
               <Zap size={12} /> {t.capabilities}
             </h4>
             <div className="grid grid-cols-2 gap-2 text-xs">
               <DetailBox>
-                <span className={textMuted(isDark)}>
-                  {t.contextLengthLabel}
-                </span>
-                <div className={`font-medium ${isDark ? "text-gray-200" : "text-gray-700"}`}>
-                  {model.context_length} tokens
-                </div>
-                {model.top_provider?.context_length &&
-                  model.top_provider.context_length !== model.context_length && (
-                    <div
-                      className={`text-[10px] mt-0.5 ${textFaint(isDark)}`}
-                    >
-                      {t.contextTopProvider}: {model.top_provider.context_length} tokens
-                    </div>
-                  )}
+                <span className={textMuted(isDark)}>{t.contextLengthLabel}</span>
+                <div className={`font-medium ${isDark ? "text-gray-200" : "text-gray-700"}`}>{model.context_length} tokens</div>
+                {model.top_provider?.context_length && model.top_provider.context_length !== model.context_length && (
+                  <div className={`text-[10px] mt-0.5 ${textFaint(isDark)}`}>
+                    {t.contextTopProvider}: {model.top_provider.context_length} tokens
+                  </div>
+                )}
               </DetailBox>
               {model.top_provider?.max_completion_tokens && (
                 <DetailBox>
                   <span className={textMuted(isDark)}>{t.maxOutput}</span>
-                  <div className={`font-medium ${isDark ? "text-gray-200" : "text-gray-700"}`}>
-                    {model.top_provider.max_completion_tokens} tokens
-                  </div>
+                  <div className={`font-medium ${isDark ? "text-gray-200" : "text-gray-700"}`}>{model.top_provider.max_completion_tokens} tokens</div>
                 </DetailBox>
               )}
               {model.architecture?.tokenizer && (
                 <DetailBox>
                   <span className={textMuted(isDark)}>{t.tokenizer}</span>
-                  <div className={`font-medium ${isDark ? "text-gray-200" : "text-gray-700"}`}>
-                    {model.architecture.tokenizer}
-                  </div>
+                  <div className={`font-medium ${isDark ? "text-gray-200" : "text-gray-700"}`}>{model.architecture.tokenizer}</div>
                 </DetailBox>
               )}
               {model.top_provider?.is_moderated != null && (
                 <DetailBox>
                   <span className={textMuted(isDark)}>{t.moderated}</span>
-                  <div className={`font-medium ${isDark ? "text-gray-200" : "text-gray-700"}`}>
-                    {model.top_provider.is_moderated ? t.yes : t.no}
-                  </div>
+                  <div className={`font-medium ${isDark ? "text-gray-200" : "text-gray-700"}`}>{model.top_provider.is_moderated ? t.yes : t.no}</div>
                 </DetailBox>
               )}
             </div>
@@ -133,9 +102,7 @@ export function ModelExpandedDetails({
           {/* Reasoning */}
           {model.reasoning && (
             <div>
-              <h4
-                className={`text-xs font-semibold mb-2 flex items-center gap-1.5 ${isDark ? "text-gray-300" : "text-gray-600"}`}
-              >
+              <h4 className={`text-xs font-semibold mb-2 flex items-center gap-1.5 ${isDark ? "text-gray-300" : "text-gray-600"}`}>
                 <Brain size={12} /> {t.reasoningLabel}
               </h4>
               <div className="flex flex-wrap gap-1.5">
@@ -166,34 +133,34 @@ export function ModelExpandedDetails({
           {/* Benchmarks */}
           {benchmarks && (
             <div>
-              <h4
-                className={`text-xs font-semibold mb-2 flex items-center gap-1.5 ${isDark ? "text-gray-300" : "text-gray-600"}`}
-              >
+              <h4 className={`text-xs font-semibold mb-2 flex items-center gap-1.5 ${isDark ? "text-gray-300" : "text-gray-600"}`}>
                 <BarChart3 size={12} /> {t.benchmarks}
               </h4>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {[
-                  { label: t.intelligence, val: benchmarks.intelligence_index, max: 70 },
-                  { label: t.codingIndex, val: benchmarks.coding_index, max: 90 },
+                  {
+                    label: t.intelligence,
+                    val: benchmarks.intelligence_index,
+                    max: 70
+                  },
+                  {
+                    label: t.codingIndex,
+                    val: benchmarks.coding_index,
+                    max: 90
+                  },
                   { label: t.agentic, val: benchmarks.agentic_index, max: 70 }
                 ]
                   .filter((b) => b.val != null)
                   .map((b) => (
                     <DetailBox key={b.label}>
-                      <div className={`text-[10px] ${textMuted(isDark)}`}>
-                        {b.label}
-                      </div>
-                      <div
-                        className={`text-lg font-bold ${isDark ? "text-white" : "text-gray-900"}`}
-                      >
-                        {b.val}
-                      </div>
-                      <div
-                        className={`h-1 rounded-full mt-1 overflow-hidden ${isDark ? "bg-gray-800" : "bg-gray-200"}`}
-                      >
+                      <div className={`text-[10px] ${textMuted(isDark)}`}>{b.label}</div>
+                      <div className={`text-lg font-bold ${isDark ? "text-white" : "text-gray-900"}`}>{b.val}</div>
+                      <div className={`h-1 rounded-full mt-1 overflow-hidden ${isDark ? "bg-gray-800" : "bg-gray-200"}`}>
                         <div
                           className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-400"
-                          style={{ width: `${Math.min((b.val! / b.max) * 100, 100)}%` }}
+                          style={{
+                            width: `${Math.min((b.val! / b.max) * 100, 100)}%`
+                          }}
                         />
                       </div>
                     </DetailBox>
@@ -205,32 +172,18 @@ export function ModelExpandedDetails({
           {/* Design Arena */}
           {arenas.length > 0 && (
             <div>
-              <h4
-                className={`text-xs font-semibold mb-2 flex items-center gap-1.5 ${isDark ? "text-gray-300" : "text-gray-600"}`}
-              >
+              <h4 className={`text-xs font-semibold mb-2 flex items-center gap-1.5 ${isDark ? "text-gray-300" : "text-gray-600"}`}>
                 <Sparkles size={12} /> {t.designArena}
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
                 {arenas.map((a) => (
                   <DetailBox key={`${a.arena}-${a.category}`}>
-                    <div
-                      className={`text-[10px] capitalize ${textMuted(isDark)}`}
-                    >
-                      {a.category.replace(/-/g, " ")}
-                    </div>
+                    <div className={`text-[10px] capitalize ${textMuted(isDark)}`}>{a.category.replace(/-/g, " ")}</div>
                     <div className="flex items-baseline gap-1">
-                      <span
-                        className={`text-sm font-bold ${isDark ? "text-white" : "text-gray-900"}`}
-                      >
-                        #{a.rank}
-                      </span>
-                      <span className={`text-[10px] ${textFaint(isDark)}`}>
-                        ELO {a.elo}
-                      </span>
+                      <span className={`text-sm font-bold ${isDark ? "text-white" : "text-gray-900"}`}>#{a.rank}</span>
+                      <span className={`text-[10px] ${textFaint(isDark)}`}>ELO {a.elo}</span>
                     </div>
-                    <div
-                      className={`text-[10px] ${isDark ? "text-emerald-400" : "text-emerald-600"}`}
-                    >
+                    <div className={`text-[10px] ${isDark ? "text-emerald-400" : "text-emerald-600"}`}>
                       {a.win_rate}% {t.winRate}
                     </div>
                   </DetailBox>
@@ -241,17 +194,10 @@ export function ModelExpandedDetails({
 
           {/* Parameters */}
           <div>
-            <h4
-              className={`text-xs font-semibold mb-2 ${isDark ? "text-gray-300" : "text-gray-600"}`}
-            >
-              {t.supportedParams}
-            </h4>
+            <h4 className={`text-xs font-semibold mb-2 ${isDark ? "text-gray-300" : "text-gray-600"}`}>{t.supportedParams}</h4>
             <div className="flex flex-wrap gap-1">
               {(model.supported_parameters ?? []).map((p) => (
-                <span
-                  key={p}
-                  className={`text-[10px] px-1.5 py-0.5 rounded ${isDark ? "bg-gray-800 text-gray-400" : "bg-gray-200 text-gray-600"}`}
-                >
+                <span key={p} className={`text-[10px] px-1.5 py-0.5 rounded ${isDark ? "bg-gray-800 text-gray-400" : "bg-gray-200 text-gray-600"}`}>
                   {p}
                 </span>
               ))}
@@ -259,9 +205,7 @@ export function ModelExpandedDetails({
           </div>
 
           {/* Meta */}
-          <div
-            className={`flex items-center gap-4 text-[10px] pt-2 border-t ${isDark ? "text-gray-500 border-white/5" : "text-gray-400 border-gray-200"}`}
-          >
+          <div className={`flex items-center gap-4 text-[10px] pt-2 border-t ${isDark ? "text-gray-500 border-white/5" : "text-gray-400 border-gray-200"}`}>
             <span className="flex items-center gap-1">
               <Clock size={10} /> {formatDate(model.created, lang)}
             </span>

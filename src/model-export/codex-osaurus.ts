@@ -11,16 +11,18 @@ export const OSAURUS_BASE_URL = `http://127.0.0.1:${OSAURUS_DEFAULT_PORT}/v1`
 // then its models are addressed as nous/<model-id> (e.g. nous/xiaomi/mimo-v2.6-flash).
 export const OSAURUS_NOUS_PROVIDER = "nous"
 
-export const osaurusModelId = (modelId: string) =>
-  modelId.startsWith(`${OSAURUS_NOUS_PROVIDER}/`)
-    ? modelId
-    : `${OSAURUS_NOUS_PROVIDER}/${modelId}`
+export const osaurusModelId = (modelId: string) => (modelId.startsWith(`${OSAURUS_NOUS_PROVIDER}/`) ? modelId : `${OSAURUS_NOUS_PROVIDER}/${modelId}`)
 
 // Same catalog as the direct Codex export, but slugged the way Osaurus addresses
 // remote models so /model switches keep matching the provider's model names.
 export function buildCodexOsaurusModelCatalogJson(models: ExportableModel[]): ModelCatalog {
   const catalog = buildModelCatalogJson(models)
-  return { models: catalog.models.map((entry) => ({ ...entry, slug: osaurusModelId(entry.slug) })) }
+  return {
+    models: catalog.models.map((entry) => ({
+      ...entry,
+      slug: osaurusModelId(entry.slug)
+    }))
+  }
 }
 
 export function buildCodexOsaurusConfigToml(models: ExportableModel[]): string {

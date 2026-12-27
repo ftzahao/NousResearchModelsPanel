@@ -34,7 +34,10 @@ test("derives maxOutputTokens as contextWindow / 8 and maxInputTokens as the rem
   ]
   for (const c of cases) {
     const entry = buildGcmpCompatibleModels([
-      { ...model, top_provider: { context_length: c.context_length } } as unknown as ExportableModel
+      {
+        ...model,
+        top_provider: { context_length: c.context_length }
+      } as unknown as ExportableModel
     ])[0]!
     expect(entry.maxOutputTokens).toBe(c.maxOutput)
     expect(entry.maxInputTokens).toBe(c.maxInput)
@@ -70,10 +73,15 @@ test("omits tokenPricing for free models and includes it for priced ones", () =>
       input_cache_read: "0.00000002",
       input_cache_write: "0.00000025"
     },
-    architecture: { input_modalities: ["text", "image"], output_modalities: ["text"] }
+    architecture: {
+      input_modalities: ["text", "image"],
+      output_modalities: ["text"]
+    }
   } as unknown as ExportableModel
   const pricedEntries = buildGcmpCompatibleModels([priced])
-  expect(pricedEntries[0]!.tokenPricing).toEqual({ USD: [0.2, 1.2, 0.02, 0.25] })
+  expect(pricedEntries[0]!.tokenPricing).toEqual({
+    USD: [0.2, 1.2, 0.02, 0.25]
+  })
   expect(pricedEntries[0]!.capabilities.imageInput).toBe(true)
 
   const freeEntries = buildGcmpCompatibleModels([
@@ -89,7 +97,11 @@ test("omits tokenPricing for free models and includes it for priced ones", () =>
 test("tokenPricing.USD only appends cache prices that exist", () => {
   const cacheReadOnly = {
     ...model,
-    pricing: { prompt: "0.00000006", completion: "0.0000002", input_cache_read: "0.000000012" }
+    pricing: {
+      prompt: "0.00000006",
+      completion: "0.0000002",
+      input_cache_read: "0.000000012"
+    }
   } as unknown as ExportableModel
   expect(buildGcmpCompatibleModels([cacheReadOnly])[0]!.tokenPricing).toEqual({
     USD: [0.06, 0.2, 0.012]

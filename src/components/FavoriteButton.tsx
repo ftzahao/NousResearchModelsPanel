@@ -3,15 +3,7 @@ import { Star } from "lucide-react"
 import { useLang } from "../i18n"
 import { useTheme } from "../contexts"
 
-export function FavoriteButton({
-  active,
-  onToggle,
-  size = 14
-}: {
-  active: boolean
-  onToggle: () => void
-  size?: number
-}) {
+export function FavoriteButton({ active, onToggle, size = 14 }: { active: boolean; onToggle: () => void; size?: number }) {
   const { t } = useLang()
   const { theme } = useTheme()
   const isDark = theme === "dark"
@@ -26,13 +18,7 @@ export function FavoriteButton({
 
   return (
     <span className="relative inline-flex flex-shrink-0">
-      {bursting && (
-        <span
-          aria-hidden
-          className="favorite-burst absolute inset-0 m-auto rounded-full"
-          style={{ width: size, height: size }}
-        />
-      )}
+      {bursting && <span aria-hidden className="favorite-burst absolute inset-0 m-auto rounded-full" style={{ width: size, height: size }} />}
       <button
         type="button"
         title={active ? t.removeFavorite : t.addFavorite}
@@ -53,11 +39,7 @@ export function FavoriteButton({
                 : "text-gray-400 hover:text-amber-500 hover:bg-gray-100"
         }`}
       >
-        <Star
-          size={size}
-          fill={active || bursting ? "currentColor" : "none"}
-          className={bursting ? "favorite-icon-pop" : undefined}
-        />
+        <Star size={size} fill={active || bursting ? "currentColor" : "none"} className={bursting ? "favorite-icon-pop" : undefined} />
       </button>
     </span>
   )

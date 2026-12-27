@@ -57,9 +57,7 @@ export function buildGcmpCompatibleModels(models: ExportableModel[]): GcmpCompat
       modelsEndpoint: "/models",
       name: model.name,
       provider: NOUS_PROVIDER_ID,
-      ...(model.reasoning?.supported_efforts?.length
-        ? { reasoningEffort: model.reasoning.supported_efforts }
-        : {}),
+      ...(model.reasoning?.supported_efforts?.length ? { reasoningEffort: model.reasoning.supported_efforts } : {}),
       sdkMode: "openai",
       ...(promptPrice || completionPrice ? { tokenPricing: { USD: usd } } : {}),
       ...(model.description ? { tooltip: model.description } : {})

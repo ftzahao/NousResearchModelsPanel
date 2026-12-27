@@ -30,7 +30,10 @@ test("builds a GitHub Copilot chatLanguageModels.json provider config", () => {
 test("marks vision and toolCalling from modalities and parameters", () => {
   const multimodal = {
     ...model,
-    architecture: { input_modalities: ["text", "image"], output_modalities: ["text"] },
+    architecture: {
+      input_modalities: ["text", "image"],
+      output_modalities: ["text"]
+    },
     supported_parameters: ["temperature"]
   } as unknown as ExportableModel
   const entry = buildGithubCopilotLanguageModels([multimodal])[0]!.models[0]!

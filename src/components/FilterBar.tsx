@@ -1,22 +1,5 @@
 import React, { useEffect, useRef, useState } from "react"
-import {
-  Search,
-  Brain,
-  Sparkles,
-  Grid3X3,
-  List,
-  Table,
-  LayoutGrid,
-  X,
-  XCircle,
-  BadgePercent,
-  Star,
-  AlertTriangle,
-  ArrowDownToLine,
-  ArrowUpFromLine,
-  ChevronDown,
-  RotateCcw
-} from "lucide-react"
+import { Search, Brain, Sparkles, Grid3X3, List, Table, LayoutGrid, X, XCircle, BadgePercent, Star, AlertTriangle, ArrowDownToLine, ArrowUpFromLine, ChevronDown, RotateCcw } from "lucide-react"
 import type { ViewMode } from "../types"
 import { useLang } from "../i18n"
 import { useTheme } from "../contexts"
@@ -98,10 +81,8 @@ export function FilterBar({
     if (!providerOpen && !modalityOpen) return
     const onMouseDown = (e: MouseEvent) => {
       const target = e.target as Node
-      if (providerOpen && providerRef.current && !providerRef.current.contains(target))
-        setProviderOpen(false)
-      if (modalityOpen && modalityRef.current && !modalityRef.current.contains(target))
-        setModalityOpen(false)
+      if (providerOpen && providerRef.current && !providerRef.current.contains(target)) setProviderOpen(false)
+      if (modalityOpen && modalityRef.current && !modalityRef.current.contains(target)) setModalityOpen(false)
     }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -127,22 +108,12 @@ export function FilterBar({
 
   const toggleBtnClass = (active: boolean, tone: Tone = "brand") => {
     const activeStyles: Record<Tone, string> = {
-      brand: isDark
-        ? "bg-brand-500/20 text-brand-300 border-brand-500/40"
-        : "bg-brand-100 text-brand-700 border-brand-300",
-      green: isDark
-        ? "bg-green-500/20 text-green-300 border-green-500/30"
-        : "bg-green-100 text-green-700 border-green-300",
-      amber: isDark
-        ? "bg-amber-500/20 text-amber-300 border-amber-500/30"
-        : "bg-amber-100 text-amber-700 border-amber-300",
-      orange: isDark
-        ? "bg-orange-500/20 text-orange-300 border-orange-500/30"
-        : "bg-orange-100 text-orange-700 border-orange-300"
+      brand: isDark ? "bg-brand-500/20 text-brand-300 border-brand-500/40" : "bg-brand-100 text-brand-700 border-brand-300",
+      green: isDark ? "bg-green-500/20 text-green-300 border-green-500/30" : "bg-green-100 text-green-700 border-green-300",
+      amber: isDark ? "bg-amber-500/20 text-amber-300 border-amber-500/30" : "bg-amber-100 text-amber-700 border-amber-300",
+      orange: isDark ? "bg-orange-500/20 text-orange-300 border-orange-500/30" : "bg-orange-100 text-orange-700 border-orange-300"
     }
-    const inactiveStyles = isDark
-      ? "bg-gray-900/50 text-gray-400 border-white/5 hover:text-gray-200 hover:border-white/15"
-      : "bg-gray-100 text-gray-500 border-gray-200 hover:text-gray-700"
+    const inactiveStyles = isDark ? "bg-gray-900/50 text-gray-400 border-white/5 hover:text-gray-200 hover:border-white/15" : "bg-gray-100 text-gray-500 border-gray-200 hover:text-gray-700"
     return `px-2 sm:px-3 py-2 rounded-lg text-xs flex items-center gap-1.5 border transition-colors whitespace-nowrap ${active ? activeStyles[tone] : inactiveStyles}`
   }
 
@@ -163,37 +134,70 @@ export function FilterBar({
 
   const chips: { key: string; label: string; clear: () => void }[] = []
   if (search.trim()) {
-    chips.push({ key: "search", label: `“${search.trim()}”`, clear: () => setSearch("") })
+    chips.push({
+      key: "search",
+      label: `“${search.trim()}”`,
+      clear: () => setSearch("")
+    })
   }
   provider.forEach((p) =>
-    chips.push({ key: `p-${p}`, label: p, clear: () => setProvider(provider.filter((x) => x !== p)) })
+    chips.push({
+      key: `p-${p}`,
+      label: p,
+      clear: () => setProvider(provider.filter((x) => x !== p))
+    })
   )
   modality.forEach((m) =>
-    chips.push({ key: `m-${m}`, label: m, clear: () => setModality(modality.filter((x) => x !== m)) })
+    chips.push({
+      key: `m-${m}`,
+      label: m,
+      clear: () => setModality(modality.filter((x) => x !== m))
+    })
   )
   if (showReasoning)
-    chips.push({ key: "reasoning", label: t.reasoning, clear: () => setShowReasoning(false) })
+    chips.push({
+      key: "reasoning",
+      label: t.reasoning,
+      clear: () => setShowReasoning(false)
+    })
   if (showFree) chips.push({ key: "free", label: t.free, clear: () => setShowFree(false) })
   if (showDiscount)
-    chips.push({ key: "discount", label: t.discount, clear: () => setShowDiscount(false) })
+    chips.push({
+      key: "discount",
+      label: t.discount,
+      clear: () => setShowDiscount(false)
+    })
   if (showInputDiscount)
-    chips.push({ key: "input-discount", label: t.inputDiscount, clear: () => setShowInputDiscount(false) })
+    chips.push({
+      key: "input-discount",
+      label: t.inputDiscount,
+      clear: () => setShowInputDiscount(false)
+    })
   if (showOutputDiscount)
-    chips.push({ key: "output-discount", label: t.outputDiscount, clear: () => setShowOutputDiscount(false) })
+    chips.push({
+      key: "output-discount",
+      label: t.outputDiscount,
+      clear: () => setShowOutputDiscount(false)
+    })
   if (showFavorites)
-    chips.push({ key: "favorites", label: t.favorites, clear: () => setShowFavorites(false) })
+    chips.push({
+      key: "favorites",
+      label: t.favorites,
+      clear: () => setShowFavorites(false)
+    })
   if (sortBy !== "newest" && sortBy !== "custom")
-    chips.push({ key: "sort", label: sortLabels[sortBy] ?? sortBy, clear: () => setSortBy("newest") })
+    chips.push({
+      key: "sort",
+      label: sortLabels[sortBy] ?? sortBy,
+      clear: () => setSortBy("newest")
+    })
 
   return (
     <div className="glass relative z-20 rounded-2xl p-3 animate-fade-in">
       <div className="filter-inner flex flex-wrap items-center gap-2">
         {/* Search */}
         <div className="filter-search relative flex-1 min-w-[160px] sm:min-w-[200px]">
-          <Search
-            size={14}
-            className={`absolute left-3 top-1/2 -translate-y-1/2 ${textMuted(isDark)}`}
-          />
+          <Search size={14} className={`absolute left-3 top-1/2 -translate-y-1/2 ${textMuted(isDark)}`} />
           <input
             type="text"
             placeholder={t.searchPlaceholder}
@@ -205,18 +209,8 @@ export function FilterBar({
             className={inputClass}
           />
           {search && (
-            <button
-              type="button"
-              aria-label={t.clear}
-              onClick={() => setSearch("")}
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded"
-            >
-              <X
-                size={14}
-                className={
-                  isDark ? "text-gray-500 hover:text-gray-300" : "text-gray-400 hover:text-gray-600"
-                }
-              />
+            <button type="button" aria-label={t.clear} onClick={() => setSearch("")} className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded">
+              <X size={14} className={isDark ? "text-gray-500 hover:text-gray-300" : "text-gray-400 hover:text-gray-600"} />
             </button>
           )}
         </div>
@@ -233,15 +227,8 @@ export function FilterBar({
               }}
               className={dropdownBtnClass(providerOpen, provider.length > 0)}
             >
-              <span>
-                {provider.length === 0
-                  ? t.allProviders
-                  : `${t.providers} · ${provider.length}`}
-              </span>
-              <ChevronDown
-                size={13}
-                className={`transition-transform ${providerOpen ? "rotate-180" : ""}`}
-              />
+              <span>{provider.length === 0 ? t.allProviders : `${t.providers} · ${provider.length}`}</span>
+              <ChevronDown size={13} className={`transition-transform ${providerOpen ? "rotate-180" : ""}`} />
             </button>
             {providerOpen && (
               <div
@@ -250,16 +237,8 @@ export function FilterBar({
                 {providers.map((p) => {
                   const checked = provider.includes(p)
                   return (
-                    <label
-                      key={p}
-                      className={`flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm ${isDark ? "text-gray-300 hover:bg-white/5" : "text-gray-700 hover:bg-gray-100"}`}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => toggleProvider(p)}
-                        className="accent-brand-500"
-                      />
+                    <label key={p} className={`flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm ${isDark ? "text-gray-300 hover:bg-white/5" : "text-gray-700 hover:bg-gray-100"}`}>
+                      <input type="checkbox" checked={checked} onChange={() => toggleProvider(p)} className="accent-brand-500" />
                       {p}
                     </label>
                   )
@@ -286,15 +265,8 @@ export function FilterBar({
               }}
               className={dropdownBtnClass(modalityOpen, modality.length > 0)}
             >
-              <span>
-                {modality.length === 0
-                  ? t.allModalities
-                  : `${t.modalityFilter} · ${modality.length}`}
-              </span>
-              <ChevronDown
-                size={13}
-                className={`transition-transform ${modalityOpen ? "rotate-180" : ""}`}
-              />
+              <span>{modality.length === 0 ? t.allModalities : `${t.modalityFilter} · ${modality.length}`}</span>
+              <ChevronDown size={13} className={`transition-transform ${modalityOpen ? "rotate-180" : ""}`} />
             </button>
             {modalityOpen && (
               <div
@@ -303,16 +275,8 @@ export function FilterBar({
                 {modalities.map((m) => {
                   const checked = modality.includes(m)
                   return (
-                    <label
-                      key={m}
-                      className={`flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm ${isDark ? "text-gray-300 hover:bg-white/5" : "text-gray-700 hover:bg-gray-100"}`}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => toggleModality(m)}
-                        className="accent-brand-500"
-                      />
+                    <label key={m} className={`flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm ${isDark ? "text-gray-300 hover:bg-white/5" : "text-gray-700 hover:bg-gray-100"}`}>
+                      <input type="checkbox" checked={checked} onChange={() => toggleModality(m)} className="accent-brand-500" />
                       {m}
                     </label>
                   )
@@ -329,12 +293,7 @@ export function FilterBar({
               </div>
             )}
           </div>
-          <select
-            aria-label={t.newest}
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            className={selectClass}
-          >
+          <select aria-label={t.newest} value={sortBy} onChange={(e) => setSortBy(e.target.value)} className={selectClass}>
             <option value="newest">{t.newest}</option>
             <option value="favorites-first">{t.favoritesFirst}</option>
             <option value="prompt-asc">{t.priceLowHigh}</option>
@@ -351,59 +310,26 @@ export function FilterBar({
 
         {/* Toggles row */}
         <div className="filter-toggles flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            aria-pressed={showReasoning}
-            onClick={() => setShowReasoning(!showReasoning)}
-            className={toggleBtnClass(showReasoning, "brand")}
-          >
+          <button type="button" aria-pressed={showReasoning} onClick={() => setShowReasoning(!showReasoning)} className={toggleBtnClass(showReasoning, "brand")}>
             <Brain size={12} /> {t.reasoning}
           </button>
-          <button
-            type="button"
-            aria-pressed={showFree}
-            onClick={() => setShowFree(!showFree)}
-            className={toggleBtnClass(showFree, "green")}
-          >
+          <button type="button" aria-pressed={showFree} onClick={() => setShowFree(!showFree)} className={toggleBtnClass(showFree, "green")}>
             <Sparkles size={12} /> {t.free}
           </button>
-          <button
-            type="button"
-            aria-pressed={showDiscount}
-            onClick={() => setShowDiscount(!showDiscount)}
-            className={toggleBtnClass(showDiscount, "amber")}
-          >
+          <button type="button" aria-pressed={showDiscount} onClick={() => setShowDiscount(!showDiscount)} className={toggleBtnClass(showDiscount, "amber")}>
             <BadgePercent size={12} /> {t.discount}
           </button>
-          <button
-            type="button"
-            aria-pressed={showInputDiscount}
-            onClick={() => setShowInputDiscount(!showInputDiscount)}
-            className={toggleBtnClass(showInputDiscount, "amber")}
-          >
+          <button type="button" aria-pressed={showInputDiscount} onClick={() => setShowInputDiscount(!showInputDiscount)} className={toggleBtnClass(showInputDiscount, "amber")}>
             <ArrowDownToLine size={12} /> {t.inputDiscount}
           </button>
-          <button
-            type="button"
-            aria-pressed={showOutputDiscount}
-            onClick={() => setShowOutputDiscount(!showOutputDiscount)}
-            className={toggleBtnClass(showOutputDiscount, "orange")}
-          >
+          <button type="button" aria-pressed={showOutputDiscount} onClick={() => setShowOutputDiscount(!showOutputDiscount)} className={toggleBtnClass(showOutputDiscount, "orange")}>
             <ArrowUpFromLine size={12} /> {t.outputDiscount}
           </button>
-          <button
-            type="button"
-            aria-pressed={showFavorites}
-            onClick={() => setShowFavorites(!showFavorites)}
-            className={toggleBtnClass(showFavorites, "amber")}
-          >
+          <button type="button" aria-pressed={showFavorites} onClick={() => setShowFavorites(!showFavorites)} className={toggleBtnClass(showFavorites, "amber")}>
             <Star size={12} fill={showFavorites ? "currentColor" : "none"} /> {t.favorites}
             {favoriteCount > 0 && <span className="opacity-70">({favoriteCount})</span>}
             {missingFavoriteCount > 0 && (
-              <span
-                title={t.missingFavoritesTitle}
-                className={`flex items-center gap-0.5 ${isDark ? "text-red-400/90" : "text-red-500/90"}`}
-              >
+              <span title={t.missingFavoritesTitle} className={`flex items-center gap-0.5 ${isDark ? "text-red-400/90" : "text-red-500/90"}`}>
                 <AlertTriangle size={10} />
                 {missingFavoriteCount} {t.missingFavoritesCount}
               </span>
@@ -470,9 +396,7 @@ export function FilterBar({
       </div>
 
       {chips.length > 0 && (
-        <div
-          className={`mt-2.5 flex flex-wrap items-center gap-1.5 border-t pt-2.5 ${isDark ? "border-white/5" : "border-gray-100"}`}
-        >
+        <div className={`mt-2.5 flex flex-wrap items-center gap-1.5 border-t pt-2.5 ${isDark ? "border-white/5" : "border-gray-100"}`}>
           {chips.map((chip) => (
             <button
               type="button"

@@ -34,18 +34,13 @@ interface TextFormatModule {
 
 const formatModule = (loaded: any): TextFormatModule => {
   const source = typeof loaded?.parse === "function" ? loaded : loaded?.default
-  if (typeof source?.parse !== "function" || typeof source?.stringify !== "function")
-    throw new TypeError("Unsupported format module")
+  if (typeof source?.parse !== "function" || typeof source?.stringify !== "function") throw new TypeError("Unsupported format module")
   return source
 }
 
 const yaml = formatModule(await importModule(isDeno ? "https://esm.sh/yaml@2.9.1" : "yaml"))
-const toml = formatModule(
-  await importModule(isDeno ? "https://esm.sh/smol-toml@1.9.1" : "smol-toml")
-)
-const BigNumber: any = (
-  await importModule(isDeno ? "https://esm.sh/bignumber.js@11.1.5" : "bignumber.js")
-).default
+const toml = formatModule(await importModule(isDeno ? "https://esm.sh/smol-toml@1.9.1" : "smol-toml"))
+const BigNumber: any = (await importModule(isDeno ? "https://esm.sh/bignumber.js@11.1.5" : "bignumber.js")).default
 
 export const MERGE_CLI_MESSAGES = {
   zh: {
@@ -88,8 +83,7 @@ export const MERGE_CLI_MESSAGES = {
     keptSecrets: "已保留目标文件中已有的 API Key",
     commentsLost: "被替换的片段含有注释，这些注释会丢失",
     fallbackRewrite: "文本定位失败，改为整文件重写",
-    catalogWarning:
-      "未找到 models.json，model_catalog_json 保留原占位符；请把 config.toml 和 models.json 一起传入",
+    catalogWarning: "未找到 models.json，model_catalog_json 保留原占位符；请把 config.toml 和 models.json 一起传入",
     errShape: "结构不符合预期：%s",
     summary: "完成",
     countMerged: "合并",
@@ -110,8 +104,7 @@ export const MERGE_CLI_MESSAGES = {
     oneCopy: "复制命令",
     oneCopied: "已复制",
     needSelection: "请先选择模型，再复制命令",
-    remoteNote:
-      "运行时需要网络权限（--allow-net）拉取模型列表；--reload 确保每次都取最新的 merge.ts"
+    remoteNote: "运行时需要网络权限（--allow-net）拉取模型列表；--reload 确保每次都取最新的 merge.ts"
   },
   en: {
     usage: [
@@ -153,8 +146,7 @@ export const MERGE_CLI_MESSAGES = {
     keptSecrets: "Kept the existing API key from the target file",
     commentsLost: "The replaced fragment contains comments; those comments will be lost",
     fallbackRewrite: "Could not locate text span; fell back to rewriting the whole file",
-    catalogWarning:
-      "models.json not found; model_catalog_json keeps its placeholder — pass config.toml and models.json together",
+    catalogWarning: "models.json not found; model_catalog_json keeps its placeholder — pass config.toml and models.json together",
     errShape: "Unexpected structure: %s",
     summary: "Done",
     countMerged: "merged",
@@ -175,8 +167,7 @@ export const MERGE_CLI_MESSAGES = {
     oneCopy: "Copy command",
     oneCopied: "Copied",
     needSelection: "Select models first, then copy the command",
-    remoteNote:
-      "Requires network permission (--allow-net) to fetch the model list; --reload always re-fetches the latest merge.ts"
+    remoteNote: "Requires network permission (--allow-net) to fetch the model list; --reload always re-fetches the latest merge.ts"
   }
 }
 
@@ -201,8 +192,7 @@ export class MergeError extends Error {
   }
 }
 
-const errShape = (detail?: string): MergeError =>
-  new MergeError({ key: "errShape", args: detail ? [detail] : [] })
+const errShape = (detail?: string): MergeError => new MergeError({ key: "errShape", args: detail ? [detail] : [] })
 
 export interface TargetBase {
   home: string
@@ -339,8 +329,7 @@ function dedupeNotices(notices: Notice[]): Notice[] {
 export function preserveSecrets(exported: unknown, target: unknown): void {
   const SECRET_KEY = /api[-_]?key|authorization|token|secret|password/i
   const REFERENCE = /YOUR_[A-Z0-9_]+|\$\{input:|\{env:[^}]+\}|^\$[A-Z_][A-Z0-9_]*$|^os\.envir/i
-  const isReference = (v: unknown): boolean =>
-    typeof v === "string" && (v.trim() === "" || REFERENCE.test(v))
+  const isReference = (v: unknown): boolean => typeof v === "string" && (v.trim() === "" || REFERENCE.test(v))
 
   if (Array.isArray(exported) && Array.isArray(target)) {
     exported.forEach((item, i) => {
@@ -351,14 +340,7 @@ export function preserveSecrets(exported: unknown, target: unknown): void {
   if (!isObj(exported) || !isObj(target)) return
   for (const [k, v] of Object.entries(exported)) {
     const tv = target[k]
-    if (
-      typeof v === "string" &&
-      SECRET_KEY.test(k) &&
-      isReference(v) &&
-      typeof tv === "string" &&
-      tv.trim() !== "" &&
-      !isReference(tv)
-    ) {
+    if (typeof v === "string" && SECRET_KEY.test(k) && isReference(v) && typeof tv === "string" && tv.trim() !== "" && !isReference(tv)) {
       exported[k] = tv
       continue
     }
@@ -390,13 +372,7 @@ export function fillApiKey(value: unknown, apiKey: string): void {
 // shared merge drivers
 // ---------------------------------------------------------------------------
 
-function applyJson(
-  ctx: MergeContext,
-  merged: unknown,
-  paths: readonly (readonly string[])[],
-  notices: Notice[],
-  format: Format = "json"
-): MergeResult {
+function applyJson(ctx: MergeContext, merged: unknown, paths: readonly (readonly string[])[], notices: Notice[], format: Format = "json"): MergeResult {
   if (ctx.targetText === null) {
     return {
       text: serializeByFormat(merged, format, detectIndent(ctx.exportText)),
@@ -405,8 +381,7 @@ function applyJson(
       notices
     }
   }
-  if (deepEqual(ctx.targetParsed, merged))
-    return { text: ctx.targetText, merged, changes: [], notices }
+  if (deepEqual(ctx.targetParsed, merged)) return { text: ctx.targetText, merged, changes: [], notices }
 
   const indent = detectIndent(ctx.targetText)
   let text = ctx.targetText
@@ -431,8 +406,7 @@ function applyJsonRootArray(ctx: MergeContext, merged: unknown, notices: Notice[
       changes: [],
       notices
     }
-  if (deepEqual(ctx.targetParsed, merged))
-    return { text: ctx.targetText, merged, changes: [], notices }
+  if (deepEqual(ctx.targetParsed, merged)) return { text: ctx.targetText, merged, changes: [], notices }
   if (hasJsonComments(ctx.targetText)) notices.push({ key: "commentsLost" })
   return {
     text: JSON.stringify(merged, null, detectIndent(ctx.targetText)) + "\n",
@@ -450,7 +424,12 @@ function finishYaml(
   changeLabel: string
 ): MergeResult {
   if (ctx.targetText === null)
-    return { text: serializeByFormat(merged, "yaml"), merged, changes: [], notices }
+    return {
+      text: serializeByFormat(merged, "yaml"),
+      merged,
+      changes: [],
+      notices
+    }
   const out = run(ctx.targetText, ctx.targetParsed, merged)
   if (out.action === "skip") return { text: ctx.targetText, merged, changes: [], notices }
   if (out.action === "rewrite") notices.push({ key: "fallbackRewrite" })
@@ -503,28 +482,21 @@ export interface TomlSpliceOutcome extends SpliceOutcome {
 }
 
 /** A single targeted TOML edit: a top-level scalar or a whole `[table]` block. */
-export type TomlOp =
-  | { kind: "scalar"; key: string; value: unknown }
-  | { kind: "table"; key: string; value: Record<string, unknown> }
+export type TomlOp = { kind: "scalar"; key: string; value: unknown } | { kind: "table"; key: string; value: Record<string, unknown> }
 
 /** Thrown when the target text cannot be spliced at the requested location. */
 export class SpliceError extends Error {}
 
-export const isObj = (v: unknown): v is Record<string, unknown> =>
-  typeof v === "object" && v !== null && !Array.isArray(v)
+export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v)
 
 export function deepEqual(a: unknown, b: unknown): boolean {
   if (Object.is(a, b)) return true
   if (a instanceof Date && b instanceof Date) return a.getTime() === b.getTime()
-  if (Array.isArray(a) && Array.isArray(b))
-    return a.length === b.length && a.every((value, i) => deepEqual(value, b[i]))
+  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((value, i) => deepEqual(value, b[i]))
   if (!isObj(a) || !isObj(b)) return false
   const aKeys = Object.keys(a)
   const bKeys = Object.keys(b)
-  return (
-    aKeys.length === bKeys.length &&
-    aKeys.every((key) => Object.hasOwn(b, key) && deepEqual(a[key], b[key]))
-  )
+  return aKeys.length === bKeys.length && aKeys.every((key) => Object.hasOwn(b, key) && deepEqual(a[key], b[key]))
 }
 
 export function escapeRegExp(s: string): string {
@@ -743,8 +715,7 @@ function scanJsonValue(s: string, i: number): number {
   }
   let j = i
   while (j < s.length && !",}]\n/".includes(s[j] ?? "")) j++
-  while (j > i && (s[j - 1] === " " || s[j - 1] === "\t" || s[j - 1] === "\r" || s[j - 1] === "\n"))
-    j--
+  while (j > i && (s[j - 1] === " " || s[j - 1] === "\t" || s[j - 1] === "\r" || s[j - 1] === "\n")) j--
   return j
 }
 
@@ -818,14 +789,7 @@ function scanObjectStats(s: string, objStart: number, close: number): InsertStat
   return stats
 }
 
-function insertIntoObject(
-  s: string,
-  objStart: number,
-  key: string,
-  value: unknown,
-  childrenCol: number,
-  indent: string
-): string {
+function insertIntoObject(s: string, objStart: number, key: string, value: unknown, childrenCol: number, indent: string): string {
   const close = scanJsonValue(s, objStart) - 1
   if (s[close] !== "}") throw new SpliceError(`unbalanced object at ${objStart}`)
   const stats = scanObjectStats(s, objStart, close)
@@ -845,9 +809,7 @@ function insertIntoObject(
   let mid = s.slice(insertPos, close)
   if (mid.trim() === "") mid = "\n"
   else if (!mid.endsWith("\n")) mid += "\n"
-  return (
-    s.slice(0, insertPos) + (needsComma ? "," : "") + mid + entry + "\n" + closePad + s.slice(close)
-  )
+  return s.slice(0, insertPos) + (needsComma ? "," : "") + mid + entry + "\n" + closePad + s.slice(close)
 }
 
 function rewriteJson(merged: unknown, indent: string, original: string): SpliceOutcome {
@@ -858,12 +820,7 @@ function rewriteJson(merged: unknown, indent: string, original: string): SpliceO
   }
 }
 
-export function spliceJsonPath(
-  text: string,
-  path: readonly string[],
-  merged: unknown,
-  indent: string
-): SpliceOutcome {
+export function spliceJsonPath(text: string, path: readonly string[], merged: unknown, indent: string): SpliceOutcome {
   const value = getAtPath(merged, path)
   if (value === undefined) throw new SpliceError(`missing merged value at ${path.join(".")}`)
 
@@ -890,9 +847,7 @@ export function spliceJsonPath(
       const old = text.slice(span.valueStart, span.valueEnd)
       const current = tryParseJsonc(old)
       if (deepEqual(current, subtree)) return { text, action: "skip", commentLoss: false }
-      const rendered = old.includes("\n")
-        ? renderValue(subtree, colOf(text, span.keyStart), indent)
-        : JSON.stringify(subtree)
+      const rendered = old.includes("\n") ? renderValue(subtree, colOf(text, span.keyStart), indent) : JSON.stringify(subtree)
       return {
         text: text.slice(0, span.valueStart) + rendered + text.slice(span.valueEnd),
         action: "replace",
@@ -924,16 +879,10 @@ function yamlBlockLines(key: string, value: unknown): string[] {
     .split("\n")
 }
 
-export function spliceYamlKey(
-  text: string,
-  key: string,
-  targetParsed: unknown,
-  merged: unknown
-): SpliceOutcome {
+export function spliceYamlKey(text: string, key: string, targetParsed: unknown, merged: unknown): SpliceOutcome {
   const value = getAtPath(merged, [key])
   const current = isObj(targetParsed) ? targetParsed[key] : undefined
-  if (deepEqual(current, value) && current !== undefined)
-    return { text, action: "skip", commentLoss: false }
+  if (deepEqual(current, value) && current !== undefined) return { text, action: "skip", commentLoss: false }
 
   const lines = text.split("\n")
   const plain = new RegExp(`^${escapeRegExp(key)}\\s*:`)
@@ -951,7 +900,11 @@ export function spliceYamlKey(
     const base = text.replace(/\s*$/, "")
     const head = base === "" ? "" : base.endsWith("\n") ? base : base + "\n"
     const sep = base === "" ? "" : "\n"
-    return { text: head + sep + block.join("\n") + "\n", action: "append", commentLoss: false }
+    return {
+      text: head + sep + block.join("\n") + "\n",
+      action: "append",
+      commentLoss: false
+    }
   }
 
   let boundary = lines.length
@@ -980,11 +933,7 @@ export function spliceYamlKey(
   }
 }
 
-export function spliceYamlRootArray(
-  text: string,
-  targetParsed: unknown,
-  merged: unknown
-): SpliceOutcome {
+export function spliceYamlRootArray(text: string, targetParsed: unknown, merged: unknown): SpliceOutcome {
   if (!Array.isArray(targetParsed)) throw new SpliceError("target is not a YAML sequence")
   if (deepEqual(targetParsed, merged)) return { text, action: "skip", commentLoss: false }
 
@@ -1040,12 +989,7 @@ function tomlTableBlock(op: Extract<TomlOp, { kind: "table" }>): string[] | null
   return [`[${op.key}]`, ...body]
 }
 
-export function spliceToml(
-  text: string,
-  targetParsed: unknown,
-  ops: readonly TomlOp[],
-  merged: unknown
-): TomlSpliceOutcome {
+export function spliceToml(text: string, targetParsed: unknown, ops: readonly TomlOp[], merged: unknown): TomlSpliceOutcome {
   let lines = text.split("\n")
   const changes: string[] = []
   let commentLoss = false
@@ -1172,12 +1116,7 @@ function rules(): Rule[] {
     fileNames: ["models.json"],
     format: "json",
     noBackup: true,
-    sniff: (p, f) =>
-      f === "json" &&
-      isObj(p) &&
-      Array.isArray(p.models) &&
-      isObj(p.models[0]) &&
-      ("truncation_policy" in p.models[0] || "shell_type" in p.models[0]),
+    sniff: (p, f) => f === "json" && isObj(p) && Array.isArray(p.models) && isObj(p.models[0]) && ("truncation_policy" in p.models[0] || "shell_type" in p.models[0]),
     targets: (b) => [b.modelsDest],
     createPath: (b) => b.modelsDest,
     merge: (ctx) => ({
@@ -1194,11 +1133,7 @@ function rules(): Rule[] {
     displayName: "codex / codex-osaurus",
     fileNames: ["config.toml"],
     format: "toml",
-    sniff: (p, f) =>
-      f === "toml" &&
-      isObj(p) &&
-      typeof p.model_provider === "string" &&
-      ("model_catalog_json" in p || isObj(p.model_providers)),
+    sniff: (p, f) => f === "toml" && isObj(p) && typeof p.model_provider === "string" && ("model_catalog_json" in p || isObj(p.model_providers)),
     targets: (b) => [join(b.home, ".codex", "config.toml")],
     createPath: (b) => join(b.home, ".codex", "config.toml"),
     merge: (ctx) => {
@@ -1211,25 +1146,39 @@ function rules(): Rule[] {
       }
       if (typeof exp.model_catalog_json === "string") {
         if (ctx.modelsPath) {
-          ops.push({ kind: "scalar", key: "model_catalog_json", value: ctx.modelsPath })
+          ops.push({
+            kind: "scalar",
+            key: "model_catalog_json",
+            value: ctx.modelsPath
+          })
         } else {
           const existing = isObj(ctx.targetParsed) ? ctx.targetParsed.model_catalog_json : undefined
           const keepExisting = typeof existing === "string" && existing !== CATALOG_PLACEHOLDER
           if (!keepExisting)
-            ops.push({ kind: "scalar", key: "model_catalog_json", value: undefined })
+            ops.push({
+              kind: "scalar",
+              key: "model_catalog_json",
+              value: undefined
+            })
           notices.push({ key: "catalogWarning" })
         }
       }
       if (isObj(exp.features)) {
-        const targetFeatures =
-          isObj(ctx.targetParsed) && isObj(ctx.targetParsed.features)
-            ? ctx.targetParsed.features
-            : {}
-        ops.push({ kind: "table", key: "features", value: { ...targetFeatures, ...exp.features } })
+        const targetFeatures = isObj(ctx.targetParsed) && isObj(ctx.targetParsed.features) ? ctx.targetParsed.features : {}
+        ops.push({
+          kind: "table",
+          key: "features",
+          value: { ...targetFeatures, ...exp.features }
+        })
       }
       if (isObj(exp.model_providers)) {
         for (const [pid, body] of Object.entries(exp.model_providers)) {
-          if (isObj(body)) ops.push({ kind: "table", key: `model_providers.${pid}`, value: body })
+          if (isObj(body))
+            ops.push({
+              kind: "table",
+              key: `model_providers.${pid}`,
+              value: body
+            })
         }
       }
       const base = ctx.targetText ?? ctx.exportText
@@ -1247,11 +1196,7 @@ function rules(): Rule[] {
     displayName: "ZCode",
     fileNames: ["zcode-provider-config.json"],
     format: "json",
-    sniff: (p) =>
-      isObj(p) &&
-      p.schemaVersion === 1 &&
-      isObj(p.config) &&
-      isObj(asObj(p.config).providerConfigRules),
+    sniff: (p) => isObj(p) && p.schemaVersion === 1 && isObj(p.config) && isObj(asObj(p.config).providerConfigRules),
     targets: (b) => [join(b.home, ".zcode", "v2", "provider_config.json")],
     createPath: (b) => join(b.home, ".zcode", "v2", "provider_config.json"),
     merge: (ctx) => {
@@ -1279,16 +1224,10 @@ function rules(): Rule[] {
         const old = tRules.find((x) => isObj(x) && x.providerId === r.providerId)
         if (old) preserveSecrets(r, old)
       }
-      const providerRules = [
-        ...tRules.filter((x) => !(isObj(x) && x.providerId === "nous")),
-        ...eRules
-      ]
+      const providerRules = [...tRules.filter((x) => !(isObj(x) && x.providerId === "nous")), ...eRules]
 
       const tModelRules = listOf(tmc.providerModelRules)
-      const modelRules = [
-        ...tModelRules.filter((x) => !(isObj(x) && x.providerId === "nous")),
-        ...listOf(emc.providerModelRules)
-      ]
+      const modelRules = [...tModelRules.filter((x) => !(isObj(x) && x.providerId === "nous")), ...listOf(emc.providerModelRules)]
       const manualRules = listOf(tmc.manualProviderModelRules)
 
       const base = asObj(ctx.targetParsed)
@@ -1313,8 +1252,7 @@ function rules(): Rule[] {
         ["config", "providerConfigRules", "providerRules"],
         ["config", "modelConfigRules", "providerModelRules"]
       ]
-      if (base.schemaVersion === undefined && exp.schemaVersion !== undefined)
-        paths.push(["schemaVersion"])
+      if (base.schemaVersion === undefined && exp.schemaVersion !== undefined) paths.push(["schemaVersion"])
       return applyJson(ctx, merged, paths, notices)
     }
   })
@@ -1326,10 +1264,7 @@ function rules(): Rule[] {
     fileNames: ["dsh-llm-pi-ai.yaml"],
     format: "yaml",
     sniff: (p) => isObj(p) && isObj(p["llm-pi-ai"]) && isObj(asObj(p["llm-pi-ai"]).providers),
-    targets: (b) => [
-      join(b.home, ".dsh", "profiles", dshProfile(), "settings.yaml"),
-      join(b.home, ".dsh", "settings.yaml")
-    ],
+    targets: (b) => [join(b.home, ".dsh", "profiles", dshProfile(), "settings.yaml"), join(b.home, ".dsh", "settings.yaml")],
     createPath: (b) => join(b.home, ".dsh", "profiles", dshProfile(), "settings.yaml"),
     merge: (ctx) => {
       const notices: Notice[] = []
@@ -1360,14 +1295,11 @@ function rules(): Rule[] {
         if (isObj(old)) preserveSecrets(copy, old)
         providers[name] = copy
       }
-      const merged = { ...t, "llm-pi-ai": { ...tEntry, ...expEntry, providers } }
-      return finishYaml(
-        ctx,
-        merged,
-        (text, tp, m) => spliceYamlKey(text, "llm-pi-ai", tp, m),
-        notices,
-        "llm-pi-ai"
-      )
+      const merged = {
+        ...t,
+        "llm-pi-ai": { ...tEntry, ...expEntry, providers }
+      }
+      return finishYaml(ctx, merged, (text, tp, m) => spliceYamlKey(text, "llm-pi-ai", tp, m), notices, "llm-pi-ai")
     }
   })
 
@@ -1377,26 +1309,20 @@ function rules(): Rule[] {
     displayName: "DeepSeek Harness cordis.patch.yml",
     fileNames: ["dsh-desktop-cordis-patch.yml"],
     format: "yaml",
-    sniff: (p) =>
-      Array.isArray(p) &&
-      p.some(
-        (e) =>
-          isObj(e) &&
-          typeof e.id === "string" &&
-          typeof e.name === "string" &&
-          e.name.startsWith("@deepseek-ai/")
-      ),
-    targets: (b) => [
-      join(b.home, ".dsh", "cordis.patch.yml"),
-      join(b.home, ".dsh", "profiles", dshProfile(), "cordis.patch.yml")
-    ],
+    sniff: (p) => Array.isArray(p) && p.some((e) => isObj(e) && typeof e.id === "string" && typeof e.name === "string" && e.name.startsWith("@deepseek-ai/")),
+    targets: (b) => [join(b.home, ".dsh", "cordis.patch.yml"), join(b.home, ".dsh", "profiles", dshProfile(), "cordis.patch.yml")],
     createPath: (b) => join(b.home, ".dsh", "profiles", dshProfile(), "cordis.patch.yml"),
     merge: (ctx) => {
       const notices: Notice[] = []
       const exp = ctx.exportParsed
       if (!Array.isArray(exp)) throw errShape("patch entries")
       if (ctx.targetText === null)
-        return { text: serializeByFormat(exp, "yaml"), merged: exp, changes: [], notices }
+        return {
+          text: serializeByFormat(exp, "yaml"),
+          merged: exp,
+          changes: [],
+          notices
+        }
       const t = ctx.targetParsed
       if (!Array.isArray(t)) throw errShape("target")
       const merged = t.map((entry) => {
@@ -1411,13 +1337,7 @@ function rules(): Rule[] {
         if (!isObj(e)) continue
         if (!t.some((x) => isObj(x) && x.id === e.id)) merged.push(e)
       }
-      return finishYaml(
-        ctx,
-        merged,
-        (text, tp, m) => spliceYamlRootArray(text, tp, m),
-        notices,
-        "[]"
-      )
+      return finishYaml(ctx, merged, (text, tp, m) => spliceYamlRootArray(text, tp, m), notices, "[]")
     }
   })
 
@@ -1429,10 +1349,7 @@ function rules(): Rule[] {
     format: "yaml",
     sniff: (p) =>
       (Array.isArray(p) && isObj(p[0]) && "model_name" in p[0] && "litellm_params" in p[0]) ||
-      (isObj(p) &&
-        Array.isArray(p.model_list) &&
-        isObj(p.model_list[0]) &&
-        "litellm_params" in p.model_list[0]),
+      (isObj(p) && Array.isArray(p.model_list) && isObj(p.model_list[0]) && "litellm_params" in p.model_list[0]),
     targets: (b) => [join(b.home, ".litellm", "config.yaml")],
     createPath: (b) => join(b.home, ".litellm", "config.yaml"),
     merge: (ctx) => {
@@ -1446,9 +1363,7 @@ function rules(): Rule[] {
               throw errShape("model_list")
             })()
       const upsertEntries = (list: unknown[]): unknown[] => {
-        const kept = list.filter(
-          (x) => !isObj(x) || !String(x.model_name ?? "").startsWith("nous/")
-        )
+        const kept = list.filter((x) => !isObj(x) || !String(x.model_name ?? "").startsWith("nous/"))
         const items = entries.map((e) => {
           if (!isObj(e)) return e
           const old = list.find((y) => isObj(y) && y.model_name === e.model_name)
@@ -1461,31 +1376,24 @@ function rules(): Rule[] {
 
       if (ctx.targetText === null) {
         const merged = { model_list: upsertEntries([]) }
-        return { text: serializeByFormat(merged, "yaml"), merged, changes: [], notices }
+        return {
+          text: serializeByFormat(merged, "yaml"),
+          merged,
+          changes: [],
+          notices
+        }
       }
       const t = ctx.targetParsed
       if (Array.isArray(t)) {
         const merged = upsertEntries(t)
         if (deepEqual(t, merged)) return { text: ctx.targetText, merged, changes: [], notices }
-        return finishYaml(
-          ctx,
-          merged,
-          (text, tp, m) => spliceYamlRootArray(text, tp, m),
-          notices,
-          "[]"
-        )
+        return finishYaml(ctx, merged, (text, tp, m) => spliceYamlRootArray(text, tp, m), notices, "[]")
       }
       if (!isObj(t)) throw errShape("target")
       const current = t.model_list
       if (current !== undefined && !Array.isArray(current)) throw errShape("model_list")
       const merged = { ...t, model_list: upsertEntries(listOf(current)) }
-      return finishYaml(
-        ctx,
-        merged,
-        (text, tp, m) => spliceYamlKey(text, "model_list", tp, m),
-        notices,
-        "model_list"
-      )
+      return finishYaml(ctx, merged, (text, tp, m) => spliceYamlKey(text, "model_list", tp, m), notices, "model_list")
     }
   })
 
@@ -1496,11 +1404,7 @@ function rules(): Rule[] {
     fileNames: ["cliproxyapi-config.yaml"],
     format: "yaml",
     sniff: (p) => isObj(p) && Array.isArray(p["openai-compatibility"]),
-    targets: (b) => [
-      join(b.home, ".config", "cli-proxy-api", "config.yaml"),
-      "/opt/homebrew/etc/cliproxyapi.conf",
-      "/usr/local/etc/cliproxyapi.conf"
-    ],
+    targets: (b) => [join(b.home, ".config", "cli-proxy-api", "config.yaml"), "/opt/homebrew/etc/cliproxyapi.conf", "/usr/local/etc/cliproxyapi.conf"],
     // no createPath: without an existing config we cannot know where the proxy reads from
     merge: (ctx) => {
       const notices: Notice[] = []
@@ -1524,20 +1428,22 @@ function rules(): Rule[] {
       }
       if (ctx.targetText === null) {
         const merged = { "openai-compatibility": upsertEntries([]) }
-        return { text: serializeByFormat(merged, "yaml"), merged, changes: [], notices }
+        return {
+          text: serializeByFormat(merged, "yaml"),
+          merged,
+          changes: [],
+          notices
+        }
       }
       const t = ctx.targetParsed
       if (!isObj(t)) throw errShape("target")
       const current = t["openai-compatibility"]
       if (current !== undefined && !Array.isArray(current)) throw errShape("openai-compatibility")
-      const merged = { ...t, "openai-compatibility": upsertEntries(listOf(current)) }
-      return finishYaml(
-        ctx,
-        merged,
-        (text, tp, m) => spliceYamlKey(text, "openai-compatibility", tp, m),
-        notices,
-        "openai-compatibility"
-      )
+      const merged = {
+        ...t,
+        "openai-compatibility": upsertEntries(listOf(current))
+      }
+      return finishYaml(ctx, merged, (text, tp, m) => spliceYamlKey(text, "openai-compatibility", tp, m), notices, "openai-compatibility")
     }
   })
 
@@ -1552,9 +1458,7 @@ function rules(): Rule[] {
     sniff: (p: unknown) => boolean
     candidates: (b: TargetBase) => string[]
   }): Rule => {
-    const [exportKey, targetKey] = Array.isArray(opts.mapKey)
-      ? opts.mapKey
-      : [opts.mapKey, opts.mapKey]
+    const [exportKey, targetKey] = Array.isArray(opts.mapKey) ? opts.mapKey : [opts.mapKey, opts.mapKey]
     return {
       id: opts.id,
       displayName: opts.displayName,
@@ -1576,8 +1480,7 @@ function rules(): Rule[] {
           ...base,
           [targetKey]: { ...tMap, nous: entry }
         }
-        const addSchema =
-          opts.schema !== undefined && base.$schema === undefined && exp.$schema !== undefined
+        const addSchema = opts.schema !== undefined && base.$schema === undefined && exp.$schema !== undefined
         if (addSchema) merged.$schema = exp.$schema
         const paths: string[][] = [[targetKey, "nous"]]
         if (addSchema) paths.push(["$schema"])
@@ -1595,8 +1498,7 @@ function rules(): Rule[] {
       fileName: "mimocode.jsonc",
       mapKey: "provider",
       schema: MIMOCODE_EXPORT_SCHEMA,
-      sniff: (p) =>
-        isObj(p) && (p.$schema === MIMOCODE_EXPORT_SCHEMA || hasModelFieldWith(p, "modalities")),
+      sniff: (p) => isObj(p) && (p.$schema === MIMOCODE_EXPORT_SCHEMA || hasModelFieldWith(p, "modalities")),
       candidates: (b) => [join(xdgConfig(b.home), "mimocode", "mimocode.jsonc")]
     }),
     providerMapRule({
@@ -1606,15 +1508,8 @@ function rules(): Rule[] {
       // native v2 exports live under `providers`; v1 targets still use `provider`
       mapKey: ["providers", "providers"],
       schema: REF_EXPORT_SCHEMA,
-      sniff: (p) =>
-        isObj(p) &&
-        (p.$schema === REF_EXPORT_SCHEMA ||
-          (asObj(asObj(p.providers).nous).package === "aisdk:@ai-sdk/openai-compatible" &&
-            !hasModelFieldWith(p, "modalities"))),
-      candidates: (b) => [
-        join(xdgConfig(b.home), "opencode", "opencode.json"),
-        join(b.cwd, "opencode.json")
-      ]
+      sniff: (p) => isObj(p) && (p.$schema === REF_EXPORT_SCHEMA || (asObj(asObj(p.providers).nous).package === "aisdk:@ai-sdk/openai-compatible" && !hasModelFieldWith(p, "modalities"))),
+      candidates: (b) => [join(xdgConfig(b.home), "opencode", "opencode.json"), join(b.cwd, "opencode.json")]
     }),
     providerMapRule({
       id: "crush",
@@ -1622,9 +1517,7 @@ function rules(): Rule[] {
       fileName: "crush.json",
       mapKey: "providers",
       schema: CRUSH_EXPORT_SCHEMA,
-      sniff: (p) =>
-        isObj(p) &&
-        (p.$schema === CRUSH_EXPORT_SCHEMA || asObj(asObj(p.providers).nous).type === "openai"),
+      sniff: (p) => isObj(p) && (p.$schema === CRUSH_EXPORT_SCHEMA || asObj(asObj(p.providers).nous).type === "openai"),
       candidates: (b) => [join(xdgConfig(b.home), "crush", "crush.json"), join(b.cwd, "crush.json")]
     })
   )
@@ -1635,19 +1528,12 @@ function rules(): Rule[] {
     displayName: "Zed",
     fileNames: ["zed-language-models.json"],
     format: "json",
-    sniff: (p) =>
-      isObj(p) && isObj(p.language_models) && isObj(asObj(p.language_models).openai_compatible),
+    sniff: (p) => isObj(p) && isObj(p.language_models) && isObj(asObj(p.language_models).openai_compatible),
     targets: (b) =>
       process.platform === "darwin"
-        ? [
-            join(b.home, "Library", "Application Support", "Zed", "settings.json"),
-            join(b.home, ".config", "zed", "settings.json")
-          ]
+        ? [join(b.home, "Library", "Application Support", "Zed", "settings.json"), join(b.home, ".config", "zed", "settings.json")]
         : [join(b.home, ".config", "zed", "settings.json")],
-    createPath: (b) =>
-      process.platform === "darwin"
-        ? join(b.home, "Library", "Application Support", "Zed", "settings.json")
-        : join(b.home, ".config", "zed", "settings.json"),
+    createPath: (b) => (process.platform === "darwin" ? join(b.home, "Library", "Application Support", "Zed", "settings.json") : join(b.home, ".config", "zed", "settings.json")),
     merge: (ctx) => {
       const notices: Notice[] = []
       const exp = ctx.exportParsed
@@ -1671,12 +1557,7 @@ function rules(): Rule[] {
     displayName: "Cherry Studio",
     fileNames: ["cherry-studio-nous.json"],
     format: "json",
-    sniff: (p) =>
-      isObj(p) &&
-      p.type === "openai" &&
-      typeof p.apiHost === "string" &&
-      Array.isArray(p.models) &&
-      !("settings" in p),
+    sniff: (p) => isObj(p) && p.type === "openai" && typeof p.apiHost === "string" && Array.isArray(p.models) && !("settings" in p),
     targets: (b) => [
       join(b.home, "Library", "Application Support", "CherryStudio", "User", "settings.json"),
       join(b.home, "Library", "Application Support", "CherryStudio", "settings.json"),
@@ -1709,15 +1590,7 @@ function rules(): Rule[] {
   })
 
   // ---- GitHub Copilot style array targets (require --target) ----
-  const arrayRule = (opts: {
-    id: string
-    displayName: string
-    fileName: string
-    filterKey: string
-    filterValue: string
-    matchKey: string
-    sniff: (p: unknown) => boolean
-  }): Rule => ({
+  const arrayRule = (opts: { id: string; displayName: string; fileName: string; filterKey: string; filterValue: string; matchKey: string; sniff: (p: unknown) => boolean }): Rule => ({
     id: opts.id,
     displayName: opts.displayName,
     fileNames: [opts.fileName],
@@ -1738,10 +1611,7 @@ function rules(): Rule[] {
         if (old) preserveSecrets(copy, old)
         return copy
       })
-      const merged = [
-        ...t.filter((x) => !isObj(x) || x[opts.filterKey] !== opts.filterValue),
-        ...items
-      ]
+      const merged = [...t.filter((x) => !isObj(x) || x[opts.filterKey] !== opts.filterValue), ...items]
       return applyJsonRootArray(ctx, merged, notices)
     }
   })
@@ -1754,8 +1624,7 @@ function rules(): Rule[] {
       filterKey: "provider",
       filterValue: "nous",
       matchKey: "id",
-      sniff: (p) =>
-        Array.isArray(p) && isObj(p[0]) && "sdkMode" in p[0] && "limit" in p[0] && "baseUrl" in p[0]
+      sniff: (p) => Array.isArray(p) && isObj(p[0]) && "sdkMode" in p[0] && "limit" in p[0] && "baseUrl" in p[0]
     }),
     arrayRule({
       id: "copilot-lm",
@@ -1775,12 +1644,7 @@ function rules(): Rule[] {
     fileNames: ["chatbox-nous-provider.json"],
     format: "json",
     pasteOnly: true,
-    sniff: (p) =>
-      isObj(p) &&
-      p.type === "openai" &&
-      isObj(p.settings) &&
-      typeof asObj(p.settings).apiHost === "string" &&
-      "iconUrl" in p,
+    sniff: (p) => isObj(p) && p.type === "openai" && isObj(p.settings) && typeof asObj(p.settings).apiHost === "string" && "iconUrl" in p,
     targets: () => [],
     merge: () => {
       throw new MergeError({ key: "pasteOnly" })
@@ -1834,15 +1698,9 @@ function formatOf(fileName: string): Format | null {
  * for generic names like `config.toml` / `models.json`, where an unrelated file
  * must never be mistaken for an export just because it shares the name.
  */
-export function detectExport(
-  fileName: string,
-  text: string,
-  mode: "loose" | "strict" = "loose"
-): Detection | null {
+export function detectExport(fileName: string, text: string, mode: "loose" | "strict" = "loose"): Detection | null {
   const declared = formatOf(fileName)
-  const attempts: Format[] = declared
-    ? [declared, ...(["json", "yaml", "toml"] as Format[]).filter((f) => f !== declared)]
-    : ["json", "yaml", "toml"]
+  const attempts: Format[] = declared ? [declared, ...(["json", "yaml", "toml"] as Format[]).filter((f) => f !== declared)] : ["json", "yaml", "toml"]
   let parsed: unknown
   let used: Format | null = null
   for (const f of attempts) {
@@ -1874,16 +1732,7 @@ export function detectExport(
 // ---------------------------------------------------------------------------
 
 /** the string-valued keys of Model["pricing"], i.e. everything except overrides/original */
-export type PriceField =
-  | "prompt"
-  | "completion"
-  | "image"
-  | "audio"
-  | "input_cache_read"
-  | "input_cache_write"
-  | "input_cache_write_1h"
-  | "web_search"
-  | "internal_reasoning"
+export type PriceField = "prompt" | "completion" | "image" | "audio" | "input_cache_read" | "input_cache_write" | "input_cache_write_1h" | "web_search" | "internal_reasoning"
 
 export interface Model {
   id: string
@@ -1971,18 +1820,13 @@ export const NOUS_API_KEY_ENV = "NOUS_API_KEY"
 // The provider id every generated tool config uses for the Nous Research upstream.
 export const NOUS_PROVIDER_ID = "nous"
 
-export const getContextWindow = (model: ExportableModel): number =>
-  model.top_provider?.context_length ?? model.context_length ?? 0
+export const getContextWindow = (model: ExportableModel): number => model.top_provider?.context_length ?? model.context_length ?? 0
 
 // API prices are per-token; the tool configs below expect USD per 1M tokens
-export const toPerMillion = (perToken: string) =>
-  new BigNumber(perToken).times(1e6).decimalPlaces(6).toNumber()
+export const toPerMillion = (perToken: string) => new BigNumber(perToken).times(1e6).decimalPlaces(6).toNumber()
 
 // One schema-required cost field: per-million number, absent price reads as 0.
-export function perMillionPrice(
-  pricing: Partial<Record<PriceField, string>>,
-  field: PriceField
-): number {
+export function perMillionPrice(pricing: Partial<Record<PriceField, string>>, field: PriceField): number {
   const val = pricing[field]
   return val != null ? toPerMillion(val) : 0
 }
@@ -1995,23 +1839,16 @@ export function deriveContextTokens(model: ExportableModel): {
   // reserve 1/8 of the context window for output, capped at the provider's max output
   const context = new BigNumber(contextWindow)
   const declaredMaxOutput = model.top_provider?.max_completion_tokens ?? 0
-  const maxOutputTokens =
-    contextWindow > 0
-      ? BigNumber.min(context.dividedToIntegerBy(8), declaredMaxOutput || Infinity).toNumber()
-      : 0
+  const maxOutputTokens = contextWindow > 0 ? BigNumber.min(context.dividedToIntegerBy(8), declaredMaxOutput || Infinity).toNumber() : 0
   const maxInputTokens = BigNumber.max(context.minus(maxOutputTokens), 0).toNumber()
   return { maxInputTokens, maxOutputTokens }
 }
 
-export const hasImageInput = (model: ExportableModel) =>
-  model.architecture?.input_modalities?.includes("image") ?? false
-export const isReasoningModel = (model: ExportableModel) =>
-  (model.reasoning?.supported_efforts?.length ?? 0) > 0
-export const supportsToolCalling = (model: ExportableModel) =>
-  model.supported_parameters?.includes("tools") ?? false
+export const hasImageInput = (model: ExportableModel) => model.architecture?.input_modalities?.includes("image") ?? false
+export const isReasoningModel = (model: ExportableModel) => (model.reasoning?.supported_efforts?.length ?? 0) > 0
+export const supportsToolCalling = (model: ExportableModel) => model.supported_parameters?.includes("tools") ?? false
 
-export const pricingOf = (model: ExportableModel): Partial<Record<PriceField, string>> =>
-  model.pricing ?? {}
+export const pricingOf = (model: ExportableModel): Partial<Record<PriceField, string>> => model.pricing ?? {}
 
 // codex
 export interface CodexReasoningLevel {
@@ -2054,9 +1891,7 @@ const CODEX_CONFIG_EFFORTS = ["minimal", "low", "medium", "high", "xhigh"]
 const CODEX_KNOWN_MODALITIES = ["text", "image", "audio"]
 
 function buildCodexInputModalities(model: ExportableModel): string[] {
-  const known = [...new Set(model.architecture?.input_modalities ?? [])].filter((modality) =>
-    CODEX_KNOWN_MODALITIES.includes(modality)
-  )
+  const known = [...new Set(model.architecture?.input_modalities ?? [])].filter((modality) => CODEX_KNOWN_MODALITIES.includes(modality))
   // a dropped field defaults Codex to [text, image], so text-only models must say so explicitly
   return known.length ? known : ["text"]
 }
@@ -2108,17 +1943,13 @@ export const tomlString = (value: string) => value.replace(/\\/g, "\\\\").replac
 
 // Effective reasoning effort: filtered to Codex's official enum, with the default inside it
 export function effectiveCodexEfforts(model: ExportableModel): string[] {
-  const knownEfforts = (model.reasoning?.supported_efforts ?? []).filter((effort) =>
-    CODEX_KNOWN_EFFORTS.includes(effort)
-  )
+  const knownEfforts = (model.reasoning?.supported_efforts ?? []).filter((effort) => CODEX_KNOWN_EFFORTS.includes(effort))
   return knownEfforts.length ? knownEfforts : ["medium"]
 }
 
 export function effectiveCodexDefaultEffort(model: ExportableModel, efforts: string[]): string {
   const requestedDefault = model.reasoning?.default_effort
-  return requestedDefault && efforts.includes(requestedDefault)
-    ? requestedDefault
-    : (efforts[0] ?? "medium")
+  return requestedDefault && efforts.includes(requestedDefault) ? requestedDefault : (efforts[0] ?? "medium")
 }
 
 // The official model_reasoning_effort key only accepts up to xhigh. If the default is an
@@ -2172,14 +2003,18 @@ export const OSAURUS_BASE_URL = `http://127.0.0.1:${OSAURUS_DEFAULT_PORT}/v1`
 // then its models are addressed as nous/<model-id> (e.g. nous/xiaomi/mimo-v2.6-flash).
 export const OSAURUS_NOUS_PROVIDER = NOUS_PROVIDER_ID
 
-export const osaurusModelId = (modelId: string) =>
-  modelId.startsWith(`${OSAURUS_NOUS_PROVIDER}/`) ? modelId : `${OSAURUS_NOUS_PROVIDER}/${modelId}`
+export const osaurusModelId = (modelId: string) => (modelId.startsWith(`${OSAURUS_NOUS_PROVIDER}/`) ? modelId : `${OSAURUS_NOUS_PROVIDER}/${modelId}`)
 
 // Same catalog as the direct Codex export, but slugged the way Osaurus addresses
 // remote models so /model switches keep matching the provider's model names.
 export function buildCodexOsaurusModelCatalogJson(models: ExportableModel[]): ModelCatalog {
   const catalog = buildModelCatalogJson(models)
-  return { models: catalog.models.map((entry) => ({ ...entry, slug: osaurusModelId(entry.slug) })) }
+  return {
+    models: catalog.models.map((entry) => ({
+      ...entry,
+      slug: osaurusModelId(entry.slug)
+    }))
+  }
 }
 
 export function buildCodexOsaurusConfigToml(models: ExportableModel[]): string {
@@ -2267,9 +2102,7 @@ export function buildGcmpCompatibleModels(models: ExportableModel[]): GcmpCompat
       modelsEndpoint: "/models",
       name: model.name,
       provider: NOUS_PROVIDER_ID,
-      ...(model.reasoning?.supported_efforts?.length
-        ? { reasoningEffort: model.reasoning.supported_efforts }
-        : {}),
+      ...(model.reasoning?.supported_efforts?.length ? { reasoningEffort: model.reasoning.supported_efforts } : {}),
       sdkMode: "openai",
       ...(promptPrice || completionPrice ? { tokenPricing: { USD: usd } } : {}),
       ...(model.description ? { tooltip: model.description } : {})
@@ -2298,9 +2131,7 @@ export interface GithubCopilotLanguageModelsProvider {
   models: GithubCopilotLanguageModelEntry[]
 }
 
-export function buildGithubCopilotLanguageModels(
-  models: ExportableModel[]
-): GithubCopilotLanguageModelsProvider[] {
+export function buildGithubCopilotLanguageModels(models: ExportableModel[]): GithubCopilotLanguageModelsProvider[] {
   return [
     {
       name: NOUS_PROVIDER_ID,
@@ -2437,20 +2268,26 @@ export function buildZcodeConfig(models: ExportableModel[]): ZcodeConfig {
         providerModelRules: models.map((model) => {
           const contextWindow = getContextWindow(model)
           const { maxOutputTokens } = deriveContextTokens(model)
-          const inputModalities = model.architecture?.input_modalities?.length
-            ? model.architecture.input_modalities
-            : ["text"]
-          const outputModalities = model.architecture?.output_modalities?.length
-            ? model.architecture.output_modalities
-            : ["text"]
+          const inputModalities = model.architecture?.input_modalities?.length ? model.architecture.input_modalities : ["text"]
+          const outputModalities = model.architecture?.output_modalities?.length ? model.architecture.output_modalities : ["text"]
           const parameters = model.supported_parameters ?? []
           const reasoningValues = buildZcodeReasoningValues(model.reasoning?.supported_efforts)
           const optionSpecs: ZcodeModelOptionSpecs = {
             ...(reasoningValues.length
-              ? { reasoningLevel: { values: reasoningValues, map: ZCODE_REASONING_MAP } }
+              ? {
+                  reasoningLevel: {
+                    values: reasoningValues,
+                    map: ZCODE_REASONING_MAP
+                  }
+                }
               : {}),
             ...(maxOutputTokens > 0
-              ? { maxOutputTokens: { max: maxOutputTokens, map: ZCODE_MAX_TOKENS_MAP } }
+              ? {
+                  maxOutputTokens: {
+                    max: maxOutputTokens,
+                    map: ZCODE_MAX_TOKENS_MAP
+                  }
+                }
               : {})
           }
           return {
@@ -2467,7 +2304,9 @@ export function buildZcodeConfig(models: ExportableModel[]): ZcodeConfig {
                   // the API's "file" modality covers document uploads such as PDFs
                   supportsPdf: inputModalities.includes("file")
                 },
-                outputFormat: { supportsText: outputModalities.includes("text") },
+                outputFormat: {
+                  supportsText: outputModalities.includes("text")
+                },
                 supportsToolCall: supportsToolCalling(model),
                 supportsJsonSchemaOutput: parameters.includes("structured_outputs"),
                 supportsNativeWebSearch: parameters.includes("web_search_options")
@@ -2544,9 +2383,7 @@ export function buildDshProviderProfile(models: ExportableModel[]): DshProviderP
     models: models.map((model) => {
       const contextWindow = getContextWindow(model)
       const { maxOutputTokens } = deriveContextTokens(model)
-      const input = (model.architecture?.input_modalities ?? []).filter(
-        (modality): modality is DshModality => modality === "text" || modality === "image"
-      )
+      const input = (model.architecture?.input_modalities ?? []).filter((modality): modality is DshModality => modality === "text" || modality === "image")
       const reasoningEfforts = buildDshReasoningEfforts(model.reasoning?.supported_efforts)
       const entry: DshModelProfile = {
         id: model.id,
@@ -2663,21 +2500,10 @@ const CLIPROXYAPI_API_KEY_PLACEHOLDER = "YOUR_NOUS_API_KEY"
 // openai-compatibility only understands text/image modalities; video, file, audio and embeddings are dropped
 const CLIPROXYAPI_KNOWN_MODALITIES = ["text", "image"]
 // thinking level vocabulary from CLIProxyAPI's internal/thinking; undeclared levels fail request validation
-const CLIPROXYAPI_KNOWN_LEVELS = [
-  "none",
-  "auto",
-  "minimal",
-  "low",
-  "medium",
-  "high",
-  "xhigh",
-  "max"
-]
+const CLIPROXYAPI_KNOWN_LEVELS = ["none", "auto", "minimal", "low", "medium", "high", "xhigh", "max"]
 
 function buildCliproxyapiModalities(raw: string[] | undefined): CliproxyapiModality[] {
-  const known = [...new Set(raw ?? [])].filter((modality): modality is CliproxyapiModality =>
-    CLIPROXYAPI_KNOWN_MODALITIES.includes(modality)
-  )
+  const known = [...new Set(raw ?? [])].filter((modality): modality is CliproxyapiModality => CLIPROXYAPI_KNOWN_MODALITIES.includes(modality))
   return known.length ? known : ["text"]
 }
 
@@ -2713,9 +2539,7 @@ export function buildCliproxyapiConfig(models: ExportableModel[]): CliproxyapiCo
             ...(contextWindow > 0 ? { "max-context-length": contextWindow } : {}),
             "input-modalities": buildCliproxyapiModalities(model.architecture?.input_modalities),
             // text is the default output; only image-producing models need declaring
-            ...(outputModalities.includes("image")
-              ? { "output-modalities": outputModalities }
-              : {}),
+            ...(outputModalities.includes("image") ? { "output-modalities": outputModalities } : {}),
             ...(levels.length ? { thinking: { levels } } : {})
           }
         })
@@ -2762,8 +2586,7 @@ export interface OpencodeConfig {
 const buildCapabilities = (model: ExportableModel): OpencodeModelCapabilities => {
   const inputDeclared = model.architecture?.input_modalities ?? []
   const outputDeclared = model.architecture?.output_modalities ?? []
-  const pick = (declared: string[]) =>
-    (["text", "image"] as const).filter((modality) => declared.includes(modality))
+  const pick = (declared: string[]) => (["text", "image"] as const).filter((modality) => declared.includes(modality))
   const input = pick(inputDeclared)
   const output = pick(outputDeclared)
   return {
@@ -2780,7 +2603,11 @@ export function buildOpencodeConfig(models: ExportableModel[]): OpencodeConfig {
       const { maxInputTokens, maxOutputTokens } = deriveContextTokens(model)
       const entry: OpencodeModelEntry = {
         name: model.name,
-        limit: { context: contextWindow, input: maxInputTokens, output: maxOutputTokens },
+        limit: {
+          context: contextWindow,
+          input: maxInputTokens,
+          output: maxOutputTokens
+        },
         capabilities: buildCapabilities(model)
       }
       return [model.id, entry]
@@ -3015,16 +2842,10 @@ export interface ZedSettings {
 // var name from it (NOUS → NOUS_API_KEY)
 const ZED_PROVIDER_ID = NOUS_PROVIDER_ID
 
-function buildZedReasoningEffort(
-  efforts: string[] | undefined,
-  defaultEffort: string | undefined
-): ZedReasoningEffort | undefined {
+function buildZedReasoningEffort(efforts: string[] | undefined, defaultEffort: string | undefined): ZedReasoningEffort | undefined {
   const known = efforts?.filter((e): e is ZedReasoningEffort => ZED_KNOWN_EFFORTS.includes(e)) ?? []
   const nonNone = known.filter((effort) => effort !== "none")
-  const usableDefault =
-    defaultEffort && defaultEffort !== "none" && ZED_KNOWN_EFFORTS.includes(defaultEffort)
-      ? (defaultEffort as ZedReasoningEffort)
-      : undefined
+  const usableDefault = defaultEffort && defaultEffort !== "none" && ZED_KNOWN_EFFORTS.includes(defaultEffort) ? (defaultEffort as ZedReasoningEffort) : undefined
   // Zed's provider setup only exposes non-none levels: prefer the model's default,
   // falling back to its first supported non-none effort
   return usableDefault ?? nonNone[0]
@@ -3054,10 +2875,7 @@ export function buildZedSettings(models: ExportableModel[]): ZedSettings {
           available_models: models.map((model) => {
             const contextWindow = getContextWindow(model)
             const { maxOutputTokens } = deriveContextTokens(model)
-            const reasoningEffort = buildZedReasoningEffort(
-              model.reasoning?.supported_efforts,
-              model.reasoning?.default_effort
-            )
+            const reasoningEffort = buildZedReasoningEffort(model.reasoning?.supported_efforts, model.reasoning?.default_effort)
             return {
               name: model.id,
               ...(model.name ? { display_name: model.name } : {}),
@@ -3154,7 +2972,11 @@ export function buildMimocodeConfig(models: ExportableModel[]): MimocodeConfig {
         temperature: model.supported_parameters?.includes("temperature") ?? false,
         tool_call: supportsToolCalling(model),
         ...(cost ? { cost } : {}),
-        limit: { context: contextWindow, input: maxInputTokens, output: maxOutputTokens },
+        limit: {
+          context: contextWindow,
+          input: maxInputTokens,
+          output: maxOutputTokens
+        },
         modalities: buildModalities(model),
         headers: { "User-Agent": MIMOCODE_USER_AGENT }
       }
@@ -3182,12 +3004,7 @@ export function buildMimocodeConfig(models: ExportableModel[]): MimocodeConfig {
 // merge pipeline
 // ---------------------------------------------------------------------------
 
-async function resolveTargetPath(
-  rule: Rule,
-  base: TargetBase,
-  override: string | undefined,
-  inputPath: string
-): Promise<{ path: string } | { error: Notice }> {
+async function resolveTargetPath(rule: Rule, base: TargetBase, override: string | undefined, inputPath: string): Promise<{ path: string } | { error: Notice }> {
   const isInput = (p: string): boolean => resolvePath(p) === resolvePath(inputPath)
   if (override) return { path: override }
   const candidates = rule.targets(base)
@@ -3206,9 +3023,7 @@ async function resolveTargetPath(
 export async function runMerge(files: string[], opts: RunOptions = {}): Promise<FileOutcome[]> {
   const home = opts.home ?? process.env.HOME ?? homedir()
   const cwd = opts.cwd ?? process.cwd()
-  const modelsDest = opts.modelsOut
-    ? expandTilde(opts.modelsOut, home)
-    : join(home, ".codex", "nous-models.json")
+  const modelsDest = opts.modelsOut ? expandTilde(opts.modelsOut, home) : join(home, ".codex", "nous-models.json")
   const base: TargetBase = { home, cwd, modelsDest }
 
   const outcomes = new Map<string, FileOutcome>()
@@ -3230,7 +3045,11 @@ export async function runMerge(files: string[], opts: RunOptions = {}): Promise<
     const text = await readFile(file, "utf8")
     const det = detectExport(file, text, "loose")
     if (!det) {
-      outcomes.set(file, { input: file, status: "failed", message: { key: "unrecognized" } })
+      outcomes.set(file, {
+        input: file,
+        status: "failed",
+        message: { key: "unrecognized" }
+      })
       continue
     }
     loaded.push({ file, text, det })
@@ -3240,7 +3059,11 @@ export async function runMerge(files: string[], opts: RunOptions = {}): Promise<
     order.push(g.file)
     const det = detectExport(g.file, g.text, "loose")
     if (!det) {
-      outcomes.set(g.file, { input: g.file, status: "failed", message: { key: "unrecognized" } })
+      outcomes.set(g.file, {
+        input: g.file,
+        status: "failed",
+        message: { key: "unrecognized" }
+      })
       continue
     }
     loaded.push({ file: g.file, text: g.text, det })
@@ -3272,14 +3095,7 @@ export async function runMerge(files: string[], opts: RunOptions = {}): Promise<
   return order.map((f) => outcomes.get(f)!).filter(Boolean)
 }
 
-async function mergeLoaded(
-  file: string,
-  text: string,
-  det: Detection,
-  opts: RunOptions,
-  base: TargetBase,
-  modelsPath: string | undefined
-): Promise<FileOutcome> {
+async function mergeLoaded(file: string, text: string, det: Detection, opts: RunOptions, base: TargetBase, modelsPath: string | undefined): Promise<FileOutcome> {
   const rule = RULES.find((r) => r.id === det.ruleId)!
   const span = { input: file, ruleId: rule.id }
 
@@ -3293,7 +3109,12 @@ async function mergeLoaded(
   const targetPath = resolved.path
 
   if (resolvePath(file) === resolvePath(targetPath))
-    return { ...span, status: "skipped", target: targetPath, message: { key: "sameFile" } }
+    return {
+      ...span,
+      status: "skipped",
+      target: targetPath,
+      message: { key: "sameFile" }
+    }
 
   let targetText: string | null = null
   let targetParsed: unknown = null
@@ -3327,7 +3148,12 @@ async function mergeLoaded(
     })
   } catch (e) {
     if (e instanceof MergeError)
-      return { ...span, status: "failed", target: targetPath, message: e.notice }
+      return {
+        ...span,
+        status: "failed",
+        target: targetPath,
+        message: e.notice
+      }
     if (e instanceof SpliceError)
       return {
         ...span,
@@ -3339,7 +3165,10 @@ async function mergeLoaded(
       ...span,
       status: "failed",
       target: targetPath,
-      message: { key: "errShape", args: [e instanceof Error ? e.message : String(e)] }
+      message: {
+        key: "errShape",
+        args: [e instanceof Error ? e.message : String(e)]
+      }
     }
   }
 
@@ -3348,14 +3177,23 @@ async function mergeLoaded(
   try {
     reparsed = parseByFormat(result.text, rule.format)
   } catch {
-    return { ...span, status: "failed", target: targetPath, message: { key: "validateFail" } }
+    return {
+      ...span,
+      status: "failed",
+      target: targetPath,
+      message: { key: "validateFail" }
+    }
   }
   if (!deepEqual(reparsed, result.merged))
-    return { ...span, status: "failed", target: targetPath, message: { key: "validateFail" } }
+    return {
+      ...span,
+      status: "failed",
+      target: targetPath,
+      message: { key: "validateFail" }
+    }
 
   const notices = dedupeNotices(result.notices)
-  const status: FileOutcome["status"] =
-    targetText === null ? "created" : result.text === targetText ? "unchanged" : "merged"
+  const status: FileOutcome["status"] = targetText === null ? "created" : result.text === targetText ? "unchanged" : "merged"
   const dryRun = opts.dryRun === true || opts.print === true
   const written = !dryRun && status !== "unchanged"
 
@@ -3418,14 +3256,26 @@ export const EXPORT_PROGRAMS: { id: string; files: ExportFileSpec[] }[] = [
   {
     id: "codex-osaurus",
     files: [
-      { fileName: "config.toml", format: "toml", build: buildCodexOsaurusConfigToml },
-      { fileName: "models.json", format: "json", build: buildCodexOsaurusModelCatalogJson }
+      {
+        fileName: "config.toml",
+        format: "toml",
+        build: buildCodexOsaurusConfigToml
+      },
+      {
+        fileName: "models.json",
+        format: "json",
+        build: buildCodexOsaurusModelCatalogJson
+      }
     ]
   },
   {
     id: "github-copilot-gcmp",
     files: [
-      { fileName: "gcmp-compatible-models.json", format: "json", build: buildGcmpCompatibleModels }
+      {
+        fileName: "gcmp-compatible-models.json",
+        format: "json",
+        build: buildGcmpCompatibleModels
+      }
     ]
   },
   {
@@ -3440,25 +3290,53 @@ export const EXPORT_PROGRAMS: { id: string; files: ExportFileSpec[] }[] = [
   },
   {
     id: "zcode",
-    files: [{ fileName: "zcode-provider-config.json", format: "json", build: buildZcodeConfig }]
+    files: [
+      {
+        fileName: "zcode-provider-config.json",
+        format: "json",
+        build: buildZcodeConfig
+      }
+    ]
   },
   {
     id: "deepseek-harness",
-    files: [{ fileName: "dsh-llm-pi-ai.yaml", format: "yaml", build: buildDshProviderConfig }]
+    files: [
+      {
+        fileName: "dsh-llm-pi-ai.yaml",
+        format: "yaml",
+        build: buildDshProviderConfig
+      }
+    ]
   },
   {
     id: "deepseek-harness-desktop",
     files: [
-      { fileName: "dsh-desktop-cordis-patch.yml", format: "yaml", build: buildDshDesktopPatch }
+      {
+        fileName: "dsh-desktop-cordis-patch.yml",
+        format: "yaml",
+        build: buildDshDesktopPatch
+      }
     ]
   },
   {
     id: "litellm",
-    files: [{ fileName: "litellm-config.yaml", format: "yaml", build: buildLitellmConfig }]
+    files: [
+      {
+        fileName: "litellm-config.yaml",
+        format: "yaml",
+        build: buildLitellmConfig
+      }
+    ]
   },
   {
     id: "cliproxyapi",
-    files: [{ fileName: "cliproxyapi-config.yaml", format: "yaml", build: buildCliproxyapiConfig }]
+    files: [
+      {
+        fileName: "cliproxyapi-config.yaml",
+        format: "yaml",
+        build: buildCliproxyapiConfig
+      }
+    ]
   },
   {
     id: "opencode",
@@ -3482,16 +3360,32 @@ export const EXPORT_PROGRAMS: { id: string; files: ExportFileSpec[] }[] = [
   {
     id: "cherry-studio",
     files: [
-      { fileName: "cherry-studio-nous.json", format: "json", build: buildCherryStudioProvider }
+      {
+        fileName: "cherry-studio-nous.json",
+        format: "json",
+        build: buildCherryStudioProvider
+      }
     ]
   },
   {
     id: "zed",
-    files: [{ fileName: "zed-language-models.json", format: "json", build: buildZedSettings }]
+    files: [
+      {
+        fileName: "zed-language-models.json",
+        format: "json",
+        build: buildZedSettings
+      }
+    ]
   },
   {
     id: "mimocode",
-    files: [{ fileName: "mimocode.jsonc", format: "json", build: buildMimocodeConfig }]
+    files: [
+      {
+        fileName: "mimocode.jsonc",
+        format: "json",
+        build: buildMimocodeConfig
+      }
+    ]
   }
 ]
 
@@ -3527,28 +3421,27 @@ export function parseProgramSpecs(raws: string[]): ProgramSpec[] {
     if (!program || ids.length === 0) throw new MergeError({ key: "programSyntax", args: [raw] })
     byProgram.set(program, [...(byProgram.get(program) ?? []), ...ids])
   }
-  return [...byProgram].map(([program, ids]) => ({ program, ids: [...new Set(ids)] }))
+  return [...byProgram].map(([program, ids]) => ({
+    program,
+    ids: [...new Set(ids)]
+  }))
 }
 
 async function fetchUpstreamModels(): Promise<ExportableModel[]> {
-  const res = await fetch(MODELS_API_URL, { signal: AbortSignal.timeout(15_000) })
+  const res = await fetch(MODELS_API_URL, {
+    signal: AbortSignal.timeout(15_000)
+  })
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
   const body = (await res.json()) as { data?: ExportableModel[] }
   return body.data ?? []
 }
 
-const serializeGenerated = (value: unknown, format: Format): string =>
-  format === "yaml"
-    ? yaml.stringify(value)
-    : format === "toml"
-      ? String(value)
-      : JSON.stringify(value, null, 2)
+const serializeGenerated = (value: unknown, format: Format): string => (format === "yaml" ? yaml.stringify(value) : format === "toml" ? String(value) : JSON.stringify(value, null, 2))
 
 async function generateExports(raws: string[]): Promise<GeneratedExport[]> {
   const specs = parseProgramSpecs(raws)
   for (const spec of specs) {
-    if (!EXPORT_PROGRAMS.some((p) => p.id === spec.program))
-      throw new MergeError({ key: "unknownProgram", args: [spec.program] })
+    if (!EXPORT_PROGRAMS.some((p) => p.id === spec.program)) throw new MergeError({ key: "unknownProgram", args: [spec.program] })
   }
 
   let upstream: ExportableModel[]
@@ -3565,8 +3458,7 @@ async function generateExports(raws: string[]): Promise<GeneratedExport[]> {
   const generated: GeneratedExport[] = []
   for (const spec of specs) {
     const missing = spec.ids.filter((id) => !byId.has(id))
-    if (missing.length > 0)
-      throw new MergeError({ key: "unknownModel", args: [missing.join(", ")] })
+    if (missing.length > 0) throw new MergeError({ key: "unknownModel", args: [missing.join(", ")] })
     const models = spec.ids.map((id) => byId.get(id)!)
     const program = EXPORT_PROGRAMS.find((p) => p.id === spec.program)!
     for (const file of program.files) {
@@ -3582,8 +3474,7 @@ async function generateExports(raws: string[]): Promise<GeneratedExport[]> {
 const GENERATED_DIR = "<generated>"
 
 /** Remote entrypoint the dashboard embeds in its one-command export block. */
-export const REMOTE_MERGE_URL =
-  "https://raw.githubusercontent.com/ftzahao/NousResearchModelsPanel/main/scripts/merge.ts"
+export const REMOTE_MERGE_URL = "https://raw.githubusercontent.com/ftzahao/NousResearchModelsPanel/main/scripts/merge.ts"
 
 // `--reload=<url>` busts Deno's module cache for this script only (scoped, so
 // the pinned esm.sh parsers keep their cache) — a changed merge.ts is picked
@@ -3599,15 +3490,14 @@ const PASTE_ONLY_NOTE_KEY = "pasteOnly"
  * Returns `{ note }` for paste-only programs or an empty selection, so the
  * dashboard can render guidance instead of a command.
  */
-export function buildOneCommand(
-  program: string,
-  ids: string[],
-  lang: "zh" | "en"
-): { command: string } | { note: string } {
+export function buildOneCommand(program: string, ids: string[], lang: "zh" | "en"): { command: string } | { note: string } {
   const spec = EXPORT_PROGRAMS.find((p) => p.id === program)
   if (!spec) throw new Error(`unknown program: ${program}`)
   const pasteOnly = spec.files.every((f) => f.pasteOnly === true)
-  if (pasteOnly) return { note: MERGE_CLI_MESSAGES[lang][PASTE_ONLY_NOTE_KEY as "pasteOnly"] }
+  if (pasteOnly)
+    return {
+      note: MERGE_CLI_MESSAGES[lang][PASTE_ONLY_NOTE_KEY as "pasteOnly"]
+    }
   if (ids.length === 0) return { note: MERGE_CLI_MESSAGES[lang].needSelection }
   return {
     command: `${DENO_ONE_PREFIX} --one ${program}=${ids.join(",")}`
@@ -3667,7 +3557,11 @@ function printUsage(t: MergeCli): void {
 }
 
 function printRuleList(t: MergeCli, home: string, cwd: string): void {
-  const base: TargetBase = { home, cwd, modelsDest: join(home, ".codex", "nous-models.json") }
+  const base: TargetBase = {
+    home,
+    cwd,
+    modelsDest: join(home, ".codex", "nous-models.json")
+  }
   console.log(t.listHeader)
   for (const rule of RULES) {
     let note = ""
@@ -3676,9 +3570,7 @@ function printRuleList(t: MergeCli, home: string, cwd: string): void {
     const created = rule.createPath?.(base) ?? null
     if (!rule.pasteOnly && cands.length === 0 && !created) note = ` (${t.listNeedTarget})`
     const primary = created ?? cands[0] ?? "-"
-    console.log(
-      `  ${rule.displayName}  [${rule.fileNames.join(", ")}]  → ${displayPath(primary, home)}${note}`
-    )
+    console.log(`  ${rule.displayName}  [${rule.fileNames.join(", ")}]  → ${displayPath(primary, home)}${note}`)
   }
 }
 

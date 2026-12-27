@@ -94,20 +94,11 @@ export function ExportPreviewModal({
         </div>
       ) : null}
       {usage?.length ? (
-        <div
-          className={`mb-3 rounded-xl border p-3 ${theme === "dark" ? "border-white/10 bg-white/5" : "border-gray-200 bg-white"}`}
-        >
-          <p
-            className={`mb-1.5 text-[11px] font-bold ${theme === "dark" ? "text-gray-200" : "text-gray-800"}`}
-          >
-            {t.usageTitle}
-          </p>
+        <div className={`mb-3 rounded-xl border p-3 ${theme === "dark" ? "border-white/10 bg-white/5" : "border-gray-200 bg-white"}`}>
+          <p className={`mb-1.5 text-[11px] font-bold ${theme === "dark" ? "text-gray-200" : "text-gray-800"}`}>{t.usageTitle}</p>
           <ol className="list-decimal space-y-1 pl-4">
             {usage.map((step) => (
-              <li
-                key={step}
-                className={`text-[11px] leading-relaxed ${theme === "dark" ? "text-gray-400" : "text-gray-600"}`}
-              >
+              <li key={step} className={`text-[11px] leading-relaxed ${theme === "dark" ? "text-gray-400" : "text-gray-600"}`}>
                 {step}
               </li>
             ))}
@@ -115,13 +106,9 @@ export function ExportPreviewModal({
         </div>
       ) : null}
       {oneCommand ? (
-        <div
-          className={`mb-3 rounded-xl border p-3 ${theme === "dark" ? "border-brand-500/30 bg-brand-500/5" : "border-brand-200 bg-brand-50"}`}
-        >
+        <div className={`mb-3 rounded-xl border p-3 ${theme === "dark" ? "border-brand-500/30 bg-brand-500/5" : "border-brand-200 bg-brand-50"}`}>
           <div className="mb-1.5 flex items-center justify-between gap-2">
-            <p
-              className={`flex items-center gap-1.5 text-[11px] font-bold ${theme === "dark" ? "text-brand-300" : "text-brand-700"}`}
-            >
+            <p className={`flex items-center gap-1.5 text-[11px] font-bold ${theme === "dark" ? "text-brand-300" : "text-brand-700"}`}>
               <Terminal size={12} /> {t.mergeCli.oneHeader}
             </p>
             {"command" in oneCommand ? (
@@ -142,23 +129,15 @@ export function ExportPreviewModal({
               {oneCommand.command}
             </pre>
           ) : (
-            <p className={`text-[11px] leading-relaxed ${theme === "dark" ? "text-gray-400" : "text-gray-600"}`}>
-              {oneCommand.note}
-            </p>
+            <p className={`text-[11px] leading-relaxed ${theme === "dark" ? "text-gray-400" : "text-gray-600"}`}>{oneCommand.note}</p>
           )}
-          <p className={`mt-1.5 text-[10px] leading-relaxed ${textMuted(isDark)}`}>
-            {t.mergeCli.remoteNote}
-          </p>
+          <p className={`mt-1.5 text-[10px] leading-relaxed ${textMuted(isDark)}`}>{t.mergeCli.remoteNote}</p>
         </div>
       ) : null}
       {files.map((file) => (
         <div key={file.fileName} className="mb-3 last:mb-0">
           <div className="mb-1.5 flex items-center justify-between gap-2">
-            <span
-              className={`font-mono text-[11px] font-bold ${theme === "dark" ? "text-gray-200" : "text-gray-800"}`}
-            >
-              {file.fileName}
-            </span>
+            <span className={`font-mono text-[11px] font-bold ${theme === "dark" ? "text-gray-200" : "text-gray-800"}`}>{file.fileName}</span>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"

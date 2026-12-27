@@ -74,16 +74,6 @@ export function useCurrencyState() {
       rateStatus,
       fetchExchangeRate
     }),
-    [
-      currency,
-      setCurrency,
-      exchangeRate,
-      setExchangeRate,
-      customRate,
-      setCustomRate,
-      showCustomInput,
-      rateStatus,
-      fetchExchangeRate
-    ]
+    [currency, setCurrency, exchangeRate, setExchangeRate, customRate, setCustomRate, showCustomInput, rateStatus, fetchExchangeRate]
   )
 }

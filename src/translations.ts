@@ -34,8 +34,7 @@ export const translations = {
     addFavorite: "收藏",
     removeFavorite: "取消收藏",
     missingFavoritesTitle: "部分收藏已不在 API 列表中",
-    missingFavoritesDesc:
-      "以下收藏的模型已从上游 API 返回的列表中消失，可能已被上游移除，无法显示详情；可在此逐个或全部取消收藏。",
+    missingFavoritesDesc: "以下收藏的模型已从上游 API 返回的列表中消失，可能已被上游移除，无法显示详情；可在此逐个或全部取消收藏。",
     missingFavoritesCount: "失效",
     removeAllMissing: "全部取消收藏",
     showing: "显示",
@@ -290,8 +289,7 @@ export const translations = {
       keptSecrets: "已保留目标文件中已有的 API Key",
       commentsLost: "被替换的片段含有注释，这些注释会丢失",
       fallbackRewrite: "文本定位失败，改为整文件重写",
-      catalogWarning:
-        "未找到 models.json，model_catalog_json 保留原占位符；请把 config.toml 和 models.json 一起传入",
+      catalogWarning: "未找到 models.json，model_catalog_json 保留原占位符；请把 config.toml 和 models.json 一起传入",
       errShape: "结构不符合预期：%s",
       summary: "完成",
       countMerged: "合并",
@@ -399,8 +397,7 @@ export const translations = {
     modelsByProvider: "Models by Provider",
     maxContext: "Max Context",
     valueScatter: "Intelligence × Price",
-    valueScatterDesc:
-      "Lower price to the left, higher intelligence upward; bubble size = context length, click for details",
+    valueScatterDesc: "Lower price to the left, higher intelligence upward; bubble size = context length, click for details",
     discountChart: "Top 10 Discounts",
     discountChartDesc: "Biggest price drop vs original price",
     intelligenceVsCodingDesc: "Each point is a model, click for details",
@@ -516,8 +513,7 @@ export const translations = {
       "Set your API key: put NOUS_API_KEY=your Nous API key in ~/.dsh/.env, or enter it for the nous provider under Settings → Models in the desktop app (stored in the credential store, never written into the config)",
       "Restart the DeepSeek Harness desktop app and confirm nous shows up under Settings → Models with the exported models listed; if the dsh CLI is installed, dsh --profile desktop --dump-config prints the composed config"
     ],
-    codexWarning:
-      "The official API format doesn't support this method; try an API proxy tool (e.g. LiteLLM)",
+    codexWarning: "The official API format doesn't support this method; try an API proxy tool (e.g. LiteLLM)",
     litellmConfig: "LiteLLM config.yaml",
     litellmUsage: [
       "Download litellm-config.yaml and save it somewhere sensible (e.g. ~/.litellm/config.yaml)",
@@ -608,8 +604,7 @@ export const translations = {
       keptSecrets: "Kept the existing API key from the target file",
       commentsLost: "The replaced fragment contains comments; those comments will be lost",
       fallbackRewrite: "Could not locate text span; fell back to rewriting the whole file",
-      catalogWarning:
-        "models.json not found; model_catalog_json keeps its placeholder — pass config.toml and models.json together",
+      catalogWarning: "models.json not found; model_catalog_json keeps its placeholder — pass config.toml and models.json together",
       errShape: "Unexpected structure: %s",
       summary: "Done",
       countMerged: "merged",

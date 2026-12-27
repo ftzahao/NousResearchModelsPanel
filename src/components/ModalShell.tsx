@@ -36,27 +36,16 @@ export function ModalShell({
   }, [onClose])
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6" onClick={onClose}>
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm overlay-in" />
       <div
         className={`panel-in relative w-full ${maxWidth} max-h-[85vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden ${isDark ? "bg-gray-900 border-white/10" : "bg-white border-gray-200"}`}
         onClick={(event) => event.stopPropagation()}
       >
-        <div
-          className={`flex items-center justify-between gap-2 px-4 py-3 border-b ${isDark ? "border-white/10" : "border-gray-200"}`}
-        >
+        <div className={`flex items-center justify-between gap-2 px-4 py-3 border-b ${isDark ? "border-white/10" : "border-gray-200"}`}>
           <div className="min-w-0">
-            <h3 className={`text-sm font-bold truncate ${isDark ? "text-white" : "text-gray-900"}`}>
-              {title}
-            </h3>
-            {subtitle && (
-              <p className={`text-[10px] ${textMuted(isDark)}`}>
-                {subtitle}
-              </p>
-            )}
+            <h3 className={`text-sm font-bold truncate ${isDark ? "text-white" : "text-gray-900"}`}>{title}</h3>
+            {subtitle && <p className={`text-[10px] ${textMuted(isDark)}`}>{subtitle}</p>}
           </div>
           <button
             type="button"

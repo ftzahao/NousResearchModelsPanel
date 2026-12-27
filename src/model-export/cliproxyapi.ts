@@ -39,21 +39,10 @@ const CLIPROXYAPI_API_KEY_PLACEHOLDER = "YOUR_NOUS_API_KEY"
 // openai-compatibility only understands text/image modalities; video, file, audio and embeddings are dropped
 const CLIPROXYAPI_KNOWN_MODALITIES = ["text", "image"]
 // thinking level vocabulary from CLIProxyAPI's internal/thinking; undeclared levels fail request validation
-const CLIPROXYAPI_KNOWN_LEVELS = [
-  "none",
-  "auto",
-  "minimal",
-  "low",
-  "medium",
-  "high",
-  "xhigh",
-  "max"
-]
+const CLIPROXYAPI_KNOWN_LEVELS = ["none", "auto", "minimal", "low", "medium", "high", "xhigh", "max"]
 
 function buildCliproxyapiModalities(raw: string[] | undefined): CliproxyapiModality[] {
-  const known = [...new Set(raw ?? [])].filter((modality): modality is CliproxyapiModality =>
-    CLIPROXYAPI_KNOWN_MODALITIES.includes(modality)
-  )
+  const known = [...new Set(raw ?? [])].filter((modality): modality is CliproxyapiModality => CLIPROXYAPI_KNOWN_MODALITIES.includes(modality))
   return known.length ? known : ["text"]
 }
 
@@ -89,9 +78,7 @@ export function buildCliproxyapiConfig(models: ExportableModel[]): CliproxyapiCo
             ...(contextWindow > 0 ? { "max-context-length": contextWindow } : {}),
             "input-modalities": buildCliproxyapiModalities(model.architecture?.input_modalities),
             // text is the default output; only image-producing models need declaring
-            ...(outputModalities.includes("image")
-              ? { "output-modalities": outputModalities }
-              : {}),
+            ...(outputModalities.includes("image") ? { "output-modalities": outputModalities } : {}),
             ...(levels.length ? { thinking: { levels } } : {})
           }
         })

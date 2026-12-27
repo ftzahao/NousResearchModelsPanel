@@ -3,15 +3,7 @@ import { Brain, Shield, Sparkles, Eye, BadgePercent } from "lucide-react"
 import type { Model } from "../types"
 import { useLang } from "../i18n"
 import { useTheme, useCurrency } from "../contexts"
-import {
-  isFreePrice,
-  isNewModel,
-  formatPriceShort,
-  getProviderColor,
-  getDiscount,
-  formatDiscount,
-  textFaint
-} from "../utils"
+import { isFreePrice, isNewModel, formatPriceShort, getProviderColor, getDiscount, formatDiscount, textFaint } from "../utils"
 import { SelectCheckbox } from "./SelectCheckbox"
 import { IntelligenceBar } from "./IntelligenceBar"
 import { FavoriteButton } from "./FavoriteButton"
@@ -75,35 +67,17 @@ export const CompactModelCard = memo(function CompactModelCard({
           : isDark
             ? "hover:bg-white/[0.03]"
             : "hover:bg-gray-50"
-      } ${dragEnabled ? "cursor-grab active:cursor-grabbing" : ""} ${
-        isDragging ? "opacity-40" : ""
-      } ${isDropTarget ? `ring-1 ${isDark ? "ring-brand-400/80" : "ring-brand-500"}` : ""}`}
+      } ${dragEnabled ? "cursor-grab active:cursor-grabbing" : ""} ${isDragging ? "opacity-40" : ""} ${isDropTarget ? `ring-1 ${isDark ? "ring-brand-400/80" : "ring-brand-500"}` : ""}`}
     >
       <div className="flex items-start gap-1.5">
-        <SelectCheckbox
-          checked={selected}
-          onToggle={() => onSelect(model.id)}
-          ariaLabel={selected ? `Deselect ${model.name}` : `Select ${model.name}`}
-          theme={theme}
-        />
+        <SelectCheckbox checked={selected} onToggle={() => onSelect(model.id)} ariaLabel={selected ? `Deselect ${model.name}` : `Select ${model.name}`} theme={theme} />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5 min-w-0">
-            <span
-              className="inline-block w-1.5 h-1.5 rounded-full flex-shrink-0"
-              style={{ background: color }}
-            />
-            <span
-              className={`text-xs font-medium truncate ${isDark ? "text-gray-100" : "text-gray-800"}`}
-              title={model.name}
-            >
+            <span className="inline-block w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: color }} />
+            <span className={`text-xs font-medium truncate ${isDark ? "text-gray-100" : "text-gray-800"}`} title={model.name}>
               {model.name}
             </span>
-            {isNewModel(model.created) && (
-              <Sparkles
-                size={11}
-                className={`flex-shrink-0 ${isDark ? "text-emerald-400" : "text-emerald-600"}`}
-              />
-            )}
+            {isNewModel(model.created) && <Sparkles size={11} className={`flex-shrink-0 ${isDark ? "text-emerald-400" : "text-emerald-600"}`} />}
             {discount && (
               <span
                 title={`${formatDiscount((discount.prompt ?? discount.completion)!.ratio, lang)} · ${t.originalPrice}: ${formatPriceShort((discount.prompt ?? discount.completion)!.originalPrice, currency, exchangeRate)}`}
@@ -112,23 +86,9 @@ export const CompactModelCard = memo(function CompactModelCard({
                 <BadgePercent size={11} />
               </span>
             )}
-            {model.reasoning?.mandatory && (
-              <Brain
-                size={11}
-                className={`flex-shrink-0 ${isDark ? "text-brand-400" : "text-brand-600"}`}
-              />
-            )}
-            {model.top_provider?.is_moderated && (
-              <Shield
-                size={11}
-                className={`flex-shrink-0 ${isDark ? "text-blue-400" : "text-blue-600"}`}
-              />
-            )}
-            <FavoriteButton
-              active={favorite}
-              onToggle={() => onToggleFavorite(model.id)}
-              size={12}
-            />
+            {model.reasoning?.mandatory && <Brain size={11} className={`flex-shrink-0 ${isDark ? "text-brand-400" : "text-brand-600"}`} />}
+            {model.top_provider?.is_moderated && <Shield size={11} className={`flex-shrink-0 ${isDark ? "text-blue-400" : "text-blue-600"}`} />}
+            <FavoriteButton active={favorite} onToggle={() => onToggleFavorite(model.id)} size={12} />
             <button
               type="button"
               title={t.viewDetails}
@@ -142,47 +102,28 @@ export const CompactModelCard = memo(function CompactModelCard({
               <Eye size={12} />
             </button>
           </div>
-          <div
-            className={`text-[10px] font-mono truncate ${isDark ? "text-gray-600" : "text-gray-400"}`}
-            title={model.id}
-          >
+          <div className={`text-[10px] font-mono truncate ${isDark ? "text-gray-600" : "text-gray-400"}`} title={model.id}>
             {model.id}
           </div>
         </div>
       </div>
-      <div
-        className={`mt-2 flex items-center justify-between gap-1 text-[10px] font-mono ${textFaint(isDark)}`}
-      >
+      <div className={`mt-2 flex items-center justify-between gap-1 text-[10px] font-mono ${textFaint(isDark)}`}>
         <span title={t.context}>{model.context_length.toLocaleString()}</span>
-        <span
-          className={isDark ? "text-brand-300" : "text-brand-700"}
-          title={`${t.promptPrice} (${t.perM})`}
-        >
+        <span className={isDark ? "text-brand-300" : "text-brand-700"} title={`${t.promptPrice} (${t.perM})`}>
           {isFreePrice(model.pricing.prompt) ? (
-            <span className={`font-semibold ${isDark ? "text-green-400" : "text-green-700"}`}>
-              {t.freeLabel}
-            </span>
+            <span className={`font-semibold ${isDark ? "text-green-400" : "text-green-700"}`}>{t.freeLabel}</span>
           ) : (
             formatPriceShort(model.pricing.prompt, currency, exchangeRate)
           )}
         </span>
-        <span
-          className={isDark ? "text-brand-400" : "text-brand-600"}
-          title={`${t.completePrice} (${t.perM})`}
-        >
+        <span className={isDark ? "text-brand-400" : "text-brand-600"} title={`${t.completePrice} (${t.perM})`}>
           {isFreePrice(model.pricing.completion) ? (
-            <span className={`font-semibold ${isDark ? "text-green-400" : "text-green-700"}`}>
-              {t.freeLabel}
-            </span>
+            <span className={`font-semibold ${isDark ? "text-green-400" : "text-green-700"}`}>{t.freeLabel}</span>
           ) : (
             formatPriceShort(model.pricing.completion, currency, exchangeRate)
           )}
         </span>
-        {intelligence != null ? (
-          <IntelligenceBar score={intelligence} color={color} theme={theme} width="w-8" />
-        ) : (
-          <span className="opacity-50">—</span>
-        )}
+        {intelligence != null ? <IntelligenceBar score={intelligence} color={color} theme={theme} width="w-8" /> : <span className="opacity-50">—</span>}
       </div>
     </div>
   )

@@ -91,7 +91,11 @@ export function buildMimocodeConfig(models: ExportableModel[]): MimocodeConfig {
         temperature: model.supported_parameters?.includes("temperature") ?? false,
         tool_call: supportsToolCalling(model),
         ...(cost ? { cost } : {}),
-        limit: { context: contextWindow, input: maxInputTokens, output: maxOutputTokens },
+        limit: {
+          context: contextWindow,
+          input: maxInputTokens,
+          output: maxOutputTokens
+        },
         modalities: buildModalities(model),
         headers: { "User-Agent": MIMOCODE_USER_AGENT }
       }

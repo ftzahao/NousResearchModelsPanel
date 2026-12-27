@@ -1,11 +1,4 @@
-import {
-  GCMP_BASE_URL,
-  getContextWindow,
-  deriveContextTokens,
-  supportsToolCalling,
-  NOUS_PROVIDER_ID,
-  type ExportableModel
-} from "./shared"
+import { GCMP_BASE_URL, getContextWindow, deriveContextTokens, supportsToolCalling, NOUS_PROVIDER_ID, type ExportableModel } from "./shared"
 
 export interface ZcodeInputFormat {
   supportsText: boolean
@@ -118,20 +111,26 @@ export function buildZcodeConfig(models: ExportableModel[]): ZcodeConfig {
         providerModelRules: models.map((model) => {
           const contextWindow = getContextWindow(model)
           const { maxOutputTokens } = deriveContextTokens(model)
-          const inputModalities = model.architecture?.input_modalities?.length
-            ? model.architecture.input_modalities
-            : ["text"]
-          const outputModalities = model.architecture?.output_modalities?.length
-            ? model.architecture.output_modalities
-            : ["text"]
+          const inputModalities = model.architecture?.input_modalities?.length ? model.architecture.input_modalities : ["text"]
+          const outputModalities = model.architecture?.output_modalities?.length ? model.architecture.output_modalities : ["text"]
           const parameters = model.supported_parameters ?? []
           const reasoningValues = buildZcodeReasoningValues(model.reasoning?.supported_efforts)
           const optionSpecs: ZcodeModelOptionSpecs = {
             ...(reasoningValues.length
-              ? { reasoningLevel: { values: reasoningValues, map: ZCODE_REASONING_MAP } }
+              ? {
+                  reasoningLevel: {
+                    values: reasoningValues,
+                    map: ZCODE_REASONING_MAP
+                  }
+                }
               : {}),
             ...(maxOutputTokens > 0
-              ? { maxOutputTokens: { max: maxOutputTokens, map: ZCODE_MAX_TOKENS_MAP } }
+              ? {
+                  maxOutputTokens: {
+                    max: maxOutputTokens,
+                    map: ZCODE_MAX_TOKENS_MAP
+                  }
+                }
               : {})
           }
           return {
@@ -148,7 +147,9 @@ export function buildZcodeConfig(models: ExportableModel[]): ZcodeConfig {
                   // the API's "file" modality covers document uploads such as PDFs
                   supportsPdf: inputModalities.includes("file")
                 },
-                outputFormat: { supportsText: outputModalities.includes("text") },
+                outputFormat: {
+                  supportsText: outputModalities.includes("text")
+                },
                 supportsToolCall: supportsToolCalling(model),
                 supportsJsonSchemaOutput: parameters.includes("structured_outputs"),
                 supportsNativeWebSearch: parameters.includes("web_search_options")

@@ -1,10 +1,5 @@
 import type { ExportableModel } from "./shared"
-import {
-  DSH_LLM_PI_AI_ID,
-  DSH_PROVIDER_ID,
-  buildDshProviderProfile,
-  type DshProviderProfile
-} from "./dsh"
+import { DSH_LLM_PI_AI_ID, DSH_PROVIDER_ID, buildDshProviderProfile, type DshProviderProfile } from "./dsh"
 
 // the desktop app composes its config from a profile, and a profile's user layer is a
 // cordis.patch.yml: a top-level YAML array of id-targeted patch entries applied after the

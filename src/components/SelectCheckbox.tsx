@@ -1,16 +1,6 @@
 import type { Theme } from "../types"
 
-export function SelectCheckbox({
-  checked,
-  onToggle,
-  ariaLabel,
-  theme
-}: {
-  checked: boolean
-  onToggle: () => void
-  ariaLabel: string
-  theme: Theme
-}) {
+export function SelectCheckbox({ checked, onToggle, ariaLabel, theme }: { checked: boolean; onToggle: () => void; ariaLabel: string; theme: Theme }) {
   const isDark = theme === "dark"
   return (
     <button

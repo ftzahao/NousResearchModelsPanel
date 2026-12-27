@@ -9,9 +9,18 @@ function makeModel(overrides: Partial<Model> = {}): Model {
     created: 1700000000,
     description: "",
     context_length: 200000,
-    architecture: { modality: "text->text", input_modalities: ["text"], output_modalities: ["text"], tokenizer: "t" },
+    architecture: {
+      modality: "text->text",
+      input_modalities: ["text"],
+      output_modalities: ["text"],
+      tokenizer: "t"
+    },
     pricing: { prompt: "0.000002", completion: "0.000008" },
-    top_provider: { context_length: 262144, max_completion_tokens: 65536, is_moderated: false },
+    top_provider: {
+      context_length: 262144,
+      max_completion_tokens: 65536,
+      is_moderated: false
+    },
     supported_parameters: ["temperature"],
     benchmarks: { artificial_analysis: { intelligence_index: 52 } },
     ...overrides
@@ -19,21 +28,11 @@ function makeModel(overrides: Partial<Model> = {}): Model {
 }
 
 test("moves dragged id before target id", () => {
-  expect(reorderFavorites(["a", "b", "c", "d"], "d", "b", "before")).toEqual([
-    "a",
-    "d",
-    "b",
-    "c"
-  ])
+  expect(reorderFavorites(["a", "b", "c", "d"], "d", "b", "before")).toEqual(["a", "d", "b", "c"])
 })
 
 test("moves dragged id after target id", () => {
-  expect(reorderFavorites(["a", "b", "c", "d"], "a", "c", "after")).toEqual([
-    "b",
-    "c",
-    "a",
-    "d"
-  ])
+  expect(reorderFavorites(["a", "b", "c", "d"], "a", "c", "after")).toEqual(["b", "c", "a", "d"])
 })
 
 test("dragging forward onto the next item places it after the target", () => {
@@ -101,10 +100,7 @@ test("builds zh param lines with provider context override and intelligence", ()
 })
 
 test("builds en param lines without optional fields", () => {
-  const lines = modelParamsLines(
-    makeModel({ top_provider: undefined as never, benchmarks: undefined }),
-    "en"
-  )
+  const lines = modelParamsLines(makeModel({ top_provider: undefined as never, benchmarks: undefined }), "en")
   expect(lines).toEqual([
     { label: "Context", value: "200K" },
     { label: "Prompt", value: "$2/1M" },

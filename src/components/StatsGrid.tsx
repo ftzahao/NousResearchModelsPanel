@@ -18,11 +18,7 @@ export function StatsGrid({ stats }: { stats: AppStats }) {
       <StatCard icon={<Globe size={18} />} label={t.providers} value={stats.providers} />
       <StatCard icon={<Brain size={18} />} label={t.reasoningModels} value={stats.reasoning} />
       <StatCard icon={<Sparkles size={18} />} label={t.freeModels} value={stats.free} />
-      <StatCard
-        icon={<Activity size={18} />}
-        label={t.avgIntelligence}
-        value={stats.avgIntelligence}
-      />
+      <StatCard icon={<Activity size={18} />} label={t.avgIntelligence} value={stats.avgIntelligence} />
     </div>
   )
 }

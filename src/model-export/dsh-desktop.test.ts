@@ -17,7 +17,10 @@ test("wraps the nous provider in a single cordis patch entry for the DeepSeek Ha
             apiKeyEnv: "NOUS_API_KEY",
             api: "openai-completions",
             baseURL: "https://inference-api.nousresearch.com/v1",
-            compat: { supportsDeveloperRole: false, maxTokensField: "max_tokens" },
+            compat: {
+              supportsDeveloperRole: false,
+              maxTokensField: "max_tokens"
+            },
             models: [
               {
                 id: "qwen/qwen3-coder",
@@ -45,15 +48,28 @@ test("keeps model-level rules of the DeepSeek Harness export in the desktop patc
   const vision = buildDshDesktopPatch([
     {
       ...model,
-      architecture: { input_modalities: ["text", "image", "audio"], output_modalities: ["text"] }
+      architecture: {
+        input_modalities: ["text", "image", "audio"],
+        output_modalities: ["text"]
+      }
     } as unknown as ExportableModel
   ])[0]!.config.providers.nous!.models[0]!
   const plain = buildDshDesktopPatch([
-    { id: "free/model", name: "Free", context_length: 4096, supported_parameters: [] } as unknown as ExportableModel
+    {
+      id: "free/model",
+      name: "Free",
+      context_length: 4096,
+      supported_parameters: []
+    } as unknown as ExportableModel
   ])[0]!.config.providers.nous!.models[0]!
 
   expect(vision.input).toEqual(["text", "image"])
-  expect(plain).toEqual({ id: "free/model", name: "Free", contextWindow: 4096, maxTokens: 512 })
+  expect(plain).toEqual({
+    id: "free/model",
+    name: "Free",
+    contextWindow: 4096,
+    maxTokens: 512
+  })
 })
 
 test("serializes the desktop patch as a YAML document loadable as cordis.patch.yml", () => {

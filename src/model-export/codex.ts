@@ -40,9 +40,7 @@ const CODEX_CONFIG_EFFORTS = ["minimal", "low", "medium", "high", "xhigh"]
 const CODEX_KNOWN_MODALITIES = ["text", "image", "audio"]
 
 function buildCodexInputModalities(model: ExportableModel): string[] {
-  const known = [...new Set(model.architecture?.input_modalities ?? [])].filter((modality) =>
-    CODEX_KNOWN_MODALITIES.includes(modality)
-  )
+  const known = [...new Set(model.architecture?.input_modalities ?? [])].filter((modality) => CODEX_KNOWN_MODALITIES.includes(modality))
   // a dropped field defaults Codex to [text, image], so text-only models must say so explicitly
   return known.length ? known : ["text"]
 }
@@ -94,17 +92,13 @@ export const tomlString = (value: string) => value.replace(/\\/g, "\\\\").replac
 
 // Effective reasoning effort: filtered to Codex's official enum, with the default inside it
 export function effectiveCodexEfforts(model: ExportableModel): string[] {
-  const knownEfforts = (model.reasoning?.supported_efforts ?? []).filter((effort) =>
-    CODEX_KNOWN_EFFORTS.includes(effort)
-  )
+  const knownEfforts = (model.reasoning?.supported_efforts ?? []).filter((effort) => CODEX_KNOWN_EFFORTS.includes(effort))
   return knownEfforts.length ? knownEfforts : ["medium"]
 }
 
 export function effectiveCodexDefaultEffort(model: ExportableModel, efforts: string[]): string {
   const requestedDefault = model.reasoning?.default_effort
-  return requestedDefault && efforts.includes(requestedDefault)
-    ? requestedDefault
-    : (efforts[0] ?? "medium")
+  return requestedDefault && efforts.includes(requestedDefault) ? requestedDefault : (efforts[0] ?? "medium")
 }
 
 // The official model_reasoning_effort key only accepts up to xhigh. If the default is an

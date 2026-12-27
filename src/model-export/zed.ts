@@ -1,12 +1,4 @@
-import {
-  GCMP_BASE_URL,
-  getContextWindow,
-  deriveContextTokens,
-  hasImageInput,
-  supportsToolCalling,
-  NOUS_PROVIDER_ID,
-  type ExportableModel
-} from "./shared"
+import { GCMP_BASE_URL, getContextWindow, deriveContextTokens, hasImageInput, supportsToolCalling, NOUS_PROVIDER_ID, type ExportableModel } from "./shared"
 
 // ---- Zed (language_models.openai_compatible settings fragment) ----
 
@@ -49,16 +41,10 @@ export interface ZedSettings {
 // var name from it (NOUS → NOUS_API_KEY)
 const ZED_PROVIDER_ID = NOUS_PROVIDER_ID
 
-function buildZedReasoningEffort(
-  efforts: string[] | undefined,
-  defaultEffort: string | undefined
-): ZedReasoningEffort | undefined {
+function buildZedReasoningEffort(efforts: string[] | undefined, defaultEffort: string | undefined): ZedReasoningEffort | undefined {
   const known = efforts?.filter((e): e is ZedReasoningEffort => ZED_KNOWN_EFFORTS.includes(e)) ?? []
   const nonNone = known.filter((effort) => effort !== "none")
-  const usableDefault =
-    defaultEffort && defaultEffort !== "none" && ZED_KNOWN_EFFORTS.includes(defaultEffort)
-      ? (defaultEffort as ZedReasoningEffort)
-      : undefined
+  const usableDefault = defaultEffort && defaultEffort !== "none" && ZED_KNOWN_EFFORTS.includes(defaultEffort) ? (defaultEffort as ZedReasoningEffort) : undefined
   // Zed's provider setup only exposes non-none levels: prefer the model's default,
   // falling back to its first supported non-none effort
   return usableDefault ?? nonNone[0]
@@ -88,10 +74,7 @@ export function buildZedSettings(models: ExportableModel[]): ZedSettings {
           available_models: models.map((model) => {
             const contextWindow = getContextWindow(model)
             const { maxOutputTokens } = deriveContextTokens(model)
-            const reasoningEffort = buildZedReasoningEffort(
-              model.reasoning?.supported_efforts,
-              model.reasoning?.default_effort
-            )
+            const reasoningEffort = buildZedReasoningEffort(model.reasoning?.supported_efforts, model.reasoning?.default_effort)
             return {
               name: model.id,
               ...(model.name ? { display_name: model.name } : {}),

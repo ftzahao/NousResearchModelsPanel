@@ -20,12 +20,19 @@ export const imageModel = {
   name: "GLM 4.5V",
   description: "A vision model",
   context_length: 65536,
-  architecture: { input_modalities: ["text", "image"], output_modalities: ["text"] },
+  architecture: {
+    input_modalities: ["text", "image"],
+    output_modalities: ["text"]
+  },
   supported_parameters: ["tools"],
   top_provider: { context_length: 65536 }
 } as unknown as ExportableModel
 
 export const pricedModel = {
   ...model,
-  pricing: { prompt: "0.000001", completion: "0.000003", input_cache_read: "0.0000001" }
+  pricing: {
+    prompt: "0.000001",
+    completion: "0.000003",
+    input_cache_read: "0.0000001"
+  }
 } as unknown as ExportableModel

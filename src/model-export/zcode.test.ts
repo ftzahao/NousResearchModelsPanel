@@ -52,7 +52,10 @@ test("builds a ZCode provider_config.json document for the nous provider", () =>
                 supportsNativeWebSearch: false
               },
               optionSpecs: {
-                maxOutputTokens: { max: 16384, map: "{'max_tokens': maxOutputTokens}" },
+                maxOutputTokens: {
+                  max: 16384,
+                  map: "{'max_tokens': maxOutputTokens}"
+                },
                 reasoningLevel: {
                   values: ["low", "high"],
                   map: '{"reasoning_effort": reasoningLevel}'
@@ -133,7 +136,10 @@ test("drops reasoning levels ZCode does not know and sorts the rest by strength"
       id: "r/model",
       name: "R",
       context_length: 8192,
-      reasoning: { mandatory: false, supported_efforts: ["high", "minimal", "turbo", "max", "low"] }
+      reasoning: {
+        mandatory: false,
+        supported_efforts: ["high", "minimal", "turbo", "max", "low"]
+      }
     } as unknown as ExportableModel,
     {
       id: "odd/model",

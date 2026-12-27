@@ -22,7 +22,12 @@ export const exporterRegistry: readonly ModelConfigExporter[] = [
     fileName: "config.toml",
     format: "toml",
     build: (items) => buildCodexConfigToml(items),
-    extraFiles: [{ fileName: "models.json", build: (items) => buildModelCatalogJson(items) }]
+    extraFiles: [
+      {
+        fileName: "models.json",
+        build: (items) => buildModelCatalogJson(items)
+      }
+    ]
   },
   {
     id: "codex-osaurus",
@@ -30,7 +35,10 @@ export const exporterRegistry: readonly ModelConfigExporter[] = [
     format: "toml",
     build: (items) => buildCodexOsaurusConfigToml(items),
     extraFiles: [
-      { fileName: "models.json", build: (items) => buildCodexOsaurusModelCatalogJson(items) }
+      {
+        fileName: "models.json",
+        build: (items) => buildCodexOsaurusModelCatalogJson(items)
+      }
     ]
   },
   {
@@ -105,9 +113,5 @@ export const exporterRegistry: readonly ModelConfigExporter[] = [
 ]
 
 export function serializeExport(payload: unknown, format?: "yaml" | "toml"): string {
-  return format === "yaml"
-    ? stringify(payload)
-    : format === "toml"
-      ? String(payload)
-      : JSON.stringify(payload, null, 2)
+  return format === "yaml" ? stringify(payload) : format === "toml" ? String(payload) : JSON.stringify(payload, null, 2)
 }

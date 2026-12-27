@@ -48,7 +48,10 @@ test("declares image output for CLIProxyAPI models that produce images", () => {
   const entry = buildCliproxyapiConfig([
     {
       ...model,
-      architecture: { input_modalities: ["text"], output_modalities: ["image", "text"] }
+      architecture: {
+        input_modalities: ["text"],
+        output_modalities: ["image", "text"]
+      }
     } as unknown as ExportableModel
   ])["openai-compatibility"][0]!.models[0]!
   expect(entry["output-modalities"]).toEqual(["image", "text"])
@@ -75,7 +78,10 @@ test("drops thinking levels CLIProxyAPI does not know", () => {
   const known = buildCliproxyapiConfig([
     {
       ...model,
-      reasoning: { mandatory: false, supported_efforts: ["turbo", "xhigh", "high"] }
+      reasoning: {
+        mandatory: false,
+        supported_efforts: ["turbo", "xhigh", "high"]
+      }
     } as unknown as ExportableModel
   ])["openai-compatibility"][0]!.models[0]!
   expect(known.thinking).toEqual({ levels: ["xhigh", "high"] })

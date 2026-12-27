@@ -1,9 +1,5 @@
 import { expect, test } from "bun:test"
-import {
-  buildCodexConfigToml,
-  buildModelCatalogJson,
-  CODEX_MODEL_INSTRUCTIONS
-} from "./codex"
+import { buildCodexConfigToml, buildModelCatalogJson, CODEX_MODEL_INSTRUCTIONS } from "./codex"
 import { model } from "./test-fixtures"
 import type { ExportableModel } from "./shared"
 
@@ -24,8 +20,14 @@ test("builds a Codex model catalog from selected API models", () => {
         truncation_policy: { mode: "tokens", limit: 10000 },
         default_reasoning_level: "low",
         supported_reasoning_levels: [
-          { effort: "low", description: "Fast responses with lighter reasoning" },
-          { effort: "high", description: "Greater reasoning depth for complex problems" }
+          {
+            effort: "low",
+            description: "Fast responses with lighter reasoning"
+          },
+          {
+            effort: "high",
+            description: "Greater reasoning depth for complex problems"
+          }
         ],
         support_verbosity: false,
         experimental_supported_tools: [],
@@ -38,7 +40,11 @@ test("builds a Codex model catalog from selected API models", () => {
 test("keeps catalog models JSON serializable and handles missing optional fields", () => {
   expect(
     buildModelCatalogJson([
-      { id: "free/model", name: "Free", context_length: 0 } as unknown as ExportableModel
+      {
+        id: "free/model",
+        name: "Free",
+        context_length: 0
+      } as unknown as ExportableModel
     ])
   ).toEqual({
     models: [
@@ -81,7 +87,10 @@ test("drops reasoning efforts outside Codex's enum and keeps the default inside 
   const catalog = buildModelCatalogJson([exotic])
   const entry = catalog.models[0]!
   expect(entry.supported_reasoning_levels).toEqual([
-    { effort: "high", description: "Greater reasoning depth for complex problems" }
+    {
+      effort: "high",
+      description: "Greater reasoning depth for complex problems"
+    }
   ])
   expect(entry.default_reasoning_level).toBe("high")
 })
@@ -110,9 +119,18 @@ test("keeps extended efforts in the catalog but clamps the config default to the
   const entry = buildModelCatalogJson([exotic]).models[0]!
   // catalog keeps max/ultra (some models support them)
   expect(entry.supported_reasoning_levels).toEqual([
-    { effort: "max", description: "Maximum reasoning depth for the hardest problems" },
-    { effort: "ultra", description: "Maximum reasoning with automatic task delegation" },
-    { effort: "high", description: "Greater reasoning depth for complex problems" }
+    {
+      effort: "max",
+      description: "Maximum reasoning depth for the hardest problems"
+    },
+    {
+      effort: "ultra",
+      description: "Maximum reasoning with automatic task delegation"
+    },
+    {
+      effort: "high",
+      description: "Greater reasoning depth for complex problems"
+    }
   ])
   expect(entry.default_reasoning_level).toBe("max")
   // config.toml's model_reasoning_effort only accepts up to xhigh officially
@@ -144,7 +162,11 @@ test("sets model_reasoning_effort from the first model's effective default", () 
   expect(buildCodexConfigToml([model])).toContain('model_reasoning_effort = "low"')
   const high = {
     ...model,
-    reasoning: { mandatory: false, supported_efforts: ["max", "high"], default_effort: "max" }
+    reasoning: {
+      mandatory: false,
+      supported_efforts: ["max", "high"],
+      default_effort: "max"
+    }
   } as unknown as ExportableModel
   // "max" is outside the official enum, so the effective default degrades to "high"
   expect(buildCodexConfigToml([high])).toContain('model_reasoning_effort = "high"')

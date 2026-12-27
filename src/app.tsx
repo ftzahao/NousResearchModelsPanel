@@ -1,9 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef, useCallback } from "react"
 import BigNumber from "bignumber.js"
-import {
-  exporterRegistry,
-  serializeExport
-} from "./model-export"
+import { exporterRegistry, serializeExport } from "./model-export"
 import type { Model, ModelConfigExporter, ExportPreviewFile, Lang, Theme, ViewMode } from "./types"
 import { translations } from "./translations"
 import { LangContext } from "./i18n"
@@ -24,14 +21,7 @@ import { ExportPreviewModal } from "./components/ExportPreviewModal"
 import { SelectedModelsModal } from "./components/SelectedModelsModal"
 import { MissingFavorites } from "./components/MissingFavorites"
 import { Footer } from "./components/Footer"
-import {
-  PricingChart,
-  BenchmarkScatter,
-  ValueScatter,
-  DiscountChart,
-  ContextChart,
-  ProviderPie
-} from "./components/charts"
+import { PricingChart, BenchmarkScatter, ValueScatter, DiscountChart, ContextChart, ProviderPie } from "./components/charts"
 import { Search } from "lucide-react"
 
 const PAGE_SIZE = 60
@@ -47,14 +37,24 @@ type TranslationsKey<T> = {
 // the single place wiring exporter ids to translation keys.
 const EXPORTER_I18N: Record<
   string,
-  { label: TranslationsKey<string>; usage: TranslationsKey<string[]>; warning?: TranslationsKey<string> }
+  {
+    label: TranslationsKey<string>
+    usage: TranslationsKey<string[]>
+    warning?: TranslationsKey<string>
+  }
 > = {
   codex: { label: "codexSetup", usage: "codexUsage", warning: "codexWarning" },
   "codex-osaurus": { label: "codexOsaurusSetup", usage: "codexOsaurusUsage" },
   "github-copilot-gcmp": { label: "gcmpCompatible", usage: "gcmpUsage" },
-  "github-copilot-language-models": { label: "githubCopilotLanguageModels", usage: "githubCopilotUsage" },
+  "github-copilot-language-models": {
+    label: "githubCopilotLanguageModels",
+    usage: "githubCopilotUsage"
+  },
   zcode: { label: "zcodeProviders", usage: "zcodeUsage" },
-  "deepseek-harness": { label: "deepseekHarnessProviders", usage: "deepseekHarnessUsage" },
+  "deepseek-harness": {
+    label: "deepseekHarnessProviders",
+    usage: "deepseekHarnessUsage"
+  },
   "deepseek-harness-desktop": {
     label: "deepseekHarnessDesktop",
     usage: "deepseekHarnessDesktopUsage"
@@ -64,7 +64,10 @@ const EXPORTER_I18N: Record<
   opencode: { label: "opencodeConfig", usage: "opencodeUsage" },
   crush: { label: "crushConfig", usage: "crushUsage" },
   chatbox: { label: "chatboxProvider", usage: "chatboxUsage" },
-  "cherry-studio": { label: "cherryStudioProvider", usage: "cherryStudioUsage" },
+  "cherry-studio": {
+    label: "cherryStudioProvider",
+    usage: "cherryStudioUsage"
+  },
   zed: { label: "zedSettings", usage: "zedUsage" },
   mimocode: { label: "mimocodeConfig", usage: "mimocodeUsage" }
 }
@@ -75,8 +78,16 @@ function AppProviders({
   currency,
   children
 }: {
-  themeValue: { theme: Theme; setTheme: (t: Theme) => void; toggleTheme: () => void }
-  langValue: { lang: Lang; t: (typeof translations)["zh"]; setLang: (l: Lang) => void }
+  themeValue: {
+    theme: Theme
+    setTheme: (t: Theme) => void
+    toggleTheme: () => void
+  }
+  langValue: {
+    lang: Lang
+    t: (typeof translations)["zh"]
+    setLang: (l: Lang) => void
+  }
   currency: ReturnType<typeof useCurrencyState>
   children: React.ReactNode
 }) {
@@ -198,10 +209,7 @@ export function App() {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const sentinelRef = useRef<HTMLDivElement | null>(null)
 
-  const providers = useMemo(
-    () => [...new Set(models.map((m) => getProvider(m.id)))].sort(),
-    [models]
-  )
+  const providers = useMemo(() => [...new Set(models.map((m) => getProvider(m.id)))].sort(), [models])
 
   const modalities = useMemo(() => {
     const s = new Set<string>()
@@ -212,10 +220,7 @@ export function App() {
   // Favorites whose ids no longer appear in the upstream API response: the
   // upstream likely removed them, but they stay reachable so the user can
   // still see them and unfavorite.
-  const missingFavoriteIds = useMemo(
-    () => missingFavorites(favorites, models),
-    [favorites, models]
-  )
+  const missingFavoriteIds = useMemo(() => missingFavorites(favorites, models), [favorites, models])
   const removeMissingFavorites = useCallback(() => {
     setFavorites((current) => {
       const next = new Set(current)
@@ -229,18 +234,10 @@ export function App() {
 
     if (search) {
       const q = search.toLowerCase()
-      result = result.filter(
-        (m) =>
-          m.name.toLowerCase().includes(q) ||
-          m.id.toLowerCase().includes(q) ||
-          m.description?.toLowerCase().includes(q)
-      )
+      result = result.filter((m) => m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q) || m.description?.toLowerCase().includes(q))
     }
     if (provider.length) result = result.filter((m) => provider.includes(getProvider(m.id)))
-    if (modality.length)
-      result = result.filter((m) =>
-        modality.some((mod) => m.architecture?.input_modalities?.includes(mod))
-      )
+    if (modality.length) result = result.filter((m) => modality.some((mod) => m.architecture?.input_modalities?.includes(mod)))
     if (showReasoning) result = result.filter((m) => m.reasoning)
     if (showFree) result = result.filter((m) => isFreePrice(m.pricing?.prompt))
     if (showDiscount) result = result.filter((m) => getDiscount(m) !== null)
@@ -274,15 +271,9 @@ export function App() {
         case "context":
           return b.context_length - a.context_length
         case "intelligence":
-          return (
-            (b.benchmarks?.artificial_analysis?.intelligence_index ?? 0) -
-            (a.benchmarks?.artificial_analysis?.intelligence_index ?? 0)
-          )
+          return (b.benchmarks?.artificial_analysis?.intelligence_index ?? 0) - (a.benchmarks?.artificial_analysis?.intelligence_index ?? 0)
         case "coding":
-          return (
-            (b.benchmarks?.artificial_analysis?.coding_index ?? 0) -
-            (a.benchmarks?.artificial_analysis?.coding_index ?? 0)
-          )
+          return (b.benchmarks?.artificial_analysis?.coding_index ?? 0) - (a.benchmarks?.artificial_analysis?.coding_index ?? 0)
         case "name":
           return a.name.localeCompare(b.name)
         default:
@@ -291,46 +282,18 @@ export function App() {
     })
 
     return result
-  }, [
-    models,
-    search,
-    provider,
-    modality,
-    sortBy,
-    showReasoning,
-    showFree,
-    showDiscount,
-    showInputDiscount,
-    showOutputDiscount,
-    showFavorites,
-    favorites
-  ])
+  }, [models, search, provider, modality, sortBy, showReasoning, showFree, showDiscount, showInputDiscount, showOutputDiscount, showFavorites, favorites])
 
   // The favorites filter can come up empty purely because every favorite
   // vanished upstream; the missing-favorites strip then is the real content,
   // so the generic "no models" empty state would be misleading.
-  const onlyMissingFavorites =
-    showFavorites &&
-    favorites.size > 0 &&
-    filtered.length === 0 &&
-    missingFavoriteIds.length === favorites.size
+  const onlyMissingFavorites = showFavorites && favorites.size > 0 && filtered.length === 0 && missingFavoriteIds.length === favorites.size
 
   const visibleModels = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount])
   const hasMore = filtered.length > visibleModels.length
 
   // one dependency for every filter that should restart the page window
-  const filterKey = JSON.stringify([
-    search,
-    provider,
-    modality,
-    sortBy,
-    showReasoning,
-    showFree,
-    showDiscount,
-    showInputDiscount,
-    showOutputDiscount,
-    showFavorites
-  ])
+  const filterKey = JSON.stringify([search, provider, modality, sortBy, showReasoning, showFree, showDiscount, showInputDiscount, showOutputDiscount, showFavorites])
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE)
@@ -367,7 +330,11 @@ export function App() {
     [t]
   )
   const selectedModels = useMemo(
-    () => sortByFavorites(models.filter((model) => selectedIds.has(model.id)), favorites),
+    () =>
+      sortByFavorites(
+        models.filter((model) => selectedIds.has(model.id)),
+        favorites
+      ),
     [models, selectedIds, favorites]
   )
   const detailModel = detailId ? (models.find((m) => m.id === detailId) ?? null) : null
@@ -427,9 +394,7 @@ export function App() {
     setExpandedId(id)
     setTab("models")
     requestAnimationFrame(() => {
-      document
-        .getElementById(`model-card-${id}`)
-        ?.scrollIntoView({ behavior: "smooth", block: "center" })
+      document.getElementById(`model-card-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" })
     })
   }
 
@@ -440,9 +405,7 @@ export function App() {
       reasoning: models.filter((m) => m.reasoning).length,
       free: models.filter((m) => isFreePrice(m.pricing?.prompt)).length,
       avgIntelligence: (() => {
-        const vals = models
-          .map((m) => m.benchmarks?.artificial_analysis?.intelligence_index)
-          .filter((v): v is number => v != null)
+        const vals = models.map((m) => m.benchmarks?.artificial_analysis?.intelligence_index).filter((v): v is number => v != null)
         if (!vals.length) return "—"
         const sum = vals.reduce((acc, v) => acc.plus(v), new BigNumber(0))
         return sum.div(vals.length).toFixed(1)
@@ -457,9 +420,7 @@ export function App() {
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center">
             <div className="w-12 h-12 border-2 border-brand-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-            <p className={`text-sm ${textFaint(isDark)}`}>
-              {t.loading}
-            </p>
+            <p className={`text-sm ${textFaint(isDark)}`}>{t.loading}</p>
           </div>
         </div>
       </AppProviders>
@@ -472,9 +433,7 @@ export function App() {
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center glass rounded-2xl p-8">
             <p className="text-red-400 text-sm mb-2">{t.loadFailed}</p>
-            <p className={`text-xs ${textMuted(isDark)}`}>
-              {error}
-            </p>
+            <p className={`text-xs ${textMuted(isDark)}`}>{error}</p>
           </div>
         </div>
       </AppProviders>
@@ -522,11 +481,7 @@ export function App() {
                 modalities={modalities}
               />
 
-              <MissingFavorites
-                ids={missingFavoriteIds}
-                onToggleFavorite={toggleFavorite}
-                onRemoveAll={removeMissingFavorites}
-              />
+              <MissingFavorites ids={missingFavoriteIds} onToggleFavorite={toggleFavorite} onRemoveAll={removeMissingFavorites} />
 
               <ExportToolbar
                 selectedCount={selectedModels.length}
@@ -594,13 +549,7 @@ export function App() {
                   ))}
                 </div>
               ) : (
-                <div
-                  className={`grid gap-3 ${
-                    viewMode === "grid"
-                      ? "model-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
-                      : "grid-cols-1"
-                  }`}
-                >
+                <div className={`grid gap-3 ${viewMode === "grid" ? "model-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4" : "grid-cols-1"}`}>
                   {visibleModels.map((m) => (
                     <ModelCard
                       key={m.id}
@@ -626,27 +575,20 @@ export function App() {
               )}
 
               {hasMore && (
-                <div
-                  ref={sentinelRef}
-                  className={`py-3 text-center text-xs font-mono uppercase tracking-wider ${textMuted(isDark)}`}
-                >
+                <div ref={sentinelRef} className={`py-3 text-center text-xs font-mono uppercase tracking-wider ${textMuted(isDark)}`}>
                   {t.scrollForMore}
                 </div>
               )}
 
               {filtered.length === 0 && !onlyMissingFavorites && (
-                <div
-                  className={`text-center py-16 ${textMuted(isDark)}`}
-                >
+                <div className={`text-center py-16 ${textMuted(isDark)}`}>
                   <Search size={32} className="mx-auto mb-3 opacity-30" />
                   <p className="text-sm">{t.noModels}</p>
                   <button
                     type="button"
                     onClick={handleResetFilters}
                     className={`mt-4 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs transition-colors ${
-                      isDark
-                        ? "border-white/10 bg-white/5 text-gray-200 hover:bg-white/10"
-                        : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
+                      isDark ? "border-white/10 bg-white/5 text-gray-200 hover:bg-white/10" : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
                     }`}
                   >
                     {t.resetFilters}
@@ -683,13 +625,7 @@ export function App() {
         )}
 
         {showSelectedModels && (
-          <SelectedModelsModal
-            models={selectedModels}
-            onRemove={removeSelected}
-            onClear={() => setSelectedIds(new Set())}
-            onLocate={locateSelected}
-            onClose={() => setShowSelectedModels(false)}
-          />
+          <SelectedModelsModal models={selectedModels} onRemove={removeSelected} onClear={() => setSelectedIds(new Set())} onLocate={locateSelected} onClose={() => setShowSelectedModels(false)} />
         )}
 
         {detailModel && (

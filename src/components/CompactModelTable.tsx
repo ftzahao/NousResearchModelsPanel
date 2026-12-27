@@ -3,15 +3,7 @@ import { Brain, Shield, Sparkles, Eye, BadgePercent } from "lucide-react"
 import type { Model } from "../types"
 import { useLang } from "../i18n"
 import { useTheme, useCurrency } from "../contexts"
-import {
-  isFreePrice,
-  isNewModel,
-  formatPriceShort,
-  getProviderColor,
-  getDiscount,
-  formatDiscount,
-  textMuted
-} from "../utils"
+import { isFreePrice, isNewModel, formatPriceShort, getProviderColor, getDiscount, formatDiscount, textMuted } from "../utils"
 import { SelectCheckbox } from "./SelectCheckbox"
 import { IntelligenceBar } from "./IntelligenceBar"
 import { FavoriteButton } from "./FavoriteButton"
@@ -95,124 +87,66 @@ export const CompactModelTable = memo(function CompactModelTable({
                   }}
                   onDragEnd={() => onDragEnd?.()}
                   className={`cursor-pointer transition-colors border-b ${
-                    isDark
-                      ? "border-white/5 hover:bg-white/[0.03]"
-                      : "border-gray-100 hover:bg-gray-50"
+                    isDark ? "border-white/5 hover:bg-white/[0.03]" : "border-gray-100 hover:bg-gray-50"
                   } ${selected ? (isDark ? "bg-[#edff45]/[0.08] hover:bg-[#edff45]/[0.1]" : "bg-brand-50") : ""} ${
                     dragEnabled ? "cursor-grab active:cursor-grabbing" : ""
-                  } ${dragId === model.id ? "opacity-40" : ""} ${
-                    dropHint?.id === model.id
-                      ? isDark
-                        ? "ring-1 ring-inset ring-brand-400/70"
-                        : "ring-1 ring-inset ring-brand-500"
-                      : ""
-                  }`}
+                  } ${dragId === model.id ? "opacity-40" : ""} ${dropHint?.id === model.id ? (isDark ? "ring-1 ring-inset ring-brand-400/70" : "ring-1 ring-inset ring-brand-500") : ""}`}
                 >
                   <td className={td}>
-                    <SelectCheckbox
-                      checked={selected}
-                      onToggle={() => onSelect(model.id)}
-                      ariaLabel={selected ? `Deselect ${model.name}` : `Select ${model.name}`}
-                      theme={theme}
-                    />
+                    <SelectCheckbox checked={selected} onToggle={() => onSelect(model.id)} ariaLabel={selected ? `Deselect ${model.name}` : `Select ${model.name}`} theme={theme} />
                   </td>
                   <td className="px-2.5 py-1.5 max-w-[280px]">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <span
-                        className="inline-block w-2 h-2 rounded-full flex-shrink-0"
-                        style={{ background: color }}
-                      />
-                      <span
-                        className={`truncate font-medium ${isDark ? "text-gray-100" : "text-gray-800"}`}
-                        title={model.name}
-                      >
+                      <span className="inline-block w-2 h-2 rounded-full flex-shrink-0" style={{ background: color }} />
+                      <span className={`truncate font-medium ${isDark ? "text-gray-100" : "text-gray-800"}`} title={model.name}>
                         {model.name}
                       </span>
-                      <span
-                        className={`hidden lg:inline font-mono text-[10px] truncate ${isDark ? "text-gray-600" : "text-gray-400"}`}
-                        title={model.id}
-                      >
+                      <span className={`hidden lg:inline font-mono text-[10px] truncate ${isDark ? "text-gray-600" : "text-gray-400"}`} title={model.id}>
                         {model.id}
                       </span>
                     </div>
                   </td>
                   <td className={`${td} font-mono`}>{model.context_length.toLocaleString()}</td>
-                  <td
-                    className={`${td} text-right font-mono ${isDark ? "text-brand-300" : "text-brand-700"}`}
-                  >
+                  <td className={`${td} text-right font-mono ${isDark ? "text-brand-300" : "text-brand-700"}`}>
                     {isFreePrice(model.pricing.prompt) ? (
-                      <span
-                        className={`font-semibold ${isDark ? "text-green-400" : "text-green-700"}`}
-                      >
-                        {t.freeLabel}
-                      </span>
+                      <span className={`font-semibold ${isDark ? "text-green-400" : "text-green-700"}`}>{t.freeLabel}</span>
                     ) : (
                       formatPriceShort(model.pricing.prompt, currency, exchangeRate)
                     )}
                   </td>
-                  <td
-                    className={`${td} text-right font-mono ${isDark ? "text-brand-400" : "text-brand-600"}`}
-                  >
+                  <td className={`${td} text-right font-mono ${isDark ? "text-brand-400" : "text-brand-600"}`}>
                     {isFreePrice(model.pricing.completion) ? (
-                      <span
-                        className={`font-semibold ${isDark ? "text-green-400" : "text-green-700"}`}
-                      >
-                        {t.freeLabel}
-                      </span>
+                      <span className={`font-semibold ${isDark ? "text-green-400" : "text-green-700"}`}>{t.freeLabel}</span>
                     ) : (
                       formatPriceShort(model.pricing.completion, currency, exchangeRate)
                     )}
                   </td>
                   <td className={`${td} text-right`}>
-                    {intelligence != null ? (
-                      <IntelligenceBar
-                        score={intelligence}
-                        color={color}
-                        theme={theme}
-                        width="w-12"
-                      />
-                    ) : (
-                      <span className="text-gray-500">—</span>
-                    )}
+                    {intelligence != null ? <IntelligenceBar score={intelligence} color={color} theme={theme} width="w-12" /> : <span className="text-gray-500">—</span>}
                   </td>
                   <td className={`${td} text-right`}>
                     <div className="flex items-center justify-end gap-1">
-                      <FavoriteButton
-                        active={favorites.has(model.id)}
-                        onToggle={() => onToggleFavorite(model.id)}
-                      />
+                      <FavoriteButton active={favorites.has(model.id)} onToggle={() => onToggleFavorite(model.id)} />
                       {isNewModel(model.created) && (
                         <span title={t.newLabel}>
-                          <Sparkles
-                            size={12}
-                            className={isDark ? "text-emerald-400" : "text-emerald-600"}
-                          />
+                          <Sparkles size={12} className={isDark ? "text-emerald-400" : "text-emerald-600"} />
                         </span>
                       )}
                       {discount && (
                         <span
                           title={`${formatDiscount((discount.prompt ?? discount.completion)!.ratio, lang)} · ${t.originalPrice}: ${formatPriceShort((discount.prompt ?? discount.completion)!.originalPrice, currency, exchangeRate)}`}
                         >
-                          <BadgePercent
-                            size={12}
-                            className={isDark ? "text-amber-400" : "text-amber-600"}
-                          />
+                          <BadgePercent size={12} className={isDark ? "text-amber-400" : "text-amber-600"} />
                         </span>
                       )}
                       {model.reasoning?.mandatory && (
                         <span title={t.reasoningLabel}>
-                          <Brain
-                            size={12}
-                            className={isDark ? "text-brand-400" : "text-brand-600"}
-                          />
+                          <Brain size={12} className={isDark ? "text-brand-400" : "text-brand-600"} />
                         </span>
                       )}
                       {model.top_provider?.is_moderated && (
                         <span title={t.moderated}>
-                          <Shield
-                            size={12}
-                            className={isDark ? "text-blue-400" : "text-blue-600"}
-                          />
+                          <Shield size={12} className={isDark ? "text-blue-400" : "text-blue-600"} />
                         </span>
                       )}
                       <button

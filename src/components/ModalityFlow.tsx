@@ -9,13 +9,13 @@ export function ModalityFlow({ model }: { model: Model }) {
     const colors =
       modalityColors[m] ??
       (isDark
-        ? { dark: "bg-gray-500/20 text-gray-300", light: "bg-gray-100 text-gray-600" }
+        ? {
+            dark: "bg-gray-500/20 text-gray-300",
+            light: "bg-gray-100 text-gray-600"
+          }
         : { dark: "", light: "" })
     return (
-      <span
-        key={m}
-        className={`modality-tag flex items-center gap-0.5 ${isDark ? colors.dark : colors.light}`}
-      >
+      <span key={m} className={`modality-tag flex items-center gap-0.5 ${isDark ? colors.dark : colors.light}`}>
         {modalityIcons[m]} {m}
       </span>
     )

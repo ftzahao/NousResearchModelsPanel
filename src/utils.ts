@@ -53,12 +53,7 @@ export function getProviderColor(id: string): string {
 
 // Reorder a favorites id list for drag-and-drop: move fromId next to toId.
 // Returns a new array; unknown ids leave the order unchanged.
-export function reorderFavorites(
-  order: string[],
-  fromId: string,
-  toId: string,
-  position: "before" | "after"
-): string[] {
+export function reorderFavorites(order: string[], fromId: string, toId: string, position: "before" | "after"): string[] {
   const from = order.indexOf(fromId)
   const to = order.indexOf(toId)
   if (from === -1 || to === -1 || fromId === toId) return [...order]
@@ -70,26 +65,16 @@ export function reorderFavorites(
 
 // Sort items into the manual favorites drag order (Set insertion order);
 // non-favorites keep their original relative order at the end.
-export function sortByFavorites<T extends { id: string }>(
-  items: T[],
-  favorites: ReadonlySet<string>
-): T[] {
+export function sortByFavorites<T extends { id: string }>(items: T[], favorites: ReadonlySet<string>): T[] {
   if (favorites.size === 0) return [...items]
   const order = new Map([...favorites].map((id, i) => [id, i]))
-  return [...items].sort(
-    (a, b) =>
-      (order.get(a.id) ?? Number.MAX_SAFE_INTEGER) -
-      (order.get(b.id) ?? Number.MAX_SAFE_INTEGER)
-  )
+  return [...items].sort((a, b) => (order.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (order.get(b.id) ?? Number.MAX_SAFE_INTEGER))
 }
 
 // Favorite ids that no longer appear in the upstream model list, in the
 // manual favorites order. The upstream may have removed them, so they are
 // surfaced separately instead of silently disappearing from Favorites.
-export function missingFavorites<T extends { id: string }>(
-  favorites: ReadonlySet<string>,
-  items: readonly T[]
-): string[] {
+export function missingFavorites<T extends { id: string }>(favorites: ReadonlySet<string>, items: readonly T[]): string[] {
   if (favorites.size === 0) return []
   const present = new Set(items.map((item) => item.id))
   return [...favorites].filter((id) => !present.has(id))
@@ -106,23 +91,14 @@ function perMillion(n: BigNumber, currency: Currency, exchangeRate: number): str
   return stripZeros(value.toFixed(2))
 }
 
-export function formatPrice(
-  val: string | undefined,
-  lang: Lang = "zh",
-  currency: Currency = "USD",
-  exchangeRate: number = 7.25
-): string {
+export function formatPrice(val: string | undefined, lang: Lang = "zh", currency: Currency = "USD", exchangeRate: number = 7.25): string {
   if (!val) return "—"
   const n = bn(val)
   if (n.isZero()) return lang === "zh" ? "免费" : "Free"
   return `${currencySymbol(currency)}${perMillion(n, currency, exchangeRate)}/1M`
 }
 
-export function formatPriceShort(
-  val: string | undefined,
-  currency: Currency = "USD",
-  exchangeRate: number = 7.25
-): string {
+export function formatPriceShort(val: string | undefined, currency: Currency = "USD", exchangeRate: number = 7.25): string {
   if (!val) return "—"
   const n = bn(val)
   const sym = currencySymbol(currency)
@@ -160,19 +136,25 @@ export interface ParamsLine {
  * copy button (and rendered on the card itself). Free prices show the
  * localized Free label; absent values are skipped.
  */
-export function modelParamsLines(
-  model: Model,
-  lang: Lang = "zh",
-  currency: Currency = "USD",
-  exchangeRate: number = 7.25
-): ParamsLine[] {
+export function modelParamsLines(model: Model, lang: Lang = "zh", currency: Currency = "USD", exchangeRate: number = 7.25): ParamsLine[] {
   const labels =
     lang === "zh"
-      ? { context: "上下文", maxOutput: "最大输出", prompt: "输入", completion: "输出", intelligence: "智能指数" }
-      : { context: "Context", maxOutput: "Max Output", prompt: "Prompt", completion: "Complete", intelligence: "Intelligence" }
+      ? {
+          context: "上下文",
+          maxOutput: "最大输出",
+          prompt: "输入",
+          completion: "输出",
+          intelligence: "智能指数"
+        }
+      : {
+          context: "Context",
+          maxOutput: "Max Output",
+          prompt: "Prompt",
+          completion: "Complete",
+          intelligence: "Intelligence"
+        }
   const free = lang === "zh" ? "免费" : "Free"
-  const fmt = (v: string | undefined) =>
-    v == null ? undefined : isFreePrice(v) ? free : formatPrice(v, lang, currency, exchangeRate)
+  const fmt = (v: string | undefined) => (v == null ? undefined : isFreePrice(v) ? free : formatPrice(v, lang, currency, exchangeRate))
 
   const lines: ParamsLine[] = [{ label: labels.context, value: formatCtx(model.context_length) }]
   const topCtx = model.top_provider?.context_length
@@ -182,10 +164,19 @@ export function modelParamsLines(
     lines[0]!.value += ` (${formattedTopCtx === formattedCtx ? topCtx.toLocaleString() : formattedTopCtx})`
   }
   if (model.top_provider?.max_completion_tokens) {
-    lines.push({ label: labels.maxOutput, value: formatCtx(model.top_provider.max_completion_tokens) })
+    lines.push({
+      label: labels.maxOutput,
+      value: formatCtx(model.top_provider.max_completion_tokens)
+    })
   }
-  lines.push({ label: labels.prompt, value: fmt(model.pricing?.prompt) ?? "—" })
-  lines.push({ label: labels.completion, value: fmt(model.pricing?.completion) ?? "—" })
+  lines.push({
+    label: labels.prompt,
+    value: fmt(model.pricing?.prompt) ?? "—"
+  })
+  lines.push({
+    label: labels.completion,
+    value: fmt(model.pricing?.completion) ?? "—"
+  })
 
   const intel = model.benchmarks?.artificial_analysis?.intelligence_index
   if (intel != null) lines.push({ label: labels.intelligence, value: `${intel}` })
@@ -259,10 +250,28 @@ export const modalityIcons: Record<string, ReactNode> = {
 }
 
 export const modalityColors: Record<string, { dark: string; light: string }> = {
-  text: { dark: "bg-blue-500/20 text-blue-300", light: "bg-blue-100 text-blue-700" },
-  image: { dark: "bg-purple-500/20 text-purple-300", light: "bg-purple-100 text-purple-700" },
-  audio: { dark: "bg-orange-500/20 text-orange-300", light: "bg-orange-100 text-orange-700" },
-  video: { dark: "bg-pink-500/20 text-pink-300", light: "bg-pink-100 text-pink-700" },
-  file: { dark: "bg-gray-500/20 text-gray-300", light: "bg-gray-100 text-gray-600" },
-  embeddings: { dark: "bg-green-500/20 text-green-300", light: "bg-green-100 text-green-700" }
+  text: {
+    dark: "bg-blue-500/20 text-blue-300",
+    light: "bg-blue-100 text-blue-700"
+  },
+  image: {
+    dark: "bg-purple-500/20 text-purple-300",
+    light: "bg-purple-100 text-purple-700"
+  },
+  audio: {
+    dark: "bg-orange-500/20 text-orange-300",
+    light: "bg-orange-100 text-orange-700"
+  },
+  video: {
+    dark: "bg-pink-500/20 text-pink-300",
+    light: "bg-pink-100 text-pink-700"
+  },
+  file: {
+    dark: "bg-gray-500/20 text-gray-300",
+    light: "bg-gray-100 text-gray-600"
+  },
+  embeddings: {
+    dark: "bg-green-500/20 text-green-300",
+    light: "bg-green-100 text-green-700"
+  }
 }

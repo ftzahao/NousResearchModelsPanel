@@ -14,8 +14,7 @@ import type { Lang } from "../types"
 
 export type OneCommandResult = { command: string } | { note: string }
 
-const REMOTE_MERGE_URL =
-  "https://raw.githubusercontent.com/ftzahao/NousResearchModelsPanel/main/scripts/merge.ts"
+const REMOTE_MERGE_URL = "https://raw.githubusercontent.com/ftzahao/NousResearchModelsPanel/main/scripts/merge.ts"
 
 const DENO_ONE_PREFIX = `deno run --no-lock --reload=${REMOTE_MERGE_URL} --allow-read --allow-write --allow-env --allow-net ${REMOTE_MERGE_URL}`
 
