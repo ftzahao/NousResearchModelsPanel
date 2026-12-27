@@ -348,15 +348,26 @@
           gap: 0.5rem;
           width: 100%;
         }
+        .filter-inner .filter-selects > :last-child {
+          grid-column: 1 / -1;
+        }
+        .filter-inner .filter-selects button,
+        .filter-inner .filter-selects select {
+          width: 100%;
+        }
         .filter-inner .filter-toggles {
           display: flex;
+          flex-wrap: wrap;
           gap: 0.375rem;
           width: 100%;
-          justify-content: space-between;
+          justify-content: flex-start;
         }
-        .filter-inner .filter-toggles button {
-          flex: 1;
+        .filter-inner .filter-toggles > button {
+          flex: 0 0 auto;
           justify-content: center;
+        }
+        .filter-inner .filter-toggles .filter-view-switch {
+          margin-left: auto;
         }
       }
       @media (min-width: 641px) and (max-width: 768px) {
@@ -364,6 +375,12 @@
           display: grid;
           grid-template-columns: 1fr 1fr;
           gap: 0.5rem;
+        }
+        .filter-inner .filter-selects > :last-child {
+          grid-column: 1 / -1;
+        }
+        .filter-inner .filter-selects select {
+          width: 100%;
         }
       }
       /* Large screen: cap model grid width for readability */

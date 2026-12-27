@@ -163,6 +163,18 @@ export function App() {
     setShowFavorites(v)
     setSortBy((s) => (v ? "custom" : s === "custom" ? "newest" : s))
   }, [])
+  const handleResetFilters = useCallback(() => {
+    setSearch("")
+    setProvider([])
+    setModality([])
+    setSortBy("newest")
+    setShowReasoning(false)
+    setShowFree(false)
+    setShowDiscount(false)
+    setShowInputDiscount(false)
+    setShowOutputDiscount(false)
+    setShowFavorites(false)
+  }, [])
   const drag = useFavoritesDrag(setFavorites, showFavorites && sortBy === "custom")
   const [viewMode, setViewMode] = useState<ViewMode>(() => {
     const saved = localStorage.getItem("viewMode")
@@ -503,6 +515,7 @@ export function App() {
                 favoriteCount={favorites.size}
                 missingFavoriteCount={missingFavoriteIds.length}
                 onClearFavorites={() => setFavorites(new Set())}
+                onResetFilters={handleResetFilters}
                 viewMode={viewMode}
                 setViewMode={handleSetViewMode}
                 providers={providers}
@@ -627,6 +640,17 @@ export function App() {
                 >
                   <Search size={32} className="mx-auto mb-3 opacity-30" />
                   <p className="text-sm">{t.noModels}</p>
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className={`mt-4 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs transition-colors ${
+                      isDark
+                        ? "border-white/10 bg-white/5 text-gray-200 hover:bg-white/10"
+                        : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
+                    }`}
+                  >
+                    {t.resetFilters}
+                  </button>
                 </div>
               )}
             </>

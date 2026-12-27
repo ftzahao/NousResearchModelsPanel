@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Download, Eye, ListChecks } from "lucide-react"
 import { useTheme } from "../contexts"
 import { useLang } from "../i18n"
@@ -30,6 +30,24 @@ export function ExportToolbar({
   const isDark = theme === "dark"
   const { t } = useLang()
   const [showExportMenu, setShowExportMenu] = useState(false)
+  const exportMenuRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!showExportMenu) return
+    const onMouseDown = (event: MouseEvent) => {
+      if (exportMenuRef.current && !exportMenuRef.current.contains(event.target as Node))
+        setShowExportMenu(false)
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setShowExportMenu(false)
+    }
+    document.addEventListener("mousedown", onMouseDown)
+    document.addEventListener("keydown", onKeyDown)
+    return () => {
+      document.removeEventListener("mousedown", onMouseDown)
+      document.removeEventListener("keydown", onKeyDown)
+    }
+  }, [showExportMenu])
 
   return (
     <div
@@ -44,7 +62,7 @@ export function ExportToolbar({
         <ListChecks size={12} />
         {selectedCount} {t.selected}
       </button>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={onSelectVisible}
@@ -66,10 +84,11 @@ export function ExportToolbar({
         >
           {t.clearSelection}
         </button>
-        <div className="relative">
+        <div className="relative" ref={exportMenuRef}>
           <button
             type="button"
             disabled={!selectedCount}
+            aria-expanded={showExportMenu}
             onClick={() => setShowExportMenu(!showExportMenu)}
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] bg-brand-500/20 text-brand-300 disabled:opacity-40"
           >

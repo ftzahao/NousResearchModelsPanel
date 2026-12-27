@@ -58,11 +58,7 @@ export function Header({ tab, onTabChange }: { tab: Tab; onTabChange: (tab: Tab)
               >
                 <span className="text-brand-500 dark:text-brand-400">//</span> {t.title}
               </h1>
-              <p
-                className={`text-[10px] truncate font-mono ${textFaint(isDark)}`}
-              >
-                {t.subtitle}
-              </p>
+              <p className={`text-[10px] truncate font-mono ${textFaint(isDark)}`}>{t.subtitle}</p>
             </div>
           </div>
           <div className="header-controls flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
@@ -101,7 +97,7 @@ export function Header({ tab, onTabChange }: { tab: Tab; onTabChange: (tab: Tab)
               API <ExternalLink size={10} />
             </a>
             <a
-              href="https://hermes-agent.nousresearch.com"
+              href="https://hermesagent.com"
               target="_blank"
               rel="noopener"
               className={`hidden sm:flex px-3 py-1.5 rounded-lg text-xs items-center gap-1 ${theme === "dark" ? "text-gray-400 hover:text-gray-200" : "text-gray-500 hover:text-gray-700"}`}
@@ -150,11 +146,7 @@ export function Header({ tab, onTabChange }: { tab: Tab; onTabChange: (tab: Tab)
                 >
                   <div className="p-3 space-y-3">
                     <div>
-                      <div
-                        className={`text-[10px] mb-2 ${textMuted(isDark)}`}
-                      >
-                        {t.currency}
-                      </div>
+                      <div className={`text-[10px] mb-2 ${textMuted(isDark)}`}>{t.currency}</div>
                       <div className="flex gap-2">
                         <button
                           onClick={() => setCurrency("USD")}
@@ -189,9 +181,7 @@ export function Header({ tab, onTabChange }: { tab: Tab; onTabChange: (tab: Tab)
                     {currency === "CNY" && (
                       <>
                         <div>
-                          <div
-                            className={`text-[10px] mb-1.5 ${textMuted(isDark)}`}
-                          >
+                          <div className={`text-[10px] mb-1.5 ${textMuted(isDark)}`}>
                             {t.exchangeRate}: 1 USD = ¥{exchangeRate.toFixed(4)}
                           </div>
                           <div className="flex gap-2">
@@ -217,9 +207,7 @@ export function Header({ tab, onTabChange }: { tab: Tab; onTabChange: (tab: Tab)
                           </div>
                         </div>
                         <div>
-                          <div
-                            className={`text-[10px] mb-1.5 ${textMuted(isDark)}`}
-                          >
+                          <div className={`text-[10px] mb-1.5 ${textMuted(isDark)}`}>
                             {t.customRate}
                           </div>
                           <div className="flex gap-2">

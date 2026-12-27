@@ -138,50 +138,6 @@ export const ModelCard = memo(function ModelCard({
               >
                 {model.name}
               </span>
-              {isNew && (
-                <CardBadge
-                  label={t.newLabel}
-                  darkClass="bg-emerald-500/20 text-emerald-300"
-                  lightClass="bg-emerald-100 text-emerald-700"
-                />
-              )}
-              {isBatch && (
-                <CardBadge
-                  label={t.batchLabel}
-                  darkClass="bg-[#edff45]/15 text-[#edff45]"
-                  lightClass="bg-brand-100 text-brand-700"
-                />
-              )}
-              {isFree && (
-                <CardBadge
-                  label={t.freeLabel}
-                  darkClass="bg-green-500/20 text-green-300"
-                  lightClass="bg-green-100 text-green-700"
-                />
-              )}
-              {discount?.prompt && (
-                <CardBadge
-                  label={`${t.prompt} ${formatDiscount(discount.prompt.ratio, lang)}`}
-                  title={`${t.originalPrice}: ${formatPrice(discount.prompt.originalPrice, lang, currency, exchangeRate)}`}
-                  darkClass="bg-amber-500/20 text-amber-300"
-                  lightClass="bg-amber-100 text-amber-700"
-                />
-              )}
-              {discount?.completion && (
-                <CardBadge
-                  label={`${t.completion} ${formatDiscount(discount.completion.ratio, lang)}`}
-                  title={`${t.originalPrice}: ${formatPrice(discount.completion.originalPrice, lang, currency, exchangeRate)}`}
-                  darkClass="bg-orange-500/20 text-orange-300"
-                  lightClass="bg-orange-100 text-orange-700"
-                />
-              )}
-              {isRouter && (
-                <CardBadge
-                  label={t.routerLabel}
-                  darkClass="bg-cyan-500/20 text-cyan-300"
-                  lightClass="bg-cyan-100 text-cyan-700"
-                />
-              )}
             </div>
             <div
               className={`mt-0.5 text-[10px] font-mono truncate ${isDark ? "text-gray-600" : "text-gray-400"}`}
@@ -189,6 +145,54 @@ export const ModelCard = memo(function ModelCard({
             >
               {model.id}
             </div>
+            {(isNew || isBatch || isFree || discount?.prompt || discount?.completion || isRouter) && (
+              <div className="mt-1.5 flex flex-wrap gap-1">
+                {isNew && (
+                  <CardBadge
+                    label={t.newLabel}
+                    darkClass="bg-emerald-500/20 text-emerald-300"
+                    lightClass="bg-emerald-100 text-emerald-700"
+                  />
+                )}
+                {isBatch && (
+                  <CardBadge
+                    label={t.batchLabel}
+                    darkClass="bg-[#edff45]/15 text-[#edff45]"
+                    lightClass="bg-brand-100 text-brand-700"
+                  />
+                )}
+                {isFree && (
+                  <CardBadge
+                    label={t.freeLabel}
+                    darkClass="bg-green-500/20 text-green-300"
+                    lightClass="bg-green-100 text-green-700"
+                  />
+                )}
+                {discount?.prompt && (
+                  <CardBadge
+                    label={`${t.prompt} ${formatDiscount(discount.prompt.ratio, lang)}`}
+                    title={`${t.originalPrice}: ${formatPrice(discount.prompt.originalPrice, lang, currency, exchangeRate)}`}
+                    darkClass="bg-amber-500/20 text-amber-300"
+                    lightClass="bg-amber-100 text-amber-700"
+                  />
+                )}
+                {discount?.completion && (
+                  <CardBadge
+                    label={`${t.completion} ${formatDiscount(discount.completion.ratio, lang)}`}
+                    title={`${t.originalPrice}: ${formatPrice(discount.completion.originalPrice, lang, currency, exchangeRate)}`}
+                    darkClass="bg-orange-500/20 text-orange-300"
+                    lightClass="bg-orange-100 text-orange-700"
+                  />
+                )}
+                {isRouter && (
+                  <CardBadge
+                    label={t.routerLabel}
+                    darkClass="bg-cyan-500/20 text-cyan-300"
+                    lightClass="bg-cyan-100 text-cyan-700"
+                  />
+                )}
+              </div>
+            )}
           </div>
           <div className="flex items-center gap-1.5 flex-shrink-0">
             <FavoriteButton active={favorite} onToggle={() => onToggleFavorite(model.id)} />
