@@ -70,7 +70,7 @@ export function FilterBar({
   const { theme } = useTheme()
   const isDark = theme === "dark"
   const inputClass = `w-full pl-8 pr-8 py-2 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-brand-500/50 border ${isDark ? "bg-gray-900/50 text-gray-200 placeholder-gray-500 border-white/5" : "bg-white text-gray-900 placeholder-gray-400 border-gray-200"}`
-  const selectClass = `px-3 py-2 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-brand-500/50 border appearance-none select-arrow whitespace-nowrap ${isDark ? "bg-gray-900/50 text-gray-300 border-white/5" : "bg-white text-gray-700 border-gray-200"}`
+  const selectClass = `px-3 py-2 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-brand-500/50 border appearance-none whitespace-nowrap ${isDark ? "bg-gray-900/50 text-gray-300 border-white/5" : "bg-white text-gray-700 border-gray-200"}`
 
   const [providerOpen, setProviderOpen] = useState(false)
   const providerRef = useRef<HTMLDivElement>(null)
@@ -293,7 +293,7 @@ export function FilterBar({
               </div>
             )}
           </div>
-          <select aria-label={t.newest} value={sortBy} onChange={(e) => setSortBy(e.target.value)} className={selectClass}>
+          <select aria-label={t.newest} value={sortBy} onChange={(e) => setSortBy(e.target.value)} className={`${selectClass} select-arrow`}>
             <option value="newest">{t.newest}</option>
             <option value="favorites-first">{t.favoritesFirst}</option>
             <option value="prompt-asc">{t.priceLowHigh}</option>
